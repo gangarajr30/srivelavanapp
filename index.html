@@ -1258,8 +1258,9 @@ function renderStock() {
             <td class="num">${fmt(s.Dealer_Price)}</td>
             <td class="num">${fmt(s.Selling_Price)}</td>
             <td><span class="badge ${s.Stock_Status === 'In Stock' ? 'badge-blue' : 'badge-gray'}">${s.Stock_Status}</span></td>
-            <td>
-              <button class="btn btn-light btn-sm" onclick="openSingleBarcode('${s.Serial_Number}')">Barcode</button>
+            <td style="white-space:nowrap;">
+              <button class="btn btn-light btn-sm" onclick="editStock('${s.Serial_Number}')" title="Edit">✏️</button>
+              <button class="btn btn-light btn-sm" onclick="openStockQrModal((db.stock||[]).find(x=>x.Serial_Number==='${s.Serial_Number}'))" title="Show QR Code">📱 QR</button>
               ${s.Stamping_Status === "Unstamped" ? `<button class="btn btn-success btn-sm" onclick="markStamped('${s.Serial_Number}')">Stamp</button>` : ""}
               <button class="btn btn-danger btn-sm" onclick="deleteStock('${s.Serial_Number}')">Del</button>
             </td>
@@ -1558,14 +1559,37 @@ function next4DigitSN() {
   return String(n).padStart(4, "0");
 }
 
+let editingStockSn = null;
+
+function editStock(sn) {
+  const st = (db.stock || []).find(x => x.Serial_Number === sn);
+  if (!st) return;
+  editingStockSn = sn;
+  const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v ?? ""; };
+  setVal("st-sn", st.Serial_Number);
+  setVal("st-cat", st.Category);
+  setVal("st-mfg", st.Manufacturer);
+  setVal("st-model", st.Model_Name);
+  setVal("st-cap", st.Capacity_Accuracy);
+  setVal("st-platter", st.Platter_or_Hopper);
+  setVal("st-stamp", st.Stamping_Status);
+  setVal("st-qtr", st.Stamping_Quarter);
+  setVal("st-dealer", st.Dealer_Price);
+  setVal("st-sell", st.Selling_Price);
+  setVal("st-date", st.Inward_Date);
+  setVal("st-notes", st.Notes);
+  document.getElementById("st-mfg")?.focus();
+  toast("Editing stock: " + sn);
+}
+
 function addStock(e) {
   e.preventDefault();
   const sn = document.getElementById("st-sn").value.trim() || next4DigitSN();
-  if (db.stock.some(s => s.Serial_Number === sn)) {
+  if (!editingStockSn && db.stock.some(s => s.Serial_Number === sn)) {
     toast("Serial Number already exists!");
     return;
   }
-  db.stock.push({
+  const newStock = {
     Serial_Number: sn,
     Category: document.getElementById("st-cat").value,
     Manufacturer: document.getElementById("st-mfg").value.trim(),
@@ -1581,8 +1605,17 @@ function addStock(e) {
     Sold_Date: "",
     Sold_Bill_No: "",
     Notes: document.getElementById("st-notes").value.trim()
-  });
+  };
+  if (editingStockSn) {
+    const idx = db.stock.findIndex(x => x.Serial_Number === editingStockSn);
+    if (idx !== -1) db.stock[idx] = Object.assign({}, db.stock[idx], newStock);
+    else db.stock.push(newStock);
+    editingStockSn = null;
+  } else {
+    db.stock.push(newStock);
+  }
   saveData();
+  openStockQrModal(newStock);
   e.target.reset();
   document.getElementById("st-date").value = todayStr();
   document.getElementById("st-sn").value = next4DigitSN();
@@ -2673,6 +2706,32 @@ function saveNewSpareCat() {
   input.value = "";
   document.getElementById("sp-cat-add-box").style.display = "none";
   toast("Spare category added: " + clean);
+}
+
+function openStockQrModal(st) {
+  if (!st) return;
+  document.getElementById("barcode-modal-title").textContent = "Stock QR Code — SN: " + st.Serial_Number;
+  const qrText = [
+    "Sri Velavan Weighing System & Service",
+    "SN: " + st.Serial_Number,
+    "Category: " + (st.Category || "-"),
+    "Brand/Model: " + (st.Manufacturer || "") + " " + (st.Model_Name || ""),
+    "Capacity: " + (st.Capacity_Accuracy || "-"),
+    "Stamping: " + (st.Stamping_Status || "-") + (st.Stamping_Quarter ? " (" + st.Stamping_Quarter + ")" : ""),
+    "Price: Rs." + (st.Selling_Price || 0)
+  ].join("\n");
+  const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(qrText)}`;
+  const area = document.getElementById("barcode-print-area");
+  if (area) {
+    area.innerHTML = `
+      <div style="text-align:center;padding:16px;border:1.5px solid #059669;border-radius:10px;background:#fff;max-width:280px;margin:0 auto;">
+        <div style="font-weight:700;font-size:13px;color:#064e3b;margin-bottom:4px;">${st.Manufacturer || ""} ${st.Model_Name || ""}</div>
+        <div style="font-size:11px;color:#475569;margin-bottom:8px;">SN: <strong>${st.Serial_Number}</strong> • ${st.Capacity_Accuracy || st.Category || ""}</div>
+        <img src="${qrUrl}" width="160" height="160" alt="Stock QR Code" style="border:1px solid #cbd5e1;padding:4px;border-radius:6px;background:#fff;">
+        <div style="font-weight:700;font-size:14px;color:#059669;margin-top:8px;">${fmt(st.Selling_Price)}</div>
+      </div>`;
+  }
+  document.getElementById("barcode-modal")?.classList.add("show");
 }
 
 function previewFormSpareBarcode() {
