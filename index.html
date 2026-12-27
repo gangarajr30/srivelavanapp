@@ -2638,7 +2638,8 @@ function addSpare(e) {
     toast("Spare part updated! SN: " + id);
   } else {
     db.spares.push(payload);
-    toast("Spare part added! SN: " + id);
+    toast("Spare part added! QR ready: " + id);
+    openSpareQrModal(payload);
   }
   saveData();
   e.target.reset();
@@ -2680,15 +2681,30 @@ function previewFormSpareBarcode() {
   const sell = Number(document.getElementById("sp-sell")?.value || 0);
   const autoCode = "SPR-" + String(((db.spares || []).length) + 1).padStart(3, "0");
   const code = (document.getElementById("sp-sn")?.value || "").trim() || autoCode;
-  document.getElementById("barcode-modal-title").textContent = "Spare Barcode — " + code;
-  renderBarcodeLabels([{ Serial_Number: code, Manufacturer: cat, Model_Name: name || cat, Capacity_Accuracy: "", Selling_Price: sell }]);
+  openSpareQrModal({ id: code, Category: cat, Name: name || cat, Selling_Price: sell });
 }
 
 function openSpareBarcode(id) {
   const sp = (db.spares || []).find(x => x.id === id);
   if (!sp) return;
-  document.getElementById("barcode-modal-title").textContent = "Spare Barcode — " + sp.id;
-  renderBarcodeLabels([{ Serial_Number: sp.id, Manufacturer: sp.Category, Model_Name: sp.Name, Capacity_Accuracy: "", Selling_Price: sp.Selling_Price }]);
+  openSpareQrModal(sp);
+}
+
+function openSpareQrModal(sp) {
+  document.getElementById("barcode-modal-title").textContent = "Spare QR Code — " + sp.id;
+  const qrText = `Sri Velavan | ${sp.id} | ${sp.Name} (${sp.Category}) | Rs.${sp.Selling_Price || 0}`;
+  const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(qrText)}`;
+  const area = document.getElementById("barcode-print-area");
+  if (area) {
+    area.innerHTML = `
+      <div style="text-align:center;padding:16px;border:1.5px solid #059669;border-radius:10px;background:#fff;max-width:260px;margin:0 auto;">
+        <div style="font-weight:700;font-size:13px;color:#064e3b;margin-bottom:6px;">${sp.Name}</div>
+        <div style="font-size:11px;color:#475569;margin-bottom:8px;">${sp.Category} • SN: <strong>${sp.id}</strong></div>
+        <img src="${qrUrl}" width="150" height="150" alt="QR Code" style="border:1px solid #cbd5e1;padding:4px;border-radius:6px;background:#fff;">
+        <div style="font-weight:700;font-size:14px;color:#059669;margin-top:8px;">${fmt(sp.Selling_Price)}</div>
+      </div>`;
+  }
+  document.getElementById("barcode-modal")?.classList.add("show");
 }
 
 function updateSpareQty(id, delta) {
@@ -2737,7 +2753,7 @@ function renderSpares() {
             <td class="num">${fmt(s.Dealer_Price * s.Qty)}</td>
             <td style="white-space:nowrap;">
               <button class="btn btn-light btn-sm" onclick="editSpare('${s.id}')" title="Edit">✏️</button>
-              <button class="btn btn-light btn-sm" onclick="openSpareBarcode('${s.id}')" title="Generate Barcode" style="padding:4px 7px;">🏁</button>
+              <button class="btn btn-light btn-sm" onclick="openSpareBarcode('${s.id}')" title="Show QR Code" style="padding:4px 7px;">📱 QR</button>
               <button class="btn btn-light btn-sm" onclick="updateSpareQty('${s.id}', 1)">+1</button>
               <button class="btn btn-light btn-sm" onclick="updateSpareQty('${s.id}', -1)">-1</button>
               <button class="btn btn-danger btn-sm" onclick="deleteSpare('${s.id}')">Del</button>
