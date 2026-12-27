@@ -2033,21 +2033,23 @@ function loadInputs() {
 }
 
 function previewFormBarcode() {
-  const sn = (document.getElementById("st-sn")?.value || "").trim();
-  if (!sn) { toast("Enter Serial Number first!"); return; }
-  const mfg = (document.getElementById("st-mfg")?.value || "Sri Velavan").trim();
-  const model = (document.getElementById("st-model")?.value || "").trim();
-  const cap = (document.getElementById("st-cap")?.value || "").trim();
-  const sell = Number(document.getElementById("st-sell")?.value || 0);
-  document.getElementById("barcode-modal-title").textContent = "Barcode — SN: " + sn;
-  renderBarcodeLabels([{ Serial_Number: sn, Manufacturer: mfg, Model_Name: model, Capacity_Accuracy: cap, Selling_Price: sell }]);
+  const sn = (document.getElementById("st-sn")?.value || "").trim() || next4DigitSN();
+  openStockQrModal({
+    Serial_Number: sn,
+    Category: document.getElementById("st-cat")?.value || "Weighing Machine",
+    Manufacturer: (document.getElementById("st-mfg")?.value || "").trim(),
+    Model_Name: (document.getElementById("st-model")?.value || "").trim(),
+    Capacity_Accuracy: (document.getElementById("st-cap")?.value || "").trim(),
+    Stamping_Status: document.getElementById("st-stamp")?.value || "Unstamped",
+    Stamping_Quarter: (document.getElementById("st-qtr")?.value || "").trim(),
+    Selling_Price: Number(document.getElementById("st-sell")?.value || 0)
+  });
 }
 
 function openSingleBarcode(sn) {
   const item = db.stock.find(s => s.Serial_Number === sn);
   if (!item) return;
-  document.getElementById("barcode-modal-title").textContent = "Barcode — SN: " + sn;
-  renderBarcodeLabels([item]);
+  openStockQrModal(item);
 }
 
 function openAllBarcodes() {
