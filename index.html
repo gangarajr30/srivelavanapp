@@ -750,6 +750,27 @@
           <div class="field"><label>Payment Terms</label>
             <select id="dlr-terms"><option>Cash</option><option>Credit</option></select>
           </div>
+          <div class="field"><label>Category</label>
+            <select id="dlr-cat">
+              <option>Weighing Machine</option>
+              <option>Jewellery Scale</option>
+              <option>Precision Scale</option>
+              <option>Cash Counting Machine</option>
+            </select>
+          </div>
+          <div class="field"><label>Scale Type</label>
+            <select id="dlr-scale-type">
+              <option>Table Top Scale</option>
+              <option>Platform Scale</option>
+              <option>Jewellery Scale</option>
+              <option>Hanging Scale</option>
+              <option>Other / Cash Counter</option>
+            </select>
+          </div>
+          <div class="field"><label>Manufacturer / Brand</label><input id="dlr-mfg" placeholder="e.g. Essae / Phoenix"></div>
+          <div class="field"><label>Model Name</label><input id="dlr-model" placeholder="e.g. DS-252"></div>
+          <div class="field"><label>Capacity / Accuracy Class</label><input id="dlr-cap" placeholder="e.g. 30 kg / Class III"></div>
+          <div class="field"><label>Machine / Serial Number</label><input id="dlr-sn" placeholder="e.g. 1001"></div>
         </div>
         <button type="submit" class="btn btn-primary">+ Save Dealer</button>
       </form>
@@ -1500,7 +1521,13 @@ function saveDealerReg(e) {
     phone: document.getElementById("dlr-phone").value.trim(),
     gstin: document.getElementById("dlr-gstin").value.trim().toUpperCase(),
     addr: document.getElementById("dlr-addr").value.trim(),
-    terms: document.getElementById("dlr-terms").value
+    terms: document.getElementById("dlr-terms").value,
+    cat: document.getElementById("dlr-cat")?.value || "",
+    scaleType: document.getElementById("dlr-scale-type")?.value || "",
+    mfg: document.getElementById("dlr-mfg")?.value.trim() || "",
+    model: document.getElementById("dlr-model")?.value.trim() || "",
+    cap: document.getElementById("dlr-cap")?.value.trim() || "",
+    sn: document.getElementById("dlr-sn")?.value.trim() || ""
   });
   saveData();
   e.target.reset();
@@ -1513,8 +1540,8 @@ function renderDealersReg() {
   if (!el) return;
   const rows = db.dealersList || [];
   el.innerHTML = rows.length ? `
-    <table><thead><tr><th>Dealer Name</th><th>Phone</th><th>GSTIN</th><th>Place / Address</th><th>Terms</th></tr></thead>
-    <tbody>${rows.map(d => `<tr><td><strong>${d.name}</strong></td><td>${d.phone || "-"}</td><td>${d.gstin || "-"}</td><td>${d.addr || "-"}</td><td><span class="badge ${d.terms === 'Credit' ? 'badge-amber' : 'badge-green'}">${d.terms}</span></td></tr>`).join("")}</tbody></table>
+    <table><thead><tr><th>Dealer Name</th><th>Phone</th><th>GSTIN</th><th>Place / Address</th><th>Category / Scale</th><th>Brand / Model</th><th>Capacity / Class</th><th>Machine SN</th><th>Terms</th></tr></thead>
+    <tbody>${rows.map(d => `<tr><td><strong>${d.name}</strong></td><td>${d.phone || "-"}</td><td>${d.gstin || "-"}</td><td>${d.addr || "-"}</td><td>${d.cat || "-"} ${d.scaleType ? "(" + d.scaleType + ")" : ""}</td><td>${d.mfg || ""} ${d.model || ""}</td><td>${d.cap || "-"}</td><td>${d.sn || "-"}</td><td><span class="badge ${d.terms === 'Credit' ? 'badge-amber' : 'badge-green'}">${d.terms}</span></td></tr>`).join("")}</tbody></table>
   ` : `<div class="empty">No dealers registered yet.</div>`;
 }
 
