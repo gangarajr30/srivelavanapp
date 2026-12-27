@@ -475,6 +475,7 @@
             <div style="display:flex;gap:4px;width:100%;min-width:0;">
               <select id="st-cat" style="flex:1;min-width:0;width:100%;" onchange="onStockCategoryChange()">
                 <option>Weighing Machine</option>
+                <option>Jewellery Scale</option>
                 <option>Cash Counting Machine</option>
               </select>
               <button type="button" class="btn btn-light btn-sm" onclick="toggleAddCategoryBox()" title="Add More Category" style="flex-shrink:0;padding:6px 8px;">+ More</button>
@@ -498,7 +499,7 @@
           </div>
           <div class="field"><label>Manufacturer / Brand *</label><input id="st-mfg" required placeholder="e.g. Essae"></div>
           <div class="field"><label>Model Name *</label><input id="st-model" required placeholder="e.g. DS-252 Table Top" oninput="autoFillCapacityFromModel()"></div>
-          <div class="field"><label>Capacity (Max / Min / e / Class)</label>
+          <div class="field" id="st-cap-wrap"><label>Capacity (Max / Min / e / Class)</label>
             <select id="st-cap">
               <option>Max 10 kg / Min 20 g / e: 1 g (Class III)</option>
               <option selected>Max 20 kg / Min 40 g / e: 2 g (Class III)</option>
@@ -524,7 +525,7 @@
               <option>Class I</option>
             </select>
           </div>
-          <div class="field"><label>Platter / Hopper</label>
+          <div class="field" id="st-platter-wrap"><label>Platter / Hopper</label>
             <select id="st-platter">
               <option>170 x 160 mm</option>
               <option>180 x 180 mm</option>
@@ -1347,6 +1348,15 @@ function addCustomSpareCategory() {
 
 function onStockCategoryChange() {
   const cat = document.getElementById("st-cat").value;
+  const isJewel = cat.toLowerCase().includes("jewel");
+  const capWrap = document.getElementById("st-cap-wrap");
+  const platterWrap = document.getElementById("st-platter-wrap");
+  if (capWrap) capWrap.style.display = isJewel ? "none" : "flex";
+  if (platterWrap) platterWrap.style.display = isJewel ? "none" : "flex";
+  if (isJewel) {
+    const capEl = document.getElementById("st-cap"); if (capEl) capEl.value = "";
+    const plEl = document.getElementById("st-platter"); if (plEl) plEl.value = "";
+  }
   // Auto-fill from the latest item in this category
   const last = [...(db.stock || [])].reverse().find(s => s.Category === cat);
   if (last) {
