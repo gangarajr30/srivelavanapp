@@ -1,0 +1,2915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1f4e78">
+<link rel="manifest" href="manifest.json">
+<title>Sri Velavan Weighing System & Service</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #059669;
+    --primary-dark: #047857;
+    --primary-light: #ecfdf5;
+    --accent: #064e3b;
+    --bg: #f6f9f8;
+    --card: #ffffff;
+    --border: #d1e3dc;
+    --text: #111827;
+    --muted: #6b7280;
+    --success: #059669;
+    --success-bg: #d1fae5;
+    --warn: #d97706;
+    --warn-bg: #fef3c7;
+    --danger: #dc2626;
+    --danger-bg: #fee2e2;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #f6f9f8;
+    min-height: 100vh;
+    color: var(--text);
+    line-height: 1.5;
+  }
+  header {
+    background: linear-gradient(135deg, #064e3b 0%, #065f46 55%, #059669 100%);
+    color: #fff;
+    padding: 16px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-bottom: 3px solid #34d399;
+    box-shadow: 0 4px 16px rgba(6, 78, 59, 0.22);
+  }
+  .brand-row { display: flex; align-items: center; gap: 12px; }
+  .brand-logo {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.16);
+    border: 1.5px solid rgba(255,255,255,0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  header h1 { font-family: "Poppins", sans-serif; font-size: 1.32rem; font-weight: 800; letter-spacing: 0.7px; }
+  header p { font-family: "Poppins", sans-serif; font-size: 0.82rem; font-weight: 500; color: #fde68a; letter-spacing: 0.4px; }
+  .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  nav {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid #cbd5e1;
+    padding: 10px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  }
+  nav button {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 7px 14px;
+    font-size: 0.83rem;
+    font-weight: 600;
+    color: #334155;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.16s ease;
+  }
+  nav button:hover {
+    color: #047857;
+    border-color: #6ee7b7;
+    background: #ecfdf5;
+  }
+  nav button.active {
+    color: #fff;
+    background: linear-gradient(135deg, #059669, #10b981);
+    border-color: transparent;
+    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
+  }
+  nav button[data-tab="dashboard"] { border-bottom: 3px solid #0f172a; }
+  nav button[data-tab="quotes"] { border-bottom: 3px solid #059669; }
+  nav button[data-tab="stock"] { border-bottom: 3px solid #2563eb; }
+  nav button[data-tab="spares"] { border-bottom: 3px solid #7c3aed; }
+  nav button[data-tab="sales"] { border-bottom: 3px solid #16a34a; }
+  nav button[data-tab="customers"] { border-bottom: 3px solid #0d9488; }
+  nav button[data-tab="dealers"] { border-bottom: 3px solid #ea580c; }
+  nav button[data-tab="service"] { border-bottom: 3px solid #d97706; }
+  nav button[data-tab="expenses"] { border-bottom: 3px solid #dc2626; }
+  nav button[data-tab="register"] { border-bottom: 3px solid #0891b2; }
+  nav button[data-tab="pl"] { border-bottom: 3px solid #9333ea; }
+  nav button[data-tab="gst"] { border-bottom: 3px solid #475569; }
+  nav button[data-tab="settings"] { border-bottom: 3px solid #64748b; }
+  main { max-width: 1280px; margin: 0 auto; padding: 20px 16px 48px; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .kpi {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    border-left: 5px solid var(--primary);
+    box-shadow: 0 4px 12px rgba(15, 61, 62, 0.06);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .kpi:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(15, 61, 62, 0.1); }
+  .kpi.green { border-left-color: var(--success); }
+  .kpi.amber { border-left-color: var(--warn); }
+  .kpi.red { border-left-color: var(--danger); }
+  .kpi .label { font-size: 0.74rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; }
+  .kpi .value { font-size: 1.65rem; font-weight: 800; margin-top: 6px; color: var(--accent); }
+  .kpi .sub { font-size: 0.76rem; color: var(--muted); margin-top: 3px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 14px rgba(15, 61, 62, 0.05);
+  }
+  .card-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .card-header h2 { font-size: 1.05rem; color: var(--accent); }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  input, select, textarea {
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 0.88rem;
+    font-family: inherit;
+    background: #fff;
+    color: var(--text);
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(31,78,120,0.12);
+  }
+  .btn {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: opacity 0.15s;
+  }
+  .btn:hover { opacity: 0.9; }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-light { background: var(--primary-light); color: var(--primary); }
+  .btn-danger { background: var(--danger-bg); color: var(--danger); }
+  .btn-success { background: var(--success-bg); color: var(--success); }
+  .btn-sm { padding: 4px 10px; font-size: 0.78rem; }
+  .btn-outline-white {
+    background: rgba(255,255,255,0.14);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.3);
+  }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  th {
+    background: var(--primary-light);
+    color: var(--accent);
+    text-align: left;
+    padding: 10px 10px;
+    font-weight: 600;
+    border-bottom: 2px solid var(--border);
+    white-space: nowrap;
+  }
+  td {
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  tr:hover td { background: #f8fafc; }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .badge-green { background: var(--success-bg); color: var(--success); }
+  .badge-amber { background: var(--warn-bg); color: var(--warn); }
+  .badge-red { background: var(--danger-bg); color: var(--danger); }
+  .badge-gray { background: #e2e8f0; color: #334155; }
+  .badge-blue { background: #dbeafe; color: #1d4ed8; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .field { display: flex; flex-direction: column; gap: 4px; }
+  .field label { font-size: 0.76rem; font-weight: 600; color: var(--muted); }
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 16px;
+  }
+  .summary-table td { padding: 8px 10px; }
+  .summary-table tr.total td {
+    background: var(--primary-light);
+    font-weight: 700;
+    border-top: 2px solid var(--border);
+  }
+  .summary-table tr.profit td {
+    background: #e2efda;
+    color: var(--success);
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+  .empty { text-align: center; padding: 24px; color: var(--muted); }
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--accent);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.25s;
+    pointer-events: none;
+    z-index: 999;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-backdrop.show { display: flex; }
+  .modal-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    max-width: 720px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  }
+  .barcode-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+    margin: 14px 0;
+  }
+  .barcode-label {
+    border: 1.5px dashed #94a3b8;
+    border-radius: 8px;
+    padding: 10px;
+    text-align: center;
+    background: #fff;
+    page-break-inside: avoid;
+  }
+  .barcode-label .shop { font-size: 0.7rem; font-weight: 700; color: var(--primary); letter-spacing: 0.3px; }
+  .barcode-label .model { font-size: 0.78rem; font-weight: 600; margin: 2px 0; }
+  .barcode-label .cap { font-size: 0.7rem; color: var(--muted); }
+  .barcode-label svg { max-width: 100%; height: auto; margin-top: 4px; }
+  @media print {
+    body * { visibility: hidden; }
+    #barcode-print-area, #barcode-print-area * { visibility: visible; }
+    #barcode-print-area { position: absolute; left: 0; top: 0; width: 100%; }
+    #invoice-print-area, #invoice-print-area * { visibility: visible; }
+    #invoice-print-area { position: absolute; left: 0; top: 0; width: 100% !important; max-width: 100% !important; padding: 0 !important; box-sizing: border-box !important; overflow: hidden !important; }
+    #invoice-print-area table { width: 100% !important; max-width: 100% !important; table-layout: fixed !important; word-break: break-word !important; }
+    #invoice-print-area th, #invoice-print-area td { white-space: normal !important; overflow-wrap: break-word !important; }
+    .no-print { display: none !important; }
+  }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="brand-row">
+    <div class="brand-logo" aria-label="Sri Velavan Weighing Scale Logo" style="padding:4px;background:#ffffff;border:2px solid #d4af37;border-radius:12px;box-shadow:0 3px 12px rgba(0,0,0,0.28);width:54px;height:54px;display:flex;align-items:center;justify-content:center;">
+      <img src="/logo.png" alt="Sri Velavan Weighing Scale" style="width:100%;height:100%;object-fit:contain;display:block;">
+    </div>
+    <div>
+      <h1>SRI VELAVAN WEIGHING SYSTEM &amp; SERVICE</h1>
+      <p>Weighing Scale • Sealing Machine • Cash Counting Machine • CCTV Camera</p>
+    </div>
+  </div>
+  <div class="header-actions" style="align-items:center;">
+    <button class="btn btn-outline-white btn-sm" id="install-app-btn" style="display:none;" onclick="installPWA()">Install App</button>
+    <button class="btn btn-outline-white btn-sm" onclick="exportData()">Export Backup (JSON)</button>
+    <button class="btn btn-outline-white btn-sm" onclick="resetData()">Reset Sample Data</button>
+  </div>
+</header>
+
+<nav id="tabs">
+  <button class="active" data-tab="dashboard">Dashboard</button>
+  <button data-tab="quotes">Billing Details</button>
+  <button data-tab="stock">Stock Master</button>
+  <button data-tab="spares">Spares</button>
+  <button data-tab="sales">Daily Sales</button>
+  <button data-tab="customers">Customer Directory</button>
+  <button data-tab="dealers">Dealers / Purchase</button>
+  <button data-tab="service">Service &amp; Stamping</button>
+  <button data-tab="expenses">Daily Expenses</button>
+  <button data-tab="register">Cash Register</button>
+  <button data-tab="pl">Monthly P&amp;L</button>
+  <button data-tab="gst">GST (B2B / 2B / 3B)</button>
+  <button data-tab="settings">Account Details</button>
+</nav>
+
+<main>
+  <!-- DASHBOARD -->
+  <section id="tab-dashboard" class="tab-panel active">
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-bottom:14px;flex-wrap:wrap;">
+      <button class="btn btn-primary" onclick="document.querySelector('[data-tab=sales]').click()">+ Create Invoice / New Sale</button>
+      <button class="btn btn-light" onclick="document.querySelector('[data-tab=stock]').click()">+ Add Stock</button>
+    </div>
+    <div class="two-col">
+      <div class="card">
+        <div class="card-header"><h2>Recent Sales</h2></div>
+        <div class="table-wrap" id="dash-sales"></div>
+      </div>
+      <div class="card" style="border-left:5px solid #d97706;">
+        <div class="card-header"><h2>🔧 Service &amp; Stamping Jobs</h2></div>
+        <div class="table-wrap" id="dash-service"></div>
+      </div>
+    </div>
+    <div class="card" style="border-left:5px solid #dc2626;background:#fffbfb;">
+      <div class="card-header"><h2>🔔 Unstamped Stock Alerts</h2><span class="badge badge-red">Action Needed</span></div>
+      <div class="table-wrap" id="dash-unstamped"></div>
+    </div>
+  </section>
+
+  <!-- INVOICE / QUOTATION / ESTIMATE -->
+  <section id="tab-quotes" class="tab-panel">
+    <div class="card">
+      <div class="card-header"><h2>Create Invoice / Quotation / Estimate</h2></div>
+      <form onsubmit="previewCustomDoc(event)">
+        <div class="form-grid">
+          <div class="field"><label>Document Type</label>
+            <select id="qt-type" onchange="onDocTypeChange()">
+              <option>TAX INVOICE</option>
+            </select>
+          </div>
+          <div class="field"><label>Doc / Bill No *</label><input id="qt-no" required value="SVS-001"></div>
+          <div class="field"><label>Date *</label><input id="qt-date" type="date" required></div>
+          <div class="field"><label>Customer Name *</label><input id="qt-cust" required placeholder="Customer / Store name"></div>
+          <div class="field"><label>Customer Phone</label><input id="qt-phone" placeholder="e.g. 9842100001"></div>
+          <div class="field"><label>Customer Location / Address</label><input id="qt-loc" placeholder="e.g. Theni, Bodinayakanur"></div>
+          <div class="field" id="qt-cat-wrap"><label>Category</label>
+            <select id="qt-cat" onchange="onInvoiceCategoryChange()">
+              <option>Weighing Scale</option>
+              <option>Weighing Scale (Platform)</option>
+              <option>Cash Counting Machine</option>
+              <option>Billing Machine</option>
+              <option>Sealing Machine</option>
+              <option>CCTV Camera</option>
+              <option>Spares / Other</option>
+            </select>
+          </div>
+          <div class="field" id="qt-item-wrap"><label>Item / Description *</label><input id="qt-item" required placeholder="e.g. Essae DS-252 30kg Scale"></div>
+          <div class="field" id="qt-mfg-wrap"><label>Manufacturer / Brand</label><input id="qt-mfg" placeholder="e.g. Essae / Phoenix"></div>
+          <div class="field" id="qt-sn-wrap"><label>Serial Number</label>
+            <div style="display:flex;gap:4px;width:100%;min-width:0;">
+              <input id="qt-sn" placeholder="e.g. 1001" oninput="onInvoiceSerialInput()" style="flex:1;min-width:0;width:100%;">
+              <button type="button" class="btn btn-light btn-sm" onclick="previewInvoiceBarcode()" title="Generate Barcode" style="flex-shrink:0;padding:6px 8px;">🏁</button>
+            </div>
+          </div>
+          <div class="field" id="qt-cap-wrap"><label>Capacity (Max / Min / e / Class)</label>
+            <select id="qt-cap">
+              <option value="">-- Optional --</option>
+              <option>Max 10 kg / Min 20 g / e: 1 g (Class III)</option>
+              <option>Max 20 kg / Min 40 g / e: 2 g (Class III)</option>
+              <option>Max 30 kg / Min 5 g / e: 5 g (Class III)</option>
+              <option>Max 50 kg / Min 100 g / e: 10 g (Class III)</option>
+              <option>Max 100 kg / Min 200 g / e: 10 g (Class III)</option>
+              <option>Max 200 kg / Min 400 g / e: 20 g (Class III)</option>
+              <option>Max 300 kg / Min 1 kg / e: 50 g (Class III)</option>
+              <option>Max 500 kg / Min 1 kg / e: 50 g (Class III)</option>
+              <option>Jewellery — Max 200 g / Min 0.02 g / e: 0.01 g (Class II)</option>
+              <option>Jewellery — Max 300 g / Min 0.02 g / e: 0.01 g (Class II)</option>
+              <option>Jewellery — Max 600 g / Min 0.1 g / e: 0.01 g (Class II)</option>
+              <option>Jewellery — Max 1 kg / Min 0.5 g / e: 0.01 g (Class II)</option>
+            </select>
+          </div>
+          <div class="field" id="qt-ccm-mode-wrap" style="display:none;"><label>Counting Mode (Mix / Semi / Multi)</label>
+            <select id="qt-ccm-mode">
+              <option value="">-- Select --</option>
+              <option value="mix">Mix Value</option>
+              <option value="semi">Semi Value</option>
+              <option value="multi">Multi Value</option>
+              <option value="all">Mix + Semi + Multi</option>
+            </select>
+          </div>
+          <div class="field" id="qt-ccm-img-wrap" style="display:none;"><label>Upload Machine Image</label>
+            <input id="qt-ccm-img" type="file" accept="image/*" onchange="onCcmImageSelected(this)">
+          </div>
+          <div class="field"><label>Quantity</label><input id="qt-qty" type="number" min="1" value="1"></div>
+          <div class="field"><label>Rate / Unit Price (₹) *</label><input id="qt-rate" type="number" min="0" required></div>
+          <div class="field"><label>Advance / Less (₹)</label><input id="qt-adv" type="number" min="0" value="0"></div>
+          <div class="field" id="qt-gst-wrap"><label>GST %</label>
+            <select id="qt-gst"><option value="18">18%</option><option value="12">12%</option><option value="5">5%</option><option value="0">0% (Estimate)</option></select>
+          </div>
+          <div class="field" id="qt-gst-type-wrap"><label>GST Type</label>
+            <select id="qt-gst-type">
+              <option value="cgst_sgst">CGST + SGST (TN)</option>
+              <option value="igst">IGST (Other State)</option>
+              <option value="none">Without GST</option>
+            </select>
+          </div>
+        </div>
+        <div id="qt-extra-items" style="margin:8px 0;"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+          <button type="button" class="btn btn-light" onclick="addExtraDocItem()">➕ Add Extra Item</button>
+          <button type="submit" class="btn btn-primary">📄 Generate</button>
+          <button type="submit" class="btn btn-light">👁 Preview</button>
+          <button type="button" class="btn btn-success" onclick="if(document.getElementById('qt-cust').value && document.getElementById('qt-rate').value){previewCustomDoc({preventDefault:()=>{}});setTimeout(printInvoiceWithSize,300);}else{toast('Enter Customer Name & Rate first');}">🖨 Print</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- STOCK MASTER -->
+  <section id="tab-stock" class="tab-panel">
+    <div class="card">
+      <div class="card-header"><h2>Add New Stock Item</h2></div>
+      <form id="stock-form" onsubmit="addStock(event)">
+        <div class="form-grid">
+          <div class="field"><label>Serial Number *</label>
+            <div style="display:flex;gap:4px;width:100%;min-width:0;">
+              <input id="st-sn" required placeholder="e.g. 1001" style="flex:1;min-width:0;width:100%;">
+              <button type="button" class="btn btn-light btn-sm" onclick="previewFormBarcode()" title="Generate Barcode" style="flex-shrink:0;padding:6px 8px;">🏁</button>
+            </div>
+          </div>
+          <div class="field"><label>Category *</label>
+            <div style="display:flex;gap:4px;width:100%;min-width:0;">
+              <select id="st-cat" style="flex:1;min-width:0;width:100%;" onchange="onStockCategoryChange()">
+                <option>Weighing Machine</option>
+                <option>Cash Counting Machine</option>
+              </select>
+              <button type="button" class="btn btn-light btn-sm" onclick="toggleAddCategoryBox()" title="Add More Category" style="flex-shrink:0;padding:6px 8px;">+ More</button>
+            </div>
+            <div id="st-cat-add-box" style="display:none;margin-top:6px;gap:6px;">
+              <input id="st-cat-new" placeholder="New category name" style="flex:1;padding:6px 8px;font-size:0.82rem;">
+              <button type="button" class="btn btn-primary btn-sm" onclick="saveNewCategory()">Add</button>
+            </div>
+          </div>
+          <div class="field"><label>Scale Type</label>
+            <select id="st-type">
+              <option>Table Top Scale</option>
+              <option>Platform Scale</option>
+              <option>Chicken Scale</option>
+              <option>Electronic Scale</option>
+              <option>Jewellery Scale</option>
+              <option>MS Scale</option>
+              <option>Mini Scale</option>
+              <option>Not Applicable</option>
+            </select>
+          </div>
+          <div class="field"><label>Manufacturer / Brand *</label><input id="st-mfg" required placeholder="e.g. Essae"></div>
+          <div class="field"><label>Model Name *</label><input id="st-model" required placeholder="e.g. DS-252 Table Top" oninput="autoFillCapacityFromModel()"></div>
+          <div class="field"><label>Capacity (Max / Min / e / Class)</label>
+            <select id="st-cap">
+              <option>Max 10 kg / Min 20 g / e: 1 g (Class III)</option>
+              <option selected>Max 20 kg / Min 40 g / e: 2 g (Class III)</option>
+              <option>Max 30 kg / Min 5 g / e: 5 g (Class III)</option>
+              <option>Max 50 kg / Min 100 g / e: 10 g (Class III)</option>
+              <option>Max 100 kg / Min 200 g / e: 10 g (Class III)</option>
+              <option>Max 200 kg / Min 400 g / e: 20 g (Class III)</option>
+              <option>Max 300 kg / Min 1 kg / e: 50 g (Class III)</option>
+              <option>Max 500 kg / Min 1 kg / e: 50 g (Class III)</option>
+              <option>Max 10 kg / Min 0.5 g / e: 0.1 g (Class II)</option>
+              <option>Max 20 kg / Min 1 g / e: 0.2 g (Class II)</option>
+              <option>Max 30 kg / Min 2 g / e: 0.5 g (Class II)</option>
+              <option>Jewellery — Max 200 g / Min 0.02 g / e: 0.01 g (Class II)</option>
+              <option>Jewellery — Max 300 g / Min 0.02 g / e: 0.01 g (Class II)</option>
+              <option>Jewellery — Max 600 g / Min 0.1 g / e: 0.01 g (Class II)</option>
+              <option>Jewellery — Max 1 kg / Min 0.5 g / e: 0.01 g (Class II)</option>
+            </select>
+          </div>
+          <div class="field"><label>Accuracy Class</label>
+            <select id="st-class">
+              <option>Class III</option>
+              <option>Class II</option>
+              <option>Class I</option>
+            </select>
+          </div>
+          <div class="field"><label>Platter / Hopper</label>
+            <select id="st-platter">
+              <option>170 x 160 mm</option>
+              <option>180 x 180 mm</option>
+              <option>210 x 210 mm</option>
+              <option>250 x 250 mm</option>
+              <option>300 x 300 mm</option>
+              <option>350 x 350 mm</option>
+              <option>400 x 400 mm</option>
+              <option>500 x 500 mm</option>
+              <option>600 x 600 mm</option>
+              <option>250 x 300 mm</option>
+              <option>200 Notes Hopper</option>
+              <option>300 Notes Hopper</option>
+            </select>
+          </div>
+          <div class="field"><label>Stamping Status</label>
+            <select id="st-stamp">
+              <option>Stamped</option>
+              <option>Unstamped</option>
+              <option>Not Applicable</option>
+            </select>
+          </div>
+          <div class="field"><label>Stamping Quarter (A/B/C/D)</label>
+            <select id="st-qtr">
+              <option value="A">A (Jan–Mar)</option>
+              <option value="B">B (Apr–Jun)</option>
+              <option value="C">C (Jul–Sep)</option>
+              <option value="D">D (Oct–Dec)</option>
+            </select>
+          </div>
+          <div class="field"><label>Dealer Price (₹) *</label><input id="st-dealer" type="number" required min="0"></div>
+          <div class="field"><label>Selling Price (₹) *</label><input id="st-sell" type="number" required min="0"></div>
+          <div class="field"><label>Inward Date</label><input id="st-date" type="date"></div>
+          <div class="field"><label>Notes</label><input id="st-notes" placeholder="Optional notes"></div>
+        </div>
+        <button type="submit" class="btn btn-primary">+ Add to Stock</button>
+      </form>
+    </div>
+
+    <div class="kpi-grid" id="stock-summary-kpis" style="margin-bottom:14px;"></div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2>Stock Master Inventory</h2>
+        <div class="toolbar">
+          <input id="stock-search" placeholder="Search SN / Brand / Model..." oninput="renderStock()">
+          <select id="stock-cat-filter" onchange="renderStock()">
+            <option value="">All Categories</option>
+            <option>Weighing Machine</option>
+            <option>Cash Counting Machine</option>
+          </select>
+          <select id="stock-status-filter" onchange="renderStock()">
+            <option value="">All Status</option>
+            <option>In Stock</option>
+            <option>Sold</option>
+          </select>
+          <button class="btn btn-light btn-sm" onclick="openAllBarcodes()">Print All Barcodes</button>
+        </div>
+      </div>
+      <div class="table-wrap" id="stock-table"></div>
+    </div>
+  </section>
+
+  <!-- SPARES -->
+  <section id="tab-spares" class="tab-panel">
+    <div class="card">
+      <div class="card-header"><h2>Add Weighing Scale Spare Part</h2></div>
+      <form id="spares-form" onsubmit="addSpare(event)">
+        <div class="form-grid">
+          <div class="field"><label>Serial Number *</label>
+            <div style="display:flex;gap:4px;width:100%;min-width:0;">
+              <input id="sp-sn" required placeholder="e.g. SPR-004" style="flex:1;min-width:0;width:100%;">
+              <button type="button" class="btn btn-light btn-sm" onclick="previewFormSpareBarcode()" title="Generate Barcode" style="flex-shrink:0;padding:6px 8px;">🏁</button>
+            </div>
+          </div>
+          <div class="field"><label>Category *</label>
+            <div style="display:flex;gap:4px;width:100%;min-width:0;">
+              <select id="sp-cat" style="flex:1;min-width:0;width:100%;">
+                <option>Board</option>
+                <option>Battery</option>
+                <option>Load Cell</option>
+                <option>Display</option>
+                <option>Adapter / Charger</option>
+                <option>Keypad</option>
+                <option>Other</option>
+              </select>
+              <button type="button" class="btn btn-light btn-sm" onclick="toggleAddSpareCatBox()" title="Add More Category" style="flex-shrink:0;padding:6px 8px;">+ More</button>
+            </div>
+            <div id="sp-cat-add-box" style="display:none;margin-top:6px;gap:6px;">
+              <input id="sp-cat-new" placeholder="New spare category" style="flex:1;min-width:0;padding:6px 8px;font-size:0.82rem;">
+              <button type="button" class="btn btn-primary btn-sm" onclick="saveNewSpareCat()">Add</button>
+            </div>
+          </div>
+          <div class="field"><label>Part Name *</label><input id="sp-name" required placeholder="e.g. 6V 4.5Ah Battery"></div>
+          <div class="field"><label>Quantity *</label><input id="sp-qty" type="number" required min="0" value="1"></div>
+          <div class="field"><label>Dealer Price (₹) *</label><input id="sp-dealer" type="number" required min="0"></div>
+          <div class="field"><label>Selling Price (₹) *</label><input id="sp-sell" type="number" required min="0"></div>
+        </div>
+        <button type="submit" class="btn btn-primary">+ Add Spare Part</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2>Spares Inventory</h2>
+        <div class="toolbar">
+          <input id="spares-search" placeholder="Search part name..." oninput="renderSpares()">
+          <select id="spares-cat-filter" onchange="renderSpares()">
+            <option value="">All Categories</option>
+            <option>Board</option>
+            <option>Battery</option>
+            <option>Load Cell</option>
+            <option>Display</option>
+            <option>Adapter / Charger</option>
+            <option>Keypad</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-wrap" id="spares-table"></div>
+    </div>
+  </section>
+
+  <!-- DAILY SALES -->
+  <section id="tab-sales" class="tab-panel">
+    <div class="card">
+      <div class="card-header">
+        <h2>New Sale Entry</h2>
+        <span style="font-size:0.8rem;color:var(--muted);">Auto-marks item as Sold &amp; sets 1-year stamping due date</span>
+      </div>
+      <form id="sales-form" onsubmit="addSale(event)">
+        <div class="form-grid">
+          <div class="field"><label>Sale Date *</label><input id="sa-date" type="date" required></div>
+          <div class="field"><label>Bill / Invoice No *</label><input id="sa-bill" required placeholder="e.g. INV-102"></div>
+          <div class="field"><label>Customer Name *</label>
+            <div style="display:flex;gap:6px;">
+              <input id="sa-cust" required placeholder="Customer / Store name" list="customer-datalist" oninput="onCustomerNameInput()" style="flex:1;">
+              <button type="button" class="btn btn-light btn-sm" onclick="addQuickCustomer()" title="Add New Customer">+</button>
+            </div>
+            <datalist id="customer-datalist"></datalist>
+          </div>
+          <div class="field"><label>Customer Phone</label><input id="sa-phone" placeholder="e.g. 9842100001"></div>
+          <div class="field"><label>Customer Address</label><input id="sa-addr" placeholder="Street, City / Village"></div>
+          <div class="field"><label>Select In-Stock Item *</label>
+            <select id="sa-sn" required onchange="onSaleItemChange()"></select>
+          </div>
+          <div class="field"><label>Payment Mode</label>
+            <select id="sa-mode">
+              <option>Cash</option>
+              <option>UPI</option>
+              <option>Bank Transfer</option>
+              <option>Credit</option>
+            </select>
+          </div>
+          <div class="field"><label>Sale Amount (₹) *</label><input id="sa-amt" type="number" required min="0"></div>
+          <div class="field"><label>Balance Due (₹)</label><input id="sa-bal" type="number" value="0" min="0"></div>
+          <div class="field"><label>Balance Due Reminder Date</label><input id="sa-due-date" type="date"></div>
+          <div class="field"><label>Warranty (Years)</label><input id="sa-war" type="number" value="1" min="0" step="0.5"></div>
+          <div class="field"><label>Remarks</label><input id="sa-rem" placeholder="Optional remarks"></div>
+        </div>
+        <button type="submit" class="btn btn-primary">+ Record Sale &amp; Mark Stock Sold</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><h2>Daily Sales Log</h2></div>
+      <div class="table-wrap" id="sales-table"></div>
+    </div>
+  </section>
+
+  <!-- CUSTOMERS LEDGER -->
+  <section id="tab-customers" class="tab-panel">
+    <div class="card">
+      <div class="card-header">
+        <h2>Customer Register &amp; Ledger</h2>
+      </div>
+      <form id="customer-form" onsubmit="saveCustomerForm(event)" style="margin-bottom:14px;">
+        <input type="hidden" id="cu-orig-name" value="">
+        <div class="form-grid">
+          <div class="field"><label>Customer / Store Name *</label><input id="cu-name" required placeholder="e.g. Murugan Provision Store"></div>
+          <div class="field"><label>Phone Number</label><input id="cu-phone" placeholder="e.g. 9842100001"></div>
+          <div class="field"><label>City / Village / Place</label><input id="cu-place" placeholder="e.g. Theni"></div>
+          <div class="field"><label>Machines</label><input id="cu-machines" placeholder="e.g. Essae DS-252"></div>
+          <div class="field"><label>Serial Number</label><input id="cu-sn" placeholder="e.g. 1001"></div>
+          <div class="field"><label>Total Sales (₹)</label><input id="cu-sales" type="number" min="0" value="0"></div>
+          <div class="field"><label>Service Charges (₹)</label><input id="cu-service" type="number" min="0" value="0"></div>
+          <div class="field"><label>Balance Due (₹)</label><input id="cu-balance" type="number" min="0" value="0"></div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="submit" class="btn btn-primary" id="cu-submit-btn">+ Add Customer</button>
+          <button type="button" class="btn btn-light" id="cu-cancel-btn" style="display:none;" onclick="cancelEditCustomer()">Cancel</button>
+        </div>
+      </form>
+      <div class="table-wrap" id="customers-table"></div>
+    </div>
+  </section>
+
+  <!-- DEALERS / PURCHASES -->
+  <section id="tab-dealers" class="tab-panel">
+    <div class="card">
+      <div class="card-header"><h2>Add Dealer Purchase</h2></div>
+      <form onsubmit="addDealerPurchase(event)">
+        <div class="form-grid">
+          <div class="field"><label>Date *</label><input id="dl-date" type="date" required></div>
+          <div class="field"><label>Dealer Name *</label><input id="dl-name" required placeholder="e.g. Essae Dealer / Supplier"></div>
+          <div class="field"><label>Dealer Phone</label><input id="dl-phone" placeholder="Phone number"></div>
+          <div class="field"><label>Purchase Bill No *</label><input id="dl-bill" required placeholder="e.g. PUR-001"></div>
+          <div class="field"><label>Item / Description *</label><input id="dl-item" required placeholder="e.g. 5x DS-252 Scales"></div>
+          <div class="field"><label>Total Amount (₹) *</label><input id="dl-amt" type="number" required min="0"></div>
+          <div class="field"><label>Balance Due (₹)</label><input id="dl-bal" type="number" value="0" min="0"></div>
+          <div class="field"><label>Payment Mode</label>
+            <select id="dl-mode"><option>Bank Transfer</option><option>UPI</option><option>Cash</option><option>Credit</option></select>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary">+ Add Purchase</button>
+      </form>
+    </div>
+    <div class="card">
+      <div class="card-header"><h2>Dealer Purchases Register</h2></div>
+      <div class="table-wrap" id="dealers-table"></div>
+    </div>
+  </section>
+
+  <!-- SERVICE & STAMPING -->
+  <section id="tab-service" class="tab-panel">
+    <div class="card">
+      <div class="card-header"><h2>New Service / Stamping Job Card</h2></div>
+      <form id="service-form" onsubmit="addService(event)">
+        <div class="form-grid">
+          <div class="field"><label>Job Date *</label><input id="sv-date" type="date" required></div>
+          <div class="field"><label>Customer Name *</label><input id="sv-cust" required></div>
+          <div class="field"><label>Phone</label><input id="sv-phone"></div>
+          <div class="field"><label>Machine Brand &amp; Model *</label><input id="sv-model" required placeholder="e.g. Essae DS-252"></div>
+          <div class="field"><label>Capacity</label><input id="sv-cap" placeholder="e.g. 20 kg" oninput="onServiceCapacityChange()"></div>
+          <div class="field"><label>Serial Number</label><input id="sv-sn"></div>
+          <div class="field"><label>Work Type</label>
+            <select id="sv-type">
+              <option>Repair + Stamping</option>
+              <option>Stamping Only</option>
+              <option>Repair Only</option>
+              <option>AMC Service</option>
+            </select>
+          </div>
+          <div class="field"><label>Issue / Work Description</label><input id="sv-issue"></div>
+          <div class="field"><label>Technician</label><input id="sv-tech" value="Karthik"></div>
+          <div class="field"><label>Job Status</label>
+            <select id="sv-status">
+              <option>Pending</option>
+              <option>Delivered</option>
+            </select>
+          </div>
+          <div class="field"><label>Payment Mode</label>
+            <select id="sv-mode">
+              <option>Cash</option>
+              <option>UPI</option>
+              <option>Credit</option>
+            </select>
+          </div>
+          <div class="field"><label>Stamping Quarter (A/B/C/D)</label>
+            <select id="sv-qtr">
+              <option value="A">A (Jan–Mar)</option>
+              <option value="B">B (Apr–Jun)</option>
+              <option value="C">C (Jul–Sep)</option>
+              <option value="D">D (Oct–Dec)</option>
+            </select>
+          </div>
+          <div class="field"><label>Service Charge (₹) *</label><input id="sv-amt" type="number" required min="0"></div>
+        </div>
+        <button type="submit" class="btn btn-primary">+ Add Job Card</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><h2>Service &amp; Stamping Log</h2></div>
+      <div class="table-wrap" id="service-table"></div>
+    </div>
+  </section>
+
+  <!-- DAILY EXPENSES -->
+  <section id="tab-expenses" class="tab-panel">
+    <div class="card">
+      <div class="card-header"><h2>Add Daily Expense</h2></div>
+      <form id="expense-form" onsubmit="addExpense(event)">
+        <div class="form-grid">
+          <div class="field"><label>Expense Date *</label><input id="ex-date" type="date" required></div>
+          <div class="field" id="qt-cat-wrap"><label>Category</label>
+            <select id="ex-cat">
+              <option>Petrol/Travel</option>
+              <option>Spares</option>
+              <option>Courier</option>
+              <option>Tea/Snacks</option>
+              <option>Office/Other</option>
+            </select>
+          </div>
+          <div class="field"><label>Description *</label><input id="ex-desc" required placeholder="e.g. Field service visit"></div>
+          <div class="field"><label>Paid To</label><input id="ex-to" placeholder="e.g. Karthik"></div>
+          <div class="field"><label>Payment Mode</label>
+            <select id="ex-mode">
+              <option>Cash</option>
+              <option>UPI</option>
+            </select>
+          </div>
+          <div class="field"><label>Amount (₹) *</label><input id="ex-amt" type="number" required min="0"></div>
+        </div>
+        <button type="submit" class="btn btn-primary">+ Add Expense</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><h2>Daily Expenses Log</h2></div>
+      <div class="table-wrap" id="expenses-table"></div>
+    </div>
+  </section>
+
+  <!-- CASH REGISTER -->
+  <section id="tab-register" class="tab-panel">
+    <div class="card">
+      <div class="card-header"><h2>End-of-Day Cash &amp; Account Reconciliation</h2></div>
+      <div class="two-col">
+        <div>
+          <div class="form-grid" style="grid-template-columns:1fr;">
+            <div class="field"><label>Opening Cash in Hand (₹)</label><input id="reg-open" type="number" value="0" oninput="renderRegister()"></div>
+            <div class="field"><label>Old Credit / Balance Recovered Today (₹)</label><input id="reg-rec" type="number" value="0" oninput="renderRegister()"></div>
+            <div class="field"><label>UPI / Bank Transfers Received (Non-Cash) (₹)</label><input id="reg-upi" type="number" value="0" oninput="renderRegister()"></div>
+            <div class="field"><label>Credit Sales / Unpaid Bills Given Today (₹)</label><input id="reg-credit" type="number" value="0" oninput="renderRegister()"></div>
+          </div>
+          <button class="btn btn-light btn-sm" onclick="saveRegisterInputs()">Save Cash Register Inputs</button>
+        </div>
+        <div>
+          <table class="summary-table" id="register-summary"></table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MONTHLY P&L -->
+  <section id="tab-pl" class="tab-panel">
+    <div class="two-col">
+      <div class="card">
+        <div class="card-header"><h2>Monthly Profit &amp; Loss (P&amp;L)</h2></div>
+        <div class="form-grid" style="grid-template-columns:1fr;">
+          <div class="field"><label>Cost of Machines Sold (Auto from Sold Dealer Price or Override) (₹)</label><input id="pl-cogs" type="number" oninput="renderPL()"></div>
+          <div class="field"><label>Shop Rent, Electricity &amp; Salaries (Monthly Fixed) (₹)</label><input id="pl-fixed" type="number" value="0" oninput="renderPL()"></div>
+          <div class="field"><label>Legal Metrology / Govt Stamping Fees Paid (₹)</label><input id="pl-stamp" type="number" value="0" oninput="renderPL()"></div>
+        </div>
+        <button class="btn btn-light btn-sm" onclick="savePLInputs()" style="margin-bottom:14px;">Save Monthly Inputs</button>
+        <table class="summary-table" id="pl-table"></table>
+      </div>
+      <div class="card">
+        <div class="card-header"><h2>Closing Stock Asset Valuation</h2></div>
+        <table class="summary-table" id="valuation-table"></table>
+      </div>
+    </div>
+  </section>
+
+  <!-- GST FILING -->
+  <section id="tab-gst" class="tab-panel">
+    <div class="kpi-grid" id="gst-kpis"></div>
+    <div class="two-col">
+      <div class="card">
+        <div class="card-header">
+          <h2>B2B Sales (GSTR-1)</h2>
+          <button class="btn btn-light btn-sm" onclick="exportGSTCsv('b2b')">Export CSV</button>
+        </div>
+        <form onsubmit="addGstB2B(event)" style="margin-bottom:14px;">
+          <div class="form-grid">
+            <div class="field"><label>Date *</label><input id="gst-b2b-date" type="date" required></div>
+            <div class="field"><label>Invoice No *</label><input id="gst-b2b-inv" required placeholder="INV-102"></div>
+            <div class="field"><label>Customer Name *</label><input id="gst-b2b-name" required></div>
+            <div class="field"><label>Customer GSTIN *</label><input id="gst-b2b-gstin" required placeholder="33ABCDE1234F1Z5" style="text-transform:uppercase;"></div>
+            <div class="field"><label>Taxable Value (₹) *</label><input id="gst-b2b-val" type="number" required min="0" step="0.01"></div>
+            <div class="field"><label>GST Rate %</label>
+              <select id="gst-b2b-rate"><option value="18">18%</option><option value="12">12%</option><option value="5">5%</option><option value="28">28%</option></select>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">+ Add B2B Invoice</button>
+        </form>
+        <div class="table-wrap" id="gst-b2b-table"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Purchase ITC (GSTR-2B)</h2>
+          <button class="btn btn-light btn-sm" onclick="exportGSTCsv('gstr2b')">Export CSV</button>
+        </div>
+        <form onsubmit="addGst2B(event)" style="margin-bottom:14px;">
+          <div class="form-grid">
+            <div class="field"><label>Date *</label><input id="gst-2b-date" type="date" required></div>
+            <div class="field"><label>Invoice No *</label><input id="gst-2b-inv" required placeholder="SUP-45"></div>
+            <div class="field"><label>Supplier Name *</label><input id="gst-2b-name" required></div>
+            <div class="field"><label>Supplier GSTIN *</label><input id="gst-2b-gstin" required placeholder="33XYZAB5678G1Z2" style="text-transform:uppercase;"></div>
+            <div class="field"><label>Taxable Value (₹) *</label><input id="gst-2b-val" type="number" required min="0" step="0.01"></div>
+            <div class="field"><label>GST Rate %</label>
+              <select id="gst-2b-rate"><option value="18">18%</option><option value="12">12%</option><option value="5">5%</option><option value="28">28%</option></select>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">+ Add Purchase (2B)</button>
+        </form>
+        <div class="table-wrap" id="gst-2b-table"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACCOUNT & SHOP DETAILS -->
+  <section id="tab-settings" class="tab-panel">
+    <div class="card">
+      <div class="card-header"><h2>Shop &amp; Bank Account Details (Shown on Invoices)</h2></div>
+      <form onsubmit="saveAccountDetails(event)">
+        <div class="form-grid">
+          <div class="field"><label>Shop Name</label><input id="acc-shop" placeholder="SRI VELAVAN WEIGHING SYSTEM & SERVICE"></div>
+          <div class="field"><label>Phone</label><input id="acc-phone" placeholder="e.g. 9842100000"></div>
+          <div class="field"><label>GSTIN</label><input id="acc-gstin" placeholder="e.g. 33ABCDE1234F1Z5" style="text-transform:uppercase;"></div>
+          <div class="field"><label>Address</label><input id="acc-addr" placeholder="Shop street, city, pincode"></div>
+          <div class="field"><label>Bank Name</label><input id="acc-bank" placeholder="e.g. State Bank of India"></div>
+          <div class="field"><label>Account Holder Name</label><input id="acc-holder" placeholder="Sri Velavan Weighing System"></div>
+          <div class="field"><label>Account Number</label><input id="acc-no" placeholder="Account number"></div>
+          <div class="field"><label>IFSC Code</label><input id="acc-ifsc" placeholder="e.g. SBIN0001234" style="text-transform:uppercase;"></div>
+          <div class="field"><label>Branch</label><input id="acc-branch" placeholder="Branch name"></div>
+          <div class="field"><label>UPI ID</label><input id="acc-upi" placeholder="e.g. srivelavan@upi"></div>
+        </div>
+        <button type="submit" class="btn btn-primary">Save Account Details</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<div class="modal-backdrop" id="barcode-modal" onclick="if(event.target===this)closeBarcodeModal()">
+  <div class="modal-box">
+    <div class="card-header no-print">
+      <h2 id="barcode-modal-title">Machine Barcodes</h2>
+      <div class="toolbar">
+        <button class="btn btn-primary btn-sm" onclick="window.print()">Print Labels</button>
+        <button class="btn btn-light btn-sm" onclick="closeBarcodeModal()">Close</button>
+      </div>
+    </div>
+    <div id="barcode-print-area" class="barcode-grid"></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="setup-screen" style="background:rgba(31,78,120,0.92);z-index:2000;">
+  <div class="modal-box" style="max-width:680px;">
+    <h2 style="color:var(--primary);margin-bottom:4px;">Welcome — Shop Setup</h2>
+    <p style="font-size:0.86rem;color:var(--muted);margin-bottom:16px;">Enter your shop, GST, and bank account details once before starting. You can edit them anytime in the Account Details tab.</p>
+    <form onsubmit="completeSetup(event)">
+      <div class="form-grid">
+        <div class="field"><label>Shop Name *</label><input id="su-shop" required value="SRI VELAVAN WEIGHING SYSTEM & SERVICE"></div>
+        <div class="field"><label>Owner / Contact Person</label><input id="su-owner" placeholder="Owner name"></div>
+        <div class="field"><label>Phone Number *</label><input id="su-phone" required placeholder="e.g. 9842100000"></div>
+        <div class="field"><label>GST Number (GSTIN)</label><input id="su-gstin" placeholder="e.g. 33ABCDE1234F1Z5" style="text-transform:uppercase;"></div>
+        <div class="field"><label>Shop Address</label><input id="su-addr" placeholder="Street, City, Pincode"></div>
+        <div class="field"><label>Bank Name</label><input id="su-bank" placeholder="e.g. State Bank of India"></div>
+        <div class="field"><label>Account Holder Name</label><input id="su-holder" placeholder="Account holder name"></div>
+        <div class="field"><label>Account Number</label><input id="su-no" placeholder="Account number"></div>
+        <div class="field"><label>IFSC Code</label><input id="su-ifsc" placeholder="e.g. SBIN0001234" style="text-transform:uppercase;"></div>
+        <div class="field"><label>Branch</label><input id="su-branch" placeholder="Branch name"></div>
+        <div class="field"><label>UPI ID</label><input id="su-upi" placeholder="e.g. srivelavan@upi"></div>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:12px;">
+        <button type="button" class="btn btn-light" onclick="skipSetup()">Skip for Now</button>
+        <button type="submit" class="btn btn-primary">Save &amp; Enter App</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="invoice-modal" onclick="if(event.target===this)closeInvoiceModal()">
+  <div class="modal-box" style="max-width:920px;">
+    <div class="card-header no-print">
+      <h2 id="invoice-modal-title">Customer Invoice</h2>
+      <div class="toolbar">
+        <select id="invoice-page-size" style="padding:4px 8px;font-size:0.8rem;">
+          <option value="A4">A4 Print</option>
+          <option value="A5">A5 Print</option>
+        </select>
+        <a id="invoice-wa-link" class="btn btn-success btn-sm" target="_blank" rel="noopener">💬 Send WhatsApp</a>
+        <button class="btn btn-primary btn-sm" onclick="printInvoiceWithSize()">🖨 Print</button>
+        <button class="btn btn-light btn-sm" onclick="closeInvoiceModal()">✖ Close</button>
+      </div>
+    </div>
+    <div id="invoice-print-area"></div>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = "sri_velavan_data_v1";
+
+const DEFAULT_DATA = {
+  stock: [
+    { Serial_Number: "458921", Category: "Weighing Machine", Manufacturer: "Essae", Model_Name: "DS-252 Table Top", Capacity_Accuracy: "30 kg / 5g", Platter_or_Hopper: "250 x 300 mm", Stamping_Status: "Stamped", Stamping_Quarter: "Q4/2026", Dealer_Price: 4200, Selling_Price: 5500, Stock_Status: "In Stock", Inward_Date: "2026-12-01", Sold_Date: "", Sold_Bill_No: "", Notes: "Ready for delivery" },
+    { Serial_Number: "458922", Category: "Weighing Machine", Manufacturer: "Essae", Model_Name: "DS-252 Table Top", Capacity_Accuracy: "30 kg / 5g", Platter_or_Hopper: "250 x 300 mm", Stamping_Status: "Unstamped", Stamping_Quarter: "", Dealer_Price: 4200, Selling_Price: 5500, Stock_Status: "In Stock", Inward_Date: "2026-12-05", Sold_Date: "", Sold_Bill_No: "", Notes: "Pending stamping" },
+    { Serial_Number: "882104", Category: "Weighing Machine", Manufacturer: "Phoenix", Model_Name: "Platform Scale", Capacity_Accuracy: "100 kg / 10g", Platter_or_Hopper: "400 x 400 mm", Stamping_Status: "Stamped", Stamping_Quarter: "Q4/2026", Dealer_Price: 6500, Selling_Price: 8200, Stock_Status: "Sold", Inward_Date: "2026-11-20", Sold_Date: "2026-12-18", Sold_Bill_No: "INV-101", Notes: "Sold to grocery store" },
+    { Serial_Number: "CC99201", Category: "Cash Counting Machine", Manufacturer: "Godrej", Model_Name: "Crusader Lite", Capacity_Accuracy: "Loose Note Counter", Platter_or_Hopper: "200 Notes Hopper", Stamping_Status: "Not Applicable", Stamping_Quarter: "", Dealer_Price: 5800, Selling_Price: 7500, Stock_Status: "In Stock", Inward_Date: "2026-12-10", Sold_Date: "", Sold_Bill_No: "", Notes: "Includes external display" },
+    { Serial_Number: "MX77412", Category: "Cash Counting Machine", Manufacturer: "Maxsell", Model_Name: "MX50i Mix Value", Capacity_Accuracy: "Mix Value Counter", Platter_or_Hopper: "300 Notes Hopper", Stamping_Status: "Not Applicable", Stamping_Quarter: "", Dealer_Price: 14500, Selling_Price: 18000, Stock_Status: "In Stock", Inward_Date: "2026-12-12", Sold_Date: "", Sold_Bill_No: "", Notes: "UV/MG/IR detection" }
+  ],
+  sales: [
+    { Sale_ID: "SAL-001", Sale_Date: "2026-12-18", Bill_No: "INV-101", Customer_Name: "Murugan Provision Store", Customer_Phone: "9842100001", Serial_Number: "882104", Payment_Mode: "UPI", Sale_Amount: 8200, Balance_Due: 0, Warranty_Months: 12, Next_Stamping_Due: "2027-12-18", Remarks: "Stamped Q4/2026 delivered" }
+  ],
+  service: [
+    { Job_ID: "JOB-001", Job_Date: "2026-12-19", Customer_Name: "Theni Super Market", Customer_Phone: "9842100002", Machine_Brand_Model: "Essae DS-252", Capacity: "30 kg", Serial_Number: "331098", Work_Type: "Repair + Stamping", Issue_Description: "Load cell + battery replaced & stamped", Technician_Name: "Karthik", Job_Status: "Delivered", Payment_Mode: "Cash", Service_Charge: 1450, Next_Stamping_Due: "2027-12-19" }
+  ],
+  expenses: [
+    { Expense_ID: "EXP-001", Expense_Date: "2026-12-19", Category: "Petrol/Travel", Description: "Field service visit to Bodinayakanur", Paid_To: "Karthik", Payment_Mode: "Cash", Amount: 250 }
+  ],
+  spares: [
+    { id: "SPR-001", Category: "Battery", Name: "6V 4.5Ah SMF Battery", Spec: "Table Top Scale", Qty: 8, Dealer_Price: 260, Selling_Price: 450 },
+    { id: "SPR-002", Category: "Load Cell", Name: "30 kg Load Cell", Spec: "Standard Aluminum", Qty: 4, Dealer_Price: 420, Selling_Price: 750 },
+    { id: "SPR-003", Category: "Board", Name: "Universal Motherboard", Spec: "LED Red/Green", Qty: 3, Dealer_Price: 650, Selling_Price: 1100 }
+  ],
+  register: { open: 0, rec: 0, upi: 8200, credit: 0 },
+  pl: { fixed: 0, stamp: 0 },
+  gstB2B: [],
+  gst2B: [],
+  account: { shop: "SRI VELAVAN WEIGHING SYSTEM & SERVICE", phone: "9787772927", gstin: "33AHHPN4220B1Z0", addr: "19, S.K. Street, Near Old Bus Stop, Theni", bank: "", holder: "", no: "", ifsc: "", branch: "", upi: "" }
+};
+
+const SUPABASE_URL = "https://timnfuhfthnqamhlterf.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRpbW5mdWhmdGhucWFtaGx0ZXJmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgzNzQ2OTEsImV4cCI6MjExMzk1MDY5MX0.vRLfilIROvQeO40nj3FRpZMdx1BMfFDe7zT6Lso5bT4";
+const SUPABASE_HEADERS = {
+  "apikey": SUPABASE_ANON_KEY,
+  "Authorization": "Bearer " + SUPABASE_ANON_KEY,
+  "Content-Type": "application/json"
+};
+
+let db = loadData();
+let _cloudSaveTimer = null;
+
+function loadData() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return JSON.parse(JSON.stringify(DEFAULT_DATA));
+}
+
+function saveData() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+  clearTimeout(_cloudSaveTimer);
+  _cloudSaveTimer = setTimeout(pushToCloud, 300);
+}
+
+async function pushToCloud() {
+  try {
+    await fetch(`${SUPABASE_URL}/rest/v1/app_state`, {
+      method: "POST",
+      headers: Object.assign({}, SUPABASE_HEADERS, { "Prefer": "resolution=merge-duplicates" }),
+      body: JSON.stringify({ id: "main", data: db, updated_at: new Date().toISOString() })
+    });
+  } catch (e) {
+    console.warn("Cloud sync push failed:", e);
+  }
+}
+
+async function syncFromCloud() {
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/app_state?id=eq.main&select=data,updated_at`, {
+      headers: SUPABASE_HEADERS
+    });
+    if (!res.ok) return;
+    const rows = await res.json();
+    if (rows && rows.length && rows[0].data) {
+      db = rows[0].data;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+      if (typeof renderAll === "function") renderAll();
+    } else {
+      pushToCloud();
+    }
+  } catch (e) {
+    console.warn("Cloud sync pull failed:", e);
+  }
+}
+
+window.addEventListener("load", () => { syncFromCloud(); });
+
+function fmt(n) {
+  return "₹" + Number(n || 0).toLocaleString("en-IN");
+}
+
+function toast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 2500);
+}
+
+function addOneYear(dateStr) {
+  if (!dateStr) return "";
+  const parts = String(dateStr).split("-");
+  if (parts.length === 3) {
+    return `${Number(parts[0]) + 1}-${parts[1]}-${parts[2]}`;
+  }
+  const d = new Date(dateStr);
+  d.setFullYear(d.getFullYear() + 1);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+function todayStr() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+function formatDisplayDate(dateStr) {
+  if (!dateStr) return "";
+  const parts = String(dateStr).split("-");
+  if (parts.length === 3) return `${parts[2]}-${parts[1]}-${parts[0]}`;
+  return dateStr;
+}
+
+// Tabs
+document.getElementById("tabs").addEventListener("click", e => {
+  if (e.target.tagName !== "BUTTON") return;
+  document.querySelectorAll("#tabs button").forEach(b => b.classList.remove("active"));
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+  e.target.classList.add("active");
+  document.getElementById("tab-" + e.target.dataset.tab).classList.add("active");
+});
+
+function renderAll() {
+  if (!db.spares) db.spares = [];
+  if (!db.gstB2B) db.gstB2B = [];
+  if (!db.gst2B) db.gst2B = [];
+  if (!db.categories) db.categories = ["Weighing Machine", "Weighing Machine (Platform Type)", "Cash Counting Machine", "Billing Machine", "Sealing Machine"];
+  if (!db.customers) db.customers = [];
+  if (!db.purchases) db.purchases = [];
+  renderCategoryOptions();
+  renderCustomers();
+  renderDealers();
+  renderDashboard();
+  renderStock();
+  renderSpares();
+  renderSales();
+  renderService();
+  renderExpenses();
+  renderRegister();
+  renderPL();
+  renderGST();
+  populateSaleDropdown();
+}
+
+function renderDashboard() {
+  const inStock = db.stock.filter(s => s.Stock_Status === "In Stock");
+  const unstamped = inStock.filter(s => s.Stamping_Status === "Unstamped");
+
+  document.getElementById("dash-sales").innerHTML = db.sales.length ? `
+    <table><thead><tr><th>Bill</th><th>Customer</th><th>SN</th><th class="num">Amount</th><th>Action</th></tr></thead>
+    <tbody>${db.sales.slice().reverse().slice(0,5).map(s => `
+      <tr><td><strong>${s.Bill_No}</strong></td><td>${s.Customer_Name}</td><td>${s.Serial_Number}</td><td class="num">${fmt(s.Sale_Amount)}</td>
+      <td style="white-space:nowrap;">
+        <button class="btn btn-primary btn-sm" onclick="openInvoice('${s.Sale_ID}')" title="Preview">👁 Preview</button>
+        <button class="btn btn-success btn-sm" onclick="openInvoice('${s.Sale_ID}');setTimeout(printInvoiceWithSize,300);" title="Print">🖨 Print</button>
+        <button class="btn btn-light btn-sm" onclick="editSale('${s.Sale_ID}')" title="Edit">✏️</button>
+      </td></tr>
+    `).join("")}</tbody></table>
+  ` : `<div class="empty">No sales yet.</div>`;
+
+  document.getElementById("dash-service").innerHTML = db.service.length ? `
+    <table><thead><tr><th>Job ID</th><th>Customer</th><th>Work</th><th>Status</th><th class="num">Charge</th><th>Action</th></tr></thead>
+    <tbody>${db.service.slice().reverse().slice(0,5).map(j => `
+      <tr><td><strong>${j.Job_ID}</strong></td><td>${j.Customer_Name}</td><td>${j.Work_Type}</td>
+      <td><span class="badge ${j.Job_Status === 'Delivered' ? 'badge-green' : 'badge-amber'}">${j.Job_Status}</span></td>
+      <td class="num">${fmt(j.Service_Charge)}</td>
+      <td style="white-space:nowrap;">
+        <button class="btn btn-primary btn-sm" onclick="openServicePreview('${j.Job_ID}')" title="Preview">👁 Preview</button>
+        <button class="btn btn-success btn-sm" onclick="openServicePreview('${j.Job_ID}');setTimeout(printInvoiceWithSize,300);" title="Print">🖨 Print</button>
+      </td></tr>
+    `).join("")}</tbody></table>
+  ` : `<div class="empty">No service jobs yet.</div>`;
+
+  document.getElementById("dash-unstamped").innerHTML = unstamped.length ? `
+    <table><thead><tr><th>Serial No</th><th>Customer Name</th><th>Place</th><th>Brand</th><th>Model</th><th>Stamping Due</th><th>Action</th></tr></thead>
+    <tbody>${unstamped.map(s => {
+      const saleMatch = (db.sales || []).find(x => x.Serial_Number === s.Serial_Number);
+      const svcMatch = (db.service || []).find(x => x.Serial_Number === s.Serial_Number);
+      const custName = saleMatch?.Customer_Name || svcMatch?.Customer_Name || "In Stock";
+      const custPlace = (db.customers || []).find(c => c.name.toLowerCase() === custName.toLowerCase())?.place || "-";
+      const stampDue = saleMatch?.Next_Stamping_Due || svcMatch?.Next_Stamping_Due || "Pending";
+      const custPhone = (saleMatch?.Customer_Phone || svcMatch?.Customer_Phone || (db.customers || []).find(c => c.name.toLowerCase() === custName.toLowerCase())?.phone || "").replace(/\D/g, "");
+      const waMsg = encodeURIComponent(`Sri Velavan Weighing System & Service\nStamping Reminder!\nCustomer: ${custName}\nSerial No: ${s.Serial_Number}\nMachine: ${s.Manufacturer} ${s.Model_Name}\nStamping Due: ${stampDue}\nPlease contact us to complete your Legal Metrology stamping.`);
+      const waUrl = custPhone ? `https://wa.me/91${custPhone}?text=${waMsg}` : `https://wa.me/?text=${waMsg}`;
+      return `
+      <tr><td><strong>${s.Serial_Number}</strong></td><td>${custName}</td><td>${custPlace}</td><td>${s.Manufacturer}</td><td>${s.Model_Name}</td><td><span class="badge badge-amber">${stampDue}</span></td>
+      <td style="white-space:nowrap;">
+        <button class="btn btn-primary btn-sm" onclick="openStockPreview('${s.Serial_Number}')" title="Preview">👁 Preview</button>
+        <button class="btn btn-success btn-sm" onclick="openStockPreview('${s.Serial_Number}');setTimeout(printInvoiceWithSize,300);" title="Print">🖨 Print</button>
+        <a class="btn btn-danger btn-sm" href="${waUrl}" target="_blank" rel="noopener" title="Send WhatsApp Stamping Reminder">🔔</a>
+      </td></tr>`;
+    }).join("")}</tbody></table>
+  ` : `<div class="empty">All in-stock weighing machines are stamped!</div>`;
+}
+
+function renderStock() {
+  const sumEl = document.getElementById("stock-summary-kpis");
+  if (sumEl) {
+    const now = new Date();
+    const curMonth = now.toISOString().slice(0, 7);
+    const weekAgo = new Date(now.getTime() - 7 * 86400000).toISOString().slice(0, 10);
+    const totalCount = db.stock.length;
+    const totalVal = db.stock.reduce((a, b) => a + Number(b.Dealer_Price || 0), 0);
+    const monthRows = db.stock.filter(s => (s.Inward_Date || "").startsWith(curMonth));
+    const weekRows = db.stock.filter(s => (s.Inward_Date || "") >= weekAgo);
+    sumEl.innerHTML = `
+      <div class="kpi"><div class="label">Total Stock Entry</div><div class="value">${totalCount}</div><div class="sub">Dealer value: ${fmt(totalVal)}</div></div>
+      <div class="kpi green"><div class="label">Monthly Stock Entry</div><div class="value">${monthRows.length}</div><div class="sub">${curMonth}</div></div>
+      <div class="kpi amber"><div class="label">Weekly Stock Entry</div><div class="value">${weekRows.length}</div><div class="sub">Last 7 days</div></div>
+    `;
+  }
+  const q = document.getElementById("stock-search").value.toLowerCase();
+  const cat = document.getElementById("stock-cat-filter").value;
+  const st = document.getElementById("stock-status-filter").value;
+  const rows = db.stock.filter(s =>
+    (!cat || s.Category === cat) &&
+    (!st || s.Stock_Status === st) &&
+    (!q || [s.Serial_Number, s.Manufacturer, s.Model_Name, s.Notes].join(" ").toLowerCase().includes(q))
+  );
+
+  document.getElementById("stock-table").innerHTML = rows.length ? `
+    <table>
+      <thead><tr>
+        <th>Serial No</th><th>Category</th><th>Brand / Model</th><th>Capacity</th><th>Stamping</th>
+        <th class="num">Dealer</th><th class="num">Selling</th><th>Status</th><th>Action</th>
+      </tr></thead>
+      <tbody>
+        ${rows.map(s => `
+          <tr>
+            <td><strong>${s.Serial_Number}</strong></td>
+            <td>${s.Category === "Weighing Machine" ? "Weighing" : "Cash Counter"}</td>
+            <td>${s.Manufacturer} ${s.Model_Name}</td>
+            <td>${s.Capacity_Accuracy || "-"}</td>
+            <td><span class="badge ${s.Stamping_Status === 'Stamped' ? 'badge-green' : s.Stamping_Status === 'Unstamped' ? 'badge-amber' : 'badge-gray'}">${s.Stamping_Status}${s.Stamping_Quarter ? " ("+s.Stamping_Quarter+")" : ""}</span></td>
+            <td class="num">${fmt(s.Dealer_Price)}</td>
+            <td class="num">${fmt(s.Selling_Price)}</td>
+            <td><span class="badge ${s.Stock_Status === 'In Stock' ? 'badge-blue' : 'badge-gray'}">${s.Stock_Status}</span></td>
+            <td>
+              <button class="btn btn-light btn-sm" onclick="openSingleBarcode('${s.Serial_Number}')">Barcode</button>
+              ${s.Stamping_Status === "Unstamped" ? `<button class="btn btn-success btn-sm" onclick="markStamped('${s.Serial_Number}')">Stamp</button>` : ""}
+              <button class="btn btn-danger btn-sm" onclick="deleteStock('${s.Serial_Number}')">Del</button>
+            </td>
+          </tr>
+        `).join("")}
+      </tbody>
+    </table>
+  ` : `<div class="empty">No matching stock items.</div>`;
+}
+
+function toggleAddCategoryBox() {
+  const box = document.getElementById("st-cat-add-box");
+  if (!box) return;
+  box.style.display = box.style.display === "flex" ? "none" : "flex";
+  if (box.style.display === "flex") document.getElementById("st-cat-new")?.focus();
+}
+
+function saveNewCategory() {
+  const input = document.getElementById("st-cat-new");
+  const clean = (input?.value || "").trim();
+  if (!clean) { toast("Enter a category name!"); return; }
+  if (!db.categories) db.categories = ["Weighing Machine", "Weighing Machine (Platform Type)", "Cash Counting Machine", "Billing Machine", "Sealing Machine"];
+  if (!db.categories.includes(clean)) {
+    db.categories.push(clean);
+    saveData();
+  }
+  renderCategoryOptions();
+  document.getElementById("st-cat").value = clean;
+  onStockCategoryChange();
+  input.value = "";
+  document.getElementById("st-cat-add-box").style.display = "none";
+  toast("Category added: " + clean);
+}
+
+function addCustomCategory() { toggleAddCategoryBox(); }
+
+function renderCategoryOptions() {
+  const cats = db.categories || ["Weighing Machine", "Weighing Machine (Platform Type)", "Cash Counting Machine", "Billing Machine", "Sealing Machine"];
+  const sel = document.getElementById("st-cat");
+  const filter = document.getElementById("stock-cat-filter");
+  const prev = sel.value;
+  sel.innerHTML = cats.map(c => `<option>${c}</option>`).join("");
+  if (cats.includes(prev)) sel.value = prev;
+  if (filter) {
+    const fprev = filter.value;
+    filter.innerHTML = `<option value="">All Categories</option>` + cats.map(c => `<option>${c}</option>`).join("");
+    filter.value = fprev;
+  }
+}
+
+function autoFillCapacityFromModel() {
+  const txt = (document.getElementById("st-model")?.value || "").toLowerCase();
+  const capEl = document.getElementById("st-cap");
+  if (!capEl) return;
+  if (txt.includes("500")) capEl.value = "Max 500 kg / Min 1 kg / e: 50 g (Class III)";
+  else if (txt.includes("300")) capEl.value = "Max 300 kg / Min 1 kg / e: 50 g (Class III)";
+  else if (txt.includes("200")) capEl.value = "Max 200 kg / Min 400 g / e: 20 g (Class III)";
+  else if (txt.includes("100")) capEl.value = "Max 100 kg / Min 200 g / e: 10 g (Class III)";
+  else if (txt.includes("50")) capEl.value = "Max 50 kg / Min 100 g / e: 10 g (Class III)";
+  else if (txt.includes("30")) capEl.value = "Max 30 kg / Min 5 g / e: 5 g (Class III)";
+  else if (txt.includes("20")) capEl.value = "Max 20 kg / Min 40 g / e: 2 g (Class III)";
+  else if (txt.includes("10")) capEl.value = "Max 10 kg / Min 20 g / e: 1 g (Class III)";
+}
+
+function addCustomSpareCategory() {
+  const name = prompt("Enter new Spare Part category (e.g. Transformer, Indicator, Wire):");
+  if (!name || !name.trim()) return;
+  const clean = name.trim();
+  const sel = document.getElementById("sp-cat");
+  const filter = document.getElementById("spares-cat-filter");
+  if (![...sel.options].some(o => o.value === clean)) {
+    const opt = document.createElement("option");
+    opt.value = clean; opt.textContent = clean;
+    sel.appendChild(opt);
+  }
+  if (filter && ![...filter.options].some(o => o.value === clean)) {
+    const opt = document.createElement("option");
+    opt.value = clean; opt.textContent = clean;
+    filter.appendChild(opt);
+  }
+  sel.value = clean;
+  toast("Spare category added: " + clean);
+}
+
+function onStockCategoryChange() {
+  const cat = document.getElementById("st-cat").value;
+  // Auto-fill from the latest item in this category
+  const last = [...(db.stock || [])].reverse().find(s => s.Category === cat);
+  if (last) {
+    document.getElementById("st-mfg").value = last.Manufacturer || "";
+    document.getElementById("st-model").value = last.Model_Name || "";
+    document.getElementById("st-cap").value = last.Capacity_Accuracy || "";
+    document.getElementById("st-platter").value = last.Platter_or_Hopper || "";
+    document.getElementById("st-stamp").value = last.Stamping_Status || "Stamped";
+    document.getElementById("st-dealer").value = last.Dealer_Price || "";
+    document.getElementById("st-sell").value = last.Selling_Price || "";
+  }
+}
+
+function addQuickCustomer() {
+  document.querySelector('[data-tab="customers"]')?.click();
+  document.getElementById("cu-name")?.focus();
+}
+
+function saveCustomerForm(e) {
+  e.preventDefault();
+  if (!db.customers) db.customers = [];
+  const orig = (document.getElementById("cu-orig-name").value || "").trim();
+  const name = document.getElementById("cu-name").value.trim();
+  const phone = document.getElementById("cu-phone").value.trim();
+  const place = document.getElementById("cu-place").value.trim();
+  const machines = (document.getElementById("cu-machines")?.value || "").trim();
+  const sn = (document.getElementById("cu-sn")?.value || "").trim();
+  const sales = Number(document.getElementById("cu-sales")?.value || 0);
+  const service = Number(document.getElementById("cu-service")?.value || 0);
+  const balance = Number(document.getElementById("cu-balance")?.value || 0);
+  if (!name) return;
+
+  const rec = { name, phone, place, machines, sn, sales, service, balance };
+  if (orig) {
+    const idx = db.customers.findIndex(c => c.name.toLowerCase() === orig.toLowerCase());
+    if (idx >= 0) db.customers[idx] = rec;
+    else db.customers.push(rec);
+    toast("Customer updated!");
+  } else {
+    const idx = db.customers.findIndex(c => c.name.toLowerCase() === name.toLowerCase());
+    if (idx >= 0) { db.customers[idx] = rec; toast("Customer updated!"); }
+    else { db.customers.push(rec); toast("Customer added to ledger!"); }
+  }
+  saveData();
+  cancelEditCustomer();
+  renderAll();
+}
+
+function editCustomer(encodedName) {
+  const name = decodeURIComponent(encodedName);
+  const c = (db.customers || []).find(x => x.name === name);
+  const s = (db.sales || []).find(x => x.Customer_Name === name);
+  const j = (db.service || []).find(x => x.Customer_Name === name);
+  document.getElementById("cu-orig-name").value = name;
+  document.getElementById("cu-name").value = name;
+  document.getElementById("cu-phone").value = c?.phone || s?.Customer_Phone || j?.Customer_Phone || "";
+  document.getElementById("cu-place").value = c?.place || s?.Customer_Address || "";
+  document.getElementById("cu-machines").value = c?.machines || j?.Machine_Brand_Model || "";
+  if (document.getElementById("cu-sn")) document.getElementById("cu-sn").value = c?.sn || s?.Serial_Number || j?.Serial_Number || "";
+  document.getElementById("cu-sales").value = c?.sales ?? s?.Sale_Amount ?? 0;
+  document.getElementById("cu-service").value = c?.service ?? j?.Service_Charge ?? 0;
+  document.getElementById("cu-balance").value = c?.balance ?? s?.Balance_Due ?? 0;
+  document.getElementById("cu-submit-btn").textContent = "Save Changes";
+  document.getElementById("cu-cancel-btn").style.display = "inline-flex";
+  document.getElementById("cu-name").focus();
+}
+
+function cancelEditCustomer() {
+  document.getElementById("cu-orig-name").value = "";
+  document.getElementById("customer-form")?.reset();
+  document.getElementById("cu-submit-btn").textContent = "+ Add Customer";
+  document.getElementById("cu-cancel-btn").style.display = "none";
+}
+
+function deleteCustomer(encodedName) {
+  const name = decodeURIComponent(encodedName);
+  db.customers = (db.customers || []).filter(c => c.name !== name);
+  db.sales = (db.sales || []).filter(s => s.Customer_Name !== name);
+  db.service = (db.service || []).filter(j => j.Customer_Name !== name);
+  saveData();
+  renderAll();
+  toast("Customer deleted: " + name);
+}
+
+function onCustomerNameInput() {
+  const val = (document.getElementById("sa-cust")?.value || "").trim().toLowerCase();
+  const match = (db.customers || []).find(c => c.name.toLowerCase() === val);
+  if (match && match.phone) {
+    document.getElementById("sa-phone").value = match.phone;
+  }
+}
+
+function addDealerPurchase(e) {
+  e.preventDefault();
+  if (!db.purchases) db.purchases = [];
+  db.purchases.push({
+    date: document.getElementById("dl-date").value || todayStr(),
+    name: document.getElementById("dl-name").value.trim(),
+    phone: document.getElementById("dl-phone").value.trim(),
+    bill: document.getElementById("dl-bill").value.trim(),
+    item: document.getElementById("dl-item").value.trim(),
+    amt: Number(document.getElementById("dl-amt").value || 0),
+    bal: Number(document.getElementById("dl-bal").value || 0),
+    mode: document.getElementById("dl-mode").value
+  });
+  saveData(); e.target.reset();
+  document.getElementById("dl-date").value = todayStr();
+  renderDealers();
+  toast("Dealer purchase added!");
+}
+
+function renderDealers() {
+  const rows = db.purchases || [];
+  const totalAmt = rows.reduce((a, b) => a + Number(b.amt || 0), 0);
+  const totalBal = rows.reduce((a, b) => a + Number(b.bal || 0), 0);
+  const el = document.getElementById("dealers-table");
+  if (!el) return;
+  el.innerHTML = rows.length ? `
+    <table>
+      <thead><tr><th>Date</th><th>Bill No</th><th>Dealer</th><th>Item</th><th>Mode</th><th class="num">Amount</th><th class="num">Balance Due</th></tr></thead>
+      <tbody>
+        ${rows.slice().reverse().map(r => `
+          <tr>
+            <td>${r.date}</td>
+            <td><strong>${r.bill}</strong></td>
+            <td>${r.name}<br><small style="color:var(--muted)">${r.phone || ""}</small></td>
+            <td>${r.item}</td>
+            <td>${r.mode}</td>
+            <td class="num">${fmt(r.amt)}</td>
+            <td class="num"><span class="badge ${r.bal > 0 ? 'badge-red' : 'badge-green'}">${fmt(r.bal)}</span></td>
+          </tr>
+        `).join("")}
+        <tr style="background:var(--primary-light);font-weight:700;">
+          <td colspan="5">TOTAL DEALER PURCHASES</td>
+          <td class="num">${fmt(totalAmt)}</td>
+          <td class="num">${fmt(totalBal)}</td>
+        </tr>
+      </tbody>
+    </table>
+  ` : `<div class="empty">No dealer purchases recorded yet.</div>`;
+}
+
+function renderCustomers() {
+  const map = {};
+  (db.customers || []).forEach(c => {
+    map[c.name] = {
+      name: c.name,
+      phone: c.phone || "",
+      place: c.place || "",
+      machines: c.machines ? [c.machines] : [],
+      sns: c.sn ? [c.sn] : [],
+      sales: Number(c.sales || 0),
+      service: Number(c.service || 0),
+      balance: Number(c.balance || 0)
+    };
+  });
+  (db.sales || []).forEach(s => {
+    const k = s.Customer_Name || "Walk-in";
+    if (!map[k]) map[k] = { name: k, phone: s.Customer_Phone || "", place: s.Customer_Address || "", machines: [], sns: [], sales: 0, service: 0, balance: 0 };
+    if (!map[k].phone && s.Customer_Phone) map[k].phone = s.Customer_Phone;
+    if (s.Serial_Number && !map[k].sns.includes(s.Serial_Number)) map[k].sns.push(s.Serial_Number);
+    map[k].sales += Number(s.Sale_Amount || 0);
+    map[k].balance += Number(s.Balance_Due || 0);
+  });
+  (db.service || []).forEach(j => {
+    const k = j.Customer_Name || "Walk-in";
+    if (!map[k]) map[k] = { name: k, phone: j.Customer_Phone || "", place: "", machines: [], sns: [], sales: 0, service: 0, balance: 0 };
+    if (!map[k].phone && j.Customer_Phone) map[k].phone = j.Customer_Phone;
+    if (j.Machine_Brand_Model && !map[k].machines.includes(j.Machine_Brand_Model)) map[k].machines.push(j.Machine_Brand_Model);
+    if (j.Serial_Number && !map[k].sns.includes(j.Serial_Number)) map[k].sns.push(j.Serial_Number);
+    map[k].service += Number(j.Service_Charge || 0);
+  });
+
+  const rows = Object.values(map);
+  const dl = document.getElementById("customer-datalist");
+  if (dl) dl.innerHTML = rows.map(r => `<option value="${r.name}">`).join("");
+
+  const el = document.getElementById("customers-table");
+  if (!el) return;
+  el.innerHTML = rows.length ? `
+    <table>
+      <thead><tr><th>Customer Name</th><th>Phone</th><th>City / Place</th><th>Machines</th><th>Serial No.</th><th class="num">Total Sales</th><th class="num">Service Charges</th><th class="num">Total Business</th><th class="num">Balance Due</th><th>Action</th></tr></thead>
+      <tbody>
+        ${rows.map(r => `
+          <tr>
+            <td><strong>${r.name}</strong></td>
+            <td>${r.phone || "-"}</td>
+            <td>${r.place || "-"}</td>
+            <td>${r.machines && r.machines.length ? r.machines.join(", ") : "-"}</td>
+            <td>${r.sns && r.sns.length ? r.sns.join(", ") : "-"}</td>
+            <td class="num">${fmt(r.sales)}</td>
+            <td class="num">${fmt(r.service)}</td>
+            <td class="num"><strong>${fmt(r.sales + r.service)}</strong></td>
+            <td class="num"><span class="badge ${r.balance > 0 ? 'badge-red' : 'badge-green'}">${fmt(r.balance)}</span></td>
+            <td style="white-space:nowrap;">
+              <button class="btn btn-light btn-sm" onclick="editCustomer('${encodeURIComponent(r.name)}')" title="Edit Customer" style="padding:4px 8px;">✏️</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteCustomer('${encodeURIComponent(r.name)}')" title="Delete Customer" style="padding:4px 8px;">🗑️</button>
+            </td>
+          </tr>
+        `).join("")}
+      </tbody>
+    </table>
+  ` : `<div class="empty">No customers yet.</div>`;
+}
+
+function next4DigitSN() {
+  let n = 1001;
+  const existing = new Set((db.stock || []).map(s => s.Serial_Number));
+  while (existing.has(String(n))) n++;
+  return String(n).padStart(4, "0");
+}
+
+function addStock(e) {
+  e.preventDefault();
+  const sn = document.getElementById("st-sn").value.trim() || next4DigitSN();
+  if (db.stock.some(s => s.Serial_Number === sn)) {
+    toast("Serial Number already exists!");
+    return;
+  }
+  db.stock.push({
+    Serial_Number: sn,
+    Category: document.getElementById("st-cat").value,
+    Manufacturer: document.getElementById("st-mfg").value.trim(),
+    Model_Name: document.getElementById("st-model").value.trim(),
+    Capacity_Accuracy: document.getElementById("st-cap").value.trim(),
+    Platter_or_Hopper: document.getElementById("st-platter").value.trim(),
+    Stamping_Status: document.getElementById("st-stamp").value,
+    Stamping_Quarter: document.getElementById("st-qtr").value.trim(),
+    Dealer_Price: Number(document.getElementById("st-dealer").value),
+    Selling_Price: Number(document.getElementById("st-sell").value),
+    Stock_Status: "In Stock",
+    Inward_Date: document.getElementById("st-date").value || todayStr(),
+    Sold_Date: "",
+    Sold_Bill_No: "",
+    Notes: document.getElementById("st-notes").value.trim()
+  });
+  saveData();
+  e.target.reset();
+  document.getElementById("st-date").value = todayStr();
+  document.getElementById("st-sn").value = next4DigitSN();
+  renderAll();
+  toast("Stock item added! SN: " + sn);
+}
+
+function markStamped(sn) {
+  const item = db.stock.find(s => s.Serial_Number === sn);
+  if (item) {
+    item.Stamping_Status = "Stamped";
+    item.Stamping_Quarter = "Q4/2026";
+    saveData();
+    renderAll();
+    toast("Marked as Stamped!");
+  }
+}
+
+function deleteStock(sn) {
+  if (!confirm("Delete stock item " + sn + "?")) return;
+  db.stock = db.stock.filter(s => s.Serial_Number !== sn);
+  saveData();
+  renderAll();
+  toast("Stock item deleted.");
+}
+
+function populateSaleDropdown() {
+  const sel = document.getElementById("sa-sn");
+  const inStock = db.stock.filter(s => s.Stock_Status === "In Stock");
+  sel.innerHTML = inStock.length
+    ? `<option value="">-- Select In-Stock Item --</option>` + inStock.map(s => `<option value="${s.Serial_Number}">${s.Serial_Number} — ${s.Manufacturer} ${s.Model_Name} (${fmt(s.Selling_Price)})</option>`).join("")
+    : `<option value="">No items in stock</option>`;
+}
+
+function onSaleItemChange() {
+  const sn = document.getElementById("sa-sn").value;
+  const item = db.stock.find(s => s.Serial_Number === sn);
+  if (item) document.getElementById("sa-amt").value = item.Selling_Price;
+}
+
+function addSale(e) {
+  e.preventDefault();
+  const sn = document.getElementById("sa-sn").value;
+  const item = db.stock.find(s => s.Serial_Number === sn);
+  if (!item) { toast("Please select an in-stock item."); return; }
+  const date = document.getElementById("sa-date").value;
+  const bill = document.getElementById("sa-bill").value.trim();
+  const id = "SAL-" + String(db.sales.length + 1).padStart(3, "0");
+  const warYears = Number(document.getElementById("sa-war").value || 1);
+
+  db.sales.push({
+    Sale_ID: id,
+    Sale_Date: date,
+    Bill_No: bill,
+    Customer_Name: document.getElementById("sa-cust").value.trim(),
+    Customer_Phone: document.getElementById("sa-phone").value.trim(),
+    Customer_Address: (document.getElementById("sa-addr")?.value || "").trim(),
+    Serial_Number: sn,
+    Payment_Mode: document.getElementById("sa-mode").value,
+    Sale_Amount: Number(document.getElementById("sa-amt").value),
+    Balance_Due: Number(document.getElementById("sa-bal").value || 0),
+    Due_Reminder_Date: (document.getElementById("sa-due-date")?.value || "").trim(),
+    Warranty_Years: warYears,
+    Warranty_Months: Math.round(warYears * 12),
+    Next_Stamping_Due: addOneYear(date),
+    Remarks: document.getElementById("sa-rem").value.trim()
+  });
+
+  // Automation: Mark Stock Sold
+  item.Stock_Status = "Sold";
+  item.Sold_Date = date;
+  item.Sold_Bill_No = bill;
+
+  saveData();
+  e.target.reset();
+  document.getElementById("sa-date").value = todayStr();
+  renderAll();
+  toast("Sale recorded & stock marked as Sold!");
+}
+
+function renderSales() {
+  document.getElementById("sales-table").innerHTML = db.sales.length ? `
+    <table>
+      <thead><tr>
+        <th>Sale ID</th><th>Date</th><th>Bill No</th><th>Customer</th><th>Place / Address</th><th>SN</th><th>Mode</th>
+        <th class="num">Amount</th><th class="num">Balance</th><th>Due Reminder</th><th>Warranty</th><th>Next Stamping</th><th>Action</th>
+      </tr></thead>
+      <tbody>
+        ${db.sales.slice().reverse().map(s => {
+          const warText = s.Warranty_Years ? s.Warranty_Years + " Yr" : (s.Warranty_Months ? (s.Warranty_Months / 12) + " Yr" : "1 Yr");
+          const place = s.Customer_Address || (db.customers || []).find(c => c.name.toLowerCase() === (s.Customer_Name || "").toLowerCase())?.place || "-";
+          const cleanPhone = (s.Customer_Phone || "").replace(/\D/g, "");
+          const dueMsg = encodeURIComponent(`Sri Velavan Weighing System & Service\nPayment Reminder\nCustomer: ${s.Customer_Name}\nBill No: ${s.Bill_No}\nBalance Due: Rs.${s.Balance_Due}\nDue Date: ${s.Due_Reminder_Date || "Pending"}`);
+          const dueLink = s.Balance_Due > 0 ? `<a class="badge badge-red" style="text-decoration:none;" href="${cleanPhone ? 'https://wa.me/91'+cleanPhone+'?text='+dueMsg : 'https://wa.me/?text='+dueMsg}" target="_blank" rel="noopener">🔔 ${s.Due_Reminder_Date || "Remind"}</a>` : `<span style="color:var(--muted)">-</span>`;
+          return `
+          <tr>
+            <td><strong>${s.Sale_ID}</strong></td>
+            <td>${s.Sale_Date}</td>
+            <td>${s.Bill_No}</td>
+            <td>${s.Customer_Name}<br><small style="color:var(--muted)">${s.Customer_Phone || ""}</small></td>
+            <td>${place}</td>
+            <td>${s.Serial_Number}</td>
+            <td>${s.Payment_Mode}</td>
+            <td class="num">${fmt(s.Sale_Amount)}</td>
+            <td class="num">${fmt(s.Balance_Due)}</td>
+            <td>${dueLink}</td>
+            <td>${warText}</td>
+            <td>${s.Next_Stamping_Due}</td>
+            <td style="white-space:nowrap;">
+              <button class="btn btn-primary btn-sm" onclick="openInvoice('${s.Sale_ID}')">📄 Generate</button>
+              <button class="btn btn-light btn-sm" onclick="openInvoice('${s.Sale_ID}')">👁 Preview</button>
+              <button class="btn btn-success btn-sm" onclick="openInvoice('${s.Sale_ID}');setTimeout(printInvoiceWithSize,300);">🖨 Print</button>
+            </td>
+          </tr>`;
+        }).join("")}
+      </tbody>
+    </table>
+  ` : `<div class="empty">No sales recorded yet.</div>`;
+}
+
+function onInvoiceSerialInput() {
+  const sn = (document.getElementById("qt-sn")?.value || "").trim();
+  if (!sn) return;
+  const stockItem = (db.stock || []).find(s => s.Serial_Number.toLowerCase() === sn.toLowerCase());
+  if (stockItem) {
+    document.getElementById("qt-item").value = stockItem.Model_Name || stockItem.Category || "";
+    document.getElementById("qt-mfg").value = stockItem.Manufacturer || "";
+    if (stockItem.Selling_Price) document.getElementById("qt-rate").value = stockItem.Selling_Price;
+    const capSel = document.getElementById("qt-cap");
+    if (capSel && stockItem.Capacity_Accuracy) {
+      const opt = [...capSel.options].find(o => o.text.includes(stockItem.Capacity_Accuracy.split("/")[0].trim()));
+      if (opt) capSel.value = opt.value;
+    }
+    return;
+  }
+  const spareItem = (db.spares || []).find(s => s.id.toLowerCase() === sn.toLowerCase());
+  if (spareItem) {
+    document.getElementById("qt-item").value = spareItem.Name || spareItem.Category || "";
+    document.getElementById("qt-mfg").value = spareItem.Category || "";
+    if (spareItem.Selling_Price) document.getElementById("qt-rate").value = spareItem.Selling_Price;
+  }
+}
+
+function onInvoiceCategoryChange() {
+  const cat = (document.getElementById("qt-cat")?.value || "").toLowerCase();
+  const capWrap = document.getElementById("qt-cap-wrap");
+  const capSel = document.getElementById("qt-cap");
+  const ccmWrap = document.getElementById("qt-ccm-mode-wrap");
+  const ccmSel = document.getElementById("qt-ccm-mode");
+  const ccmImgWrap = document.getElementById("qt-ccm-img-wrap");
+  const ccmImgEl = document.getElementById("qt-ccm-img");
+  const isScale = cat.includes("weighing");
+  const isCcm = cat.includes("cash counting");
+  if (capWrap) capWrap.style.display = isScale ? "flex" : "none";
+  if (!isScale && capSel) capSel.value = "";
+  if (ccmWrap) ccmWrap.style.display = isCcm ? "flex" : "none";
+  if (ccmImgWrap) ccmImgWrap.style.display = isCcm ? "flex" : "none";
+  if (!isCcm) {
+    if (ccmSel) ccmSel.value = "";
+    if (ccmImgEl) ccmImgEl.value = "";
+    if (typeof selectedCcmImgDataUrl !== "undefined") selectedCcmImgDataUrl = "";
+  }
+}
+
+function previewInvoiceBarcode() {
+  const sn = (document.getElementById("qt-sn")?.value || "").trim();
+  if (!sn) { toast("Enter Serial Number first!"); return; }
+  const mfg = (document.getElementById("qt-mfg")?.value || "Sri Velavan").trim();
+  const item = (document.getElementById("qt-item")?.value || "").trim();
+  const cap = (document.getElementById("qt-cap")?.value || "").trim();
+  const rate = Number(document.getElementById("qt-rate")?.value || 0);
+  document.getElementById("barcode-modal-title").textContent = "Invoice Barcode — SN: " + sn;
+  renderBarcodeLabels([{ Serial_Number: sn, Manufacturer: mfg, Model_Name: item, Capacity_Accuracy: cap, Selling_Price: rate }]);
+}
+
+function getQuarterLetter(dateStr) {
+  const m = dateStr ? new Date(dateStr).getMonth() : new Date().getMonth();
+  if (m <= 2) return "A";
+  if (m <= 5) return "B";
+  if (m <= 8) return "C";
+  return "D";
+}
+
+function onServiceCapacityChange() {
+  const raw = (document.getElementById("sv-cap")?.value || "").toLowerCase();
+  const num = parseFloat(raw);
+  if (!isNaN(num) && num > 0) {
+    document.getElementById("sv-amt").value = num <= 20 ? 200 : 400;
+  }
+}
+
+function addService(e) {
+  e.preventDefault();
+  const date = document.getElementById("sv-date").value;
+  const qtr = document.getElementById("sv-qtr").value || getQuarterLetter(date);
+  const id = "JOB-" + String(db.service.length + 1).padStart(3, "0");
+  db.service.push({
+    Job_ID: id,
+    Job_Date: date,
+    Customer_Name: document.getElementById("sv-cust").value.trim(),
+    Customer_Phone: document.getElementById("sv-phone").value.trim(),
+    Machine_Brand_Model: document.getElementById("sv-model").value.trim(),
+    Capacity: document.getElementById("sv-cap").value.trim(),
+    Serial_Number: document.getElementById("sv-sn").value.trim(),
+    Work_Type: document.getElementById("sv-type").value,
+    Issue_Description: document.getElementById("sv-issue").value.trim(),
+    Technician_Name: document.getElementById("sv-tech").value.trim(),
+    Job_Status: document.getElementById("sv-status").value,
+    Payment_Mode: document.getElementById("sv-mode").value,
+    Quarter: qtr,
+    Service_Charge: Number(document.getElementById("sv-amt").value),
+    Next_Stamping_Due: addOneYear(date)
+  });
+  saveData();
+  e.target.reset();
+  document.getElementById("sv-date").value = todayStr();
+  document.getElementById("sv-qtr").value = getQuarterLetter(todayStr());
+  renderAll();
+  toast("Service job added (Quarter " + qtr + ")!");
+}
+
+function markJobDelivered(id) {
+  const j = db.service.find(x => x.Job_ID === id);
+  if (j) {
+    j.Job_Status = "Delivered";
+    saveData();
+    renderAll();
+    toast("Job marked Delivered!");
+  }
+}
+
+function renderService() {
+  document.getElementById("service-table").innerHTML = db.service.length ? `
+    <table>
+      <thead><tr>
+        <th>Job ID</th><th>Date</th><th>Qtr</th><th>Customer</th><th>Machine</th><th>Work Type</th><th>Tech</th>
+        <th>Status</th><th class="num">Charge</th><th>Action</th>
+      </tr></thead>
+      <tbody>
+        ${db.service.slice().reverse().map(j => `
+          <tr>
+            <td><strong>${j.Job_ID}</strong></td>
+            <td>${j.Job_Date}</td>
+            <td><span class="badge badge-blue">Q-${j.Quarter || getQuarterLetter(j.Job_Date)}</span></td>
+            <td>${j.Customer_Name}</td>
+            <td>${j.Machine_Brand_Model} (${j.Capacity || "-"})</td>
+            <td>${j.Work_Type}</td>
+            <td>${j.Technician_Name}</td>
+            <td><span class="badge ${j.Job_Status === 'Delivered' ? 'badge-green' : 'badge-amber'}">${j.Job_Status}</span></td>
+            <td class="num">${fmt(j.Service_Charge)}</td>
+            <td>${j.Job_Status !== 'Delivered' ? `<button class="btn btn-success btn-sm" onclick="markJobDelivered('${j.Job_ID}')">Deliver</button>` : "-"}</td>
+          </tr>
+        `).join("")}
+      </tbody>
+    </table>
+  ` : `<div class="empty">No service jobs yet.</div>`;
+}
+
+function addExpense(e) {
+  e.preventDefault();
+  const id = "EXP-" + String(db.expenses.length + 1).padStart(3, "0");
+  db.expenses.push({
+    Expense_ID: id,
+    Expense_Date: document.getElementById("ex-date").value,
+    Category: document.getElementById("ex-cat").value,
+    Description: document.getElementById("ex-desc").value.trim(),
+    Paid_To: document.getElementById("ex-to").value.trim(),
+    Payment_Mode: document.getElementById("ex-mode").value,
+    Amount: Number(document.getElementById("ex-amt").value)
+  });
+  saveData();
+  e.target.reset();
+  document.getElementById("ex-date").value = todayStr();
+  renderAll();
+  toast("Expense added!");
+}
+
+function renderExpenses() {
+  document.getElementById("expenses-table").innerHTML = db.expenses.length ? `
+    <table>
+      <thead><tr><th>ID</th><th>Date</th><th>Category</th><th>Description</th><th>Paid To</th><th>Mode</th><th class="num">Amount</th></tr></thead>
+      <tbody>
+        ${db.expenses.slice().reverse().map(x => `
+          <tr>
+            <td><strong>${x.Expense_ID}</strong></td>
+            <td>${x.Expense_Date}</td>
+            <td>${x.Category}</td>
+            <td>${x.Description}</td>
+            <td>${x.Paid_To}</td>
+            <td>${x.Payment_Mode}</td>
+            <td class="num">${fmt(x.Amount)}</td>
+          </tr>
+        `).join("")}
+      </tbody>
+    </table>
+  ` : `<div class="empty">No expenses recorded yet.</div>`;
+}
+
+function saveRegisterInputs() {
+  db.register = {
+    open: Number(document.getElementById("reg-open").value || 0),
+    rec: Number(document.getElementById("reg-rec").value || 0),
+    upi: Number(document.getElementById("reg-upi").value || 0),
+    credit: Number(document.getElementById("reg-credit").value || 0)
+  };
+  saveData();
+  toast("Cash register inputs saved.");
+}
+
+function renderRegister() {
+  const open = Number(document.getElementById("reg-open").value || 0);
+  const rec = Number(document.getElementById("reg-rec").value || 0);
+  const upi = Number(document.getElementById("reg-upi").value || 0);
+  const credit = Number(document.getElementById("reg-credit").value || 0);
+  const sales = db.sales.reduce((a, b) => a + Number(b.Sale_Amount || 0), 0);
+  const service = db.service.reduce((a, b) => a + Number(b.Service_Charge || 0), 0);
+  const exp = db.expenses.reduce((a, b) => a + Number(b.Amount || 0), 0);
+  const closing = open + sales + service + rec - exp - upi - credit;
+
+  document.getElementById("register-summary").innerHTML = `
+    <tr><td>Opening Cash in Hand</td><td class="num">${fmt(open)}</td></tr>
+    <tr><td>(+) Total Sales Income</td><td class="num">${fmt(sales)}</td></tr>
+    <tr><td>(+) Total Service &amp; Stamping Income</td><td class="num">${fmt(service)}</td></tr>
+    <tr><td>(+) Old Credit / Balance Recovered</td><td class="num">${fmt(rec)}</td></tr>
+    <tr><td>(-) Total Daily Expenses</td><td class="num">${fmt(exp)}</td></tr>
+    <tr><td>(-) UPI / Bank Transfers (Non-Cash)</td><td class="num">${fmt(upi)}</td></tr>
+    <tr><td>(-) Credit Sales / Unpaid Bills</td><td class="num">${fmt(credit)}</td></tr>
+    <tr class="total"><td>CLOSING CASH IN HAND</td><td class="num">${fmt(closing)}</td></tr>
+  `;
+}
+
+function savePLInputs() {
+  db.pl = {
+    fixed: Number(document.getElementById("pl-fixed").value || 0),
+    stamp: Number(document.getElementById("pl-stamp").value || 0)
+  };
+  saveData();
+  toast("Monthly P&L inputs saved.");
+}
+
+function renderPL() {
+  const sales = db.sales.reduce((a, b) => a + Number(b.Sale_Amount || 0), 0);
+  const service = db.service.reduce((a, b) => a + Number(b.Service_Charge || 0), 0);
+  const grossRev = sales + service;
+  const soldItemsCost = db.stock.filter(s => s.Stock_Status === "Sold").reduce((a, b) => a + Number(b.Dealer_Price || 0), 0);
+  const cogsInput = document.getElementById("pl-cogs");
+  if (!cogsInput.dataset.touched) cogsInput.value = soldItemsCost;
+  const cogs = Number(cogsInput.value || 0);
+  const grossProfit = grossRev - cogs;
+  const exp = db.expenses.reduce((a, b) => a + Number(b.Amount || 0), 0);
+  const fixed = Number(document.getElementById("pl-fixed").value || 0);
+  const stamp = Number(document.getElementById("pl-stamp").value || 0);
+  const totalOpEx = exp + fixed + stamp;
+  const netProfit = grossProfit - totalOpEx;
+
+  document.getElementById("pl-table").innerHTML = `
+    <tr><td>Total Machine &amp; Spares Sales</td><td class="num">${fmt(sales)}</td></tr>
+    <tr><td>Total Service, Repair &amp; Stamping Income</td><td class="num">${fmt(service)}</td></tr>
+    <tr class="total"><td>GROSS MONTHLY REVENUE</td><td class="num">${fmt(grossRev)}</td></tr>
+    <tr><td>(-) Cost of Machines Sold</td><td class="num">${fmt(cogs)}</td></tr>
+    <tr class="total"><td>GROSS PROFIT</td><td class="num">${fmt(grossProfit)}</td></tr>
+    <tr><td>(-) Daily Petty Cash &amp; Travel Expenses</td><td class="num">${fmt(exp)}</td></tr>
+    <tr><td>(-) Shop Rent, Electricity &amp; Salaries</td><td class="num">${fmt(fixed)}</td></tr>
+    <tr><td>(-) Govt Stamping / Legal Metrology Fees</td><td class="num">${fmt(stamp)}</td></tr>
+    <tr class="total"><td>TOTAL OPERATING EXPENSES</td><td class="num">${fmt(totalOpEx)}</td></tr>
+    <tr class="profit"><td>NET MONTHLY PROFIT / (LOSS)</td><td class="num">${fmt(netProfit)}</td></tr>
+  `;
+
+  const wVal = db.stock.filter(s => s.Stock_Status === "In Stock" && s.Category === "Weighing Machine").reduce((a, b) => a + Number(b.Dealer_Price || 0), 0);
+  const cVal = db.stock.filter(s => s.Stock_Status === "In Stock" && s.Category === "Cash Counting Machine").reduce((a, b) => a + Number(b.Dealer_Price || 0), 0);
+  document.getElementById("valuation-table").innerHTML = `
+    <tr><td>Weighing Machines Closing Stock Value</td><td class="num">${fmt(wVal)}</td></tr>
+    <tr><td>Cash Counting Machines Closing Stock Value</td><td class="num">${fmt(cVal)}</td></tr>
+    <tr class="total"><td>TOTAL CLOSING INVENTORY VALUE</td><td class="num">${fmt(wVal + cVal)}</td></tr>
+  `;
+}
+
+document.getElementById("pl-cogs").addEventListener("input", function() { this.dataset.touched = "1"; });
+
+function exportData() {
+  const blob = new Blob([JSON.stringify(db, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "sri-velavan-backup-" + todayStr() + ".json";
+  a.click();
+}
+
+function resetData() {
+  if (!confirm("Reset all data back to the Excel sample records?")) return;
+  db = JSON.parse(JSON.stringify(DEFAULT_DATA));
+  saveData();
+  document.getElementById("pl-cogs").dataset.touched = "";
+  loadInputs();
+  renderAll();
+  toast("Reset to sample data.");
+}
+
+function loadInputs() {
+  document.getElementById("st-date").value = todayStr();
+  document.getElementById("st-sn").value = next4DigitSN();
+  document.getElementById("st-qtr").value = getQuarterLetter(todayStr());
+  document.getElementById("sa-date").value = todayStr();
+  document.getElementById("sv-date").value = todayStr();
+  document.getElementById("ex-date").value = todayStr();
+  if (document.getElementById("qt-date")) document.getElementById("qt-date").value = todayStr();
+  if (document.getElementById("dl-date")) document.getElementById("dl-date").value = todayStr();
+  if (document.getElementById("gst-b2b-date")) document.getElementById("gst-b2b-date").value = todayStr();
+  if (document.getElementById("gst-2b-date")) document.getElementById("gst-2b-date").value = todayStr();
+  document.getElementById("reg-open").value = db.register.open || 0;
+  document.getElementById("reg-rec").value = db.register.rec || 0;
+  document.getElementById("reg-upi").value = db.register.upi || 0;
+  document.getElementById("reg-credit").value = db.register.credit || 0;
+  document.getElementById("pl-fixed").value = db.pl.fixed || 0;
+  document.getElementById("pl-stamp").value = db.pl.stamp || 0;
+}
+
+function previewFormBarcode() {
+  const sn = (document.getElementById("st-sn")?.value || "").trim();
+  if (!sn) { toast("Enter Serial Number first!"); return; }
+  const mfg = (document.getElementById("st-mfg")?.value || "Sri Velavan").trim();
+  const model = (document.getElementById("st-model")?.value || "").trim();
+  const cap = (document.getElementById("st-cap")?.value || "").trim();
+  const sell = Number(document.getElementById("st-sell")?.value || 0);
+  document.getElementById("barcode-modal-title").textContent = "Barcode — SN: " + sn;
+  renderBarcodeLabels([{ Serial_Number: sn, Manufacturer: mfg, Model_Name: model, Capacity_Accuracy: cap, Selling_Price: sell }]);
+}
+
+function openSingleBarcode(sn) {
+  const item = db.stock.find(s => s.Serial_Number === sn);
+  if (!item) return;
+  document.getElementById("barcode-modal-title").textContent = "Barcode — SN: " + sn;
+  renderBarcodeLabels([item]);
+}
+
+function openAllBarcodes() {
+  const q = document.getElementById("stock-search").value.toLowerCase();
+  const cat = document.getElementById("stock-cat-filter").value;
+  const st = document.getElementById("stock-status-filter").value;
+  const rows = db.stock.filter(s =>
+    (!cat || s.Category === cat) &&
+    (!st || s.Stock_Status === st) &&
+    (!q || [s.Serial_Number, s.Manufacturer, s.Model_Name, s.Notes].join(" ").toLowerCase().includes(q))
+  );
+  if (!rows.length) { toast("No stock items to print."); return; }
+  document.getElementById("barcode-modal-title").textContent = "All Machine Barcodes (" + rows.length + ")";
+  renderBarcodeLabels(rows);
+}
+
+function renderBarcodeLabels(items) {
+  const area = document.getElementById("barcode-print-area");
+  area.innerHTML = items.map((s, idx) => `
+    <div class="barcode-label">
+      <div class="shop">SRI VELAVAN WEIGHING SYSTEM</div>
+      <div class="model">${s.Manufacturer} ${s.Model_Name}</div>
+      <div class="cap">${s.Capacity_Accuracy || s.Category} • ${fmt(s.Selling_Price)}</div>
+      <svg id="bc-${idx}"></svg>
+    </div>
+  `).join("");
+  document.getElementById("barcode-modal").classList.add("show");
+  if (typeof JsBarcode !== "undefined") {
+    items.forEach((s, idx) => {
+      JsBarcode("#bc-" + idx, s.Serial_Number, {
+        format: "CODE128",
+        width: 1.8,
+        height: 46,
+        displayValue: true,
+        fontSize: 13,
+        margin: 4
+      });
+    });
+  } else {
+    toast("Barcode library failed to load (check internet).");
+  }
+}
+
+function closeBarcodeModal() {
+  document.getElementById("barcode-modal").classList.remove("show");
+}
+
+function openStockPreview(sn) {
+  const s = (db.stock || []).find(x => x.Serial_Number === sn);
+  if (!s) return;
+  const acc = db.account || {};
+  document.getElementById("invoice-modal-title").textContent = "Unstamped Stock Alert — SN: " + s.Serial_Number;
+  document.getElementById("invoice-print-area").innerHTML = `
+    <div style="border:2px solid #dc2626;border-radius:10px;padding:16px;background:#fff;">
+      <h2 style="color:#dc2626;margin:0;">🔔 UNSTAMPED STOCK ALERT</h2>
+      <p style="font-size:0.82rem;color:var(--muted);margin-bottom:10px;">${acc.shop || "SRI VELAVAN WEIGHING SYSTEM &amp; SERVICE"}</p>
+      <table style="width:100%;border-collapse:collapse;font-size:0.88rem;">
+        <tr><td style="padding:6px;border:1px solid #cbd5e1;"><strong>Serial Number:</strong> ${s.Serial_Number}</td><td style="padding:6px;border:1px solid #cbd5e1;"><strong>Category:</strong> ${s.Category}</td></tr>
+        <tr><td style="padding:6px;border:1px solid #cbd5e1;"><strong>Brand / Make:</strong> ${s.Manufacturer}</td><td style="padding:6px;border:1px solid #cbd5e1;"><strong>Model:</strong> ${s.Model_Name}</td></tr>
+        <tr><td style="padding:6px;border:1px solid #cbd5e1;"><strong>Capacity:</strong> ${s.Capacity_Accuracy || "-"}</td><td style="padding:6px;border:1px solid #cbd5e1;"><strong>Platter:</strong> ${s.Platter_or_Hopper || "-"}</td></tr>
+        <tr><td style="padding:6px;border:1px solid #cbd5e1;"><strong>Stamping Status:</strong> <strong style="color:#dc2626;">${s.Stamping_Status}</strong></td><td style="padding:6px;border:1px solid #cbd5e1;"><strong>Inward Date:</strong> ${s.Inward_Date || "-"}</td></tr>
+        <tr><td style="padding:6px;border:1px solid #cbd5e1;"><strong>Dealer Price:</strong> ${fmt(s.Dealer_Price)}</td><td style="padding:6px;border:1px solid #cbd5e1;"><strong>Selling Price:</strong> ${fmt(s.Selling_Price)}</td></tr>
+        <tr><td colspan="2" style="padding:6px;border:1px solid #cbd5e1;"><strong>Notes:</strong> ${s.Notes || "Pending Legal Metrology stamping"}</td></tr>
+      </table>
+    </div>
+  `;
+  const msg = encodeURIComponent(`Unstamped Stock Alert!\nSerial No: ${s.Serial_Number}\nBrand/Model: ${s.Manufacturer} ${s.Model_Name}\nCapacity: ${s.Capacity_Accuracy || "-"}\nStatus: Pending Stamping`);
+  document.getElementById("invoice-wa-link").href = `https://wa.me/?text=${msg}`;
+  document.getElementById("invoice-modal").classList.add("show");
+}
+
+function openServicePreview(jobId) {
+  const j = (db.service || []).find(x => x.Job_ID === jobId);
+  if (!j) return;
+  const acc = db.account || {};
+  document.getElementById("invoice-modal-title").textContent = "Service Job Card — " + j.Job_ID;
+  document.getElementById("invoice-print-area").innerHTML = `
+    <div style="border:2px solid var(--primary);border-radius:10px;padding:16px;background:#fff;">
+      <h2 style="color:var(--primary);margin:0;">${acc.shop || "SRI VELAVAN WEIGHING SYSTEM &amp; SERVICE"}</h2>
+      <p style="font-size:0.8rem;color:var(--muted);margin-bottom:10px;">Service &amp; Stamping Job Card • ${j.Job_ID} • ${j.Job_Date}</p>
+      <table style="width:100%;border-collapse:collapse;font-size:0.88rem;">
+        <tr><td style="padding:6px;border:1px solid #cbd5e1;"><strong>Customer:</strong> ${j.Customer_Name}</td><td style="padding:6px;border:1px solid #cbd5e1;"><strong>Phone:</strong> ${j.Customer_Phone || "-"}</td></tr>
+        <tr><td style="padding:6px;border:1px solid #cbd5e1;"><strong>Machine:</strong> ${j.Machine_Brand_Model}</td><td style="padding:6px;border:1px solid #cbd5e1;"><strong>Capacity:</strong> ${j.Capacity || "-"}</td></tr>
+        <tr><td style="padding:6px;border:1px solid #cbd5e1;"><strong>Work Type:</strong> ${j.Work_Type}</td><td style="padding:6px;border:1px solid #cbd5e1;"><strong>Quarter:</strong> Q-${j.Quarter || getQuarterLetter(j.Job_Date)}</td></tr>
+        <tr><td style="padding:6px;border:1px solid #cbd5e1;"><strong>Technician:</strong> ${j.Technician_Name}</td><td style="padding:6px;border:1px solid #cbd5e1;"><strong>Status:</strong> ${j.Job_Status}</td></tr>
+        <tr><td colspan="2" style="padding:6px;border:1px solid #cbd5e1;"><strong>Issue / Work:</strong> ${j.Issue_Description || "-"}</td></tr>
+        <tr style="background:#eef2ff;font-weight:700;"><td style="padding:8px;border:1px solid #4f46e5;">Service Charge</td><td style="padding:8px;border:1px solid #4f46e5;text-align:right;">${fmt(j.Service_Charge)}</td></tr>
+      </table>
+      <div style="margin-top:12px;font-size:0.8rem;color:var(--muted);">Next Stamping Due: <strong>${j.Next_Stamping_Due || "-"}</strong></div>
+    </div>
+  `;
+  const phone = (j.Customer_Phone || "").replace(/\D/g, "");
+  const msg = encodeURIComponent(`Service Job Card: ${j.Job_ID}\nCustomer: ${j.Customer_Name}\nMachine: ${j.Machine_Brand_Model}\nWork: ${j.Work_Type}\nCharge: Rs.${j.Service_Charge}\nStatus: ${j.Job_Status}`);
+  document.getElementById("invoice-wa-link").href = phone ? `https://wa.me/91${phone}?text=${msg}` : `https://wa.me/?text=${msg}`;
+  document.getElementById("invoice-modal").classList.add("show");
+}
+
+function editSale(saleId) {
+  const s = (db.sales || []).find(x => x.Sale_ID === saleId);
+  if (!s) return;
+  const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v ?? ""; };
+  setVal("qt-no", s.Bill_No || "SVS-001");
+  setVal("qt-date", s.Sale_Date || todayStr());
+  setVal("qt-cust", s.Customer_Name || "");
+  setVal("qt-phone", s.Customer_Phone || "");
+  setVal("qt-loc", s.Customer_Address || "");
+  setVal("qt-sn", s.Serial_Number || "");
+  setVal("qt-rate", s.Sale_Amount || 0);
+  setVal("qt-adv", s.Advance_Paid || 0);
+  const st = (db.stock || []).find(x => x.Serial_Number === s.Serial_Number);
+  if (st) {
+    setVal("qt-item", `${st.Manufacturer || ""} ${st.Model_Name || ""}`.trim());
+    setVal("qt-mfg", st.Manufacturer || "");
+  } else {
+    setVal("qt-item", s.Serial_Number ? `Machine SN: ${s.Serial_Number}` : "");
+  }
+  document.querySelector('[data-tab="quotes"]')?.click();
+  toast("Loaded " + (s.Bill_No || "sale") + " into Billing Details for editing");
+}
+
+function openInvoice(saleId) {
+  const s = db.sales.find(x => x.Sale_ID === saleId);
+  if (!s) return;
+  const item = db.stock.find(x => x.Serial_Number === s.Serial_Number) || {};
+  const acc = db.account || {};
+  const total = Number(s.Sale_Amount || 0);
+  const taxable = +(total / 1.18).toFixed(2);
+  const gst = +(total - taxable).toFixed(2);
+  const cgst = +(gst / 2).toFixed(2);
+  const sgst = +(gst / 2).toFixed(2);
+
+  document.getElementById("invoice-modal-title").textContent = "Invoice — " + s.Bill_No;
+  document.getElementById("invoice-print-area").innerHTML = `
+    <div style="border:1.5px solid #cbd5e1;border-radius:8px;padding:18px;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid var(--primary);padding-bottom:10px;margin-bottom:14px;">
+        <div>
+          <h2 style="color:var(--primary);margin:0;">${acc.shop || "SRI VELAVAN WEIGHING SYSTEM &amp; SERVICE"}</h2>
+          <p style="font-size:0.8rem;color:var(--muted);">Weighing Machines • Cash Counters • Repair &amp; Legal Metrology Stamping</p>
+          ${acc.addr ? `<p style="font-size:0.78rem;color:var(--muted);">${acc.addr}</p>` : ""}
+          ${acc.phone || acc.gstin ? `<p style="font-size:0.78rem;color:var(--muted);">${acc.phone ? "Ph: " + acc.phone : ""}${acc.phone && acc.gstin ? " | " : ""}${acc.gstin ? "GSTIN: " + acc.gstin : ""}</p>` : ""}
+        </div>
+        <div style="text-align:right;font-size:0.85rem;">
+          <strong>TAX INVOICE</strong><br>
+          Bill No: <strong>${s.Bill_No}</strong><br>
+          Date: ${s.Sale_Date}
+        </div>
+      </div>
+      <div style="margin-bottom:14px;font-size:0.88rem;">
+        <strong>Customer:</strong> ${s.Customer_Name}<br>
+        <strong>Phone:</strong> ${s.Customer_Phone || "-"}<br>
+        <strong>Payment Mode:</strong> ${s.Payment_Mode}
+      </div>
+      <table style="margin-bottom:14px;">
+        <thead><tr><th>Item / Description</th><th>Serial No</th><th>Warranty</th><th class="num">Amount (₹)</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>${item.Manufacturer || "Machine"} ${item.Model_Name || ""}<br><small style="color:var(--muted)">${item.Capacity_Accuracy || ""}</small></td>
+            <td><strong>${s.Serial_Number}</strong></td>
+            <td>${s.Warranty_Months} Months</td>
+            <td class="num">${fmt(total)}</td>
+          </tr>
+        </tbody>
+      </table>
+      <table class="summary-table" style="max-width:320px;margin-left:auto;">
+        <tr><td>Taxable Value (18% incl.)</td><td class="num">${fmt(taxable)}</td></tr>
+        <tr><td>CGST (9%)</td><td class="num">${fmt(cgst)}</td></tr>
+        <tr><td>SGST (9%)</td><td class="num">${fmt(sgst)}</td></tr>
+        <tr class="total"><td>Grand Total</td><td class="num">${fmt(total)}</td></tr>
+        <tr><td>Balance Due</td><td class="num">${fmt(s.Balance_Due)}</td></tr>
+      </table>
+      ${acc.bank || acc.no || acc.upi ? `
+      <div style="margin-top:14px;padding:10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;font-size:0.8rem;display:flex;justify-content:space-between;align-items:center;gap:12px;">
+        <div>
+          <strong>Bank &amp; Payment Details:</strong><br>
+          ${acc.holder ? `A/C Name: ${acc.holder} | ` : ""}${acc.bank ? `Bank: ${acc.bank}` : ""}${acc.branch ? ` (${acc.branch})` : ""}<br>
+          ${acc.no ? `A/C No: <strong>${acc.no}</strong>` : ""}${acc.ifsc ? ` | IFSC: <strong>${acc.ifsc}</strong>` : ""}${acc.upi ? ` | UPI: <strong>${acc.upi}</strong>` : ""}
+        </div>
+        ${acc.upi ? `<div style="text-align:center;flex-shrink:0;"><img src="https://api.qrserver.com/v1/create-qr-code/?size=96x96&data=${encodeURIComponent('upi://pay?pa='+acc.upi+'&pn='+(acc.shop||'Sri Velavan')+'&am='+total+'&cu=INR')}" width="84" height="84" alt="UPI QR" style="border:1px solid #cbd5e1;border-radius:6px;"><div style="font-size:0.65rem;color:var(--muted);">Scan to Pay</div></div>` : ""}
+      </div>` : ""}
+      <div style="margin-top:12px;padding:8px 10px;border-top:1px solid #cbd5e1;font-size:0.78rem;color:#334155;">
+        <strong>Terms &amp; Warranty:</strong><br>
+        • All weighing scale machines: <strong>1 Year Warranty</strong>.<br>
+        • Battery: <strong>6 Months Replacement Warranty</strong>.<br>
+        • <strong>No warranty for physical damage.</strong><br>
+        • <strong>Goods once sold cannot be taken back.</strong>
+      </div>
+      <div style="margin-top:16px;font-size:0.8rem;color:var(--muted);display:flex;justify-content:space-between;align-items:flex-end;">
+        <span>Next Stamping Due: <strong>${s.Next_Stamping_Due}</strong></span>
+        <div style="text-align:right;"><strong style="color:var(--accent);">For SRI VELAVAN WEIGHING SYSTEM &amp; SERVICE</strong><br><br>Authorized Signatory</div>
+      </div>
+    </div>
+  `;
+
+  const phone = (s.Customer_Phone || "").replace(/\D/g, "");
+  const msg = encodeURIComponent(
+    `Sri Velavan Weighing System & Service\nBill No: ${s.Bill_No}\nDate: ${s.Sale_Date}\nItem: ${item.Manufacturer || ""} ${item.Model_Name || ""} (SN: ${s.Serial_Number})\nTotal Amount: Rs.${total}\nNext Stamping Due: ${s.Next_Stamping_Due}\nThank you for your business!`
+  );
+  const wa = document.getElementById("invoice-wa-link");
+  wa.href = phone ? `https://wa.me/91${phone}?text=${msg}` : `https://wa.me/?text=${msg}`;
+  document.getElementById("invoice-modal").classList.add("show");
+}
+
+function onDocTypeChange() {
+  const type = document.getElementById("qt-type")?.value || "TAX INVOICE";
+  const noEl = document.getElementById("qt-no");
+  if (!noEl) return;
+  const prefixes = {
+    "TAX INVOICE": "SVS-001",
+    "RECEIPT / PAYMENT": "RCP-001",
+    "SALES RETURN": "SR-001",
+    "CREDIT NOTE": "CN-001",
+    "QUOTATION": "Q-001",
+    "ESTIMATE": "EST-001",
+    "DELIVERY CHALLAN": "DC-001",
+    "PROFORMA INVOICE": "PI-001"
+  };
+  noEl.value = prefixes[type] || "DOC-001";
+  const hideSimple = type === "DELIVERY CHALLAN" || type === "CREDIT NOTE";
+  ["qt-cat-wrap", "qt-item-wrap", "qt-mfg-wrap", "qt-sn-wrap", "qt-cap-wrap", "qt-gst-wrap", "qt-gst-type-wrap"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.style.display = hideSimple ? "none" : "";
+  });
+  const itemEl = document.getElementById("qt-item");
+  if (itemEl) itemEl.required = !hideSimple;
+  if (!hideSimple && typeof onInvoiceCategoryChange === "function") onInvoiceCategoryChange();
+}
+
+let selectedStampCertDataUrl = "";
+let selectedStampCertType = "";
+let selectedStampCertName = "";
+function onStampCertSelected(input) {
+  const file = input.files && input.files[0];
+  if (!file) { selectedStampCertDataUrl = ""; selectedStampCertType = ""; selectedStampCertName = ""; return; }
+  selectedStampCertType = file.type || "";
+  selectedStampCertName = file.name || "certificate";
+  const reader = new FileReader();
+  reader.onload = ev => {
+    selectedStampCertDataUrl = ev.target.result;
+    toast("Stamping certificate attached: " + selectedStampCertName);
+  };
+  reader.readAsDataURL(file);
+}
+
+function addExtraDocItem() {
+  const wrap = document.getElementById("qt-extra-items");
+  if (!wrap) return;
+  const row = document.createElement("div");
+  row.className = "form-grid qt-extra-row";
+  row.style.marginTop = "6px";
+  row.innerHTML = `
+    <div class="field"><label>Extra Item / Description</label><input class="ex-item" placeholder="e.g. Battery / Adapter / Stamping Fee"></div>
+    <div class="field"><label>Qty</label><input class="ex-qty" type="number" min="1" value="1"></div>
+    <div class="field"><label>Rate (₹)</label><input class="ex-rate" type="number" min="0" value="0"></div>
+    <div class="field" style="justify-content:flex-end;"><button type="button" class="btn btn-danger btn-sm" onclick="this.closest('.qt-extra-row').remove()">Remove</button></div>
+  `;
+  wrap.appendChild(row);
+}
+
+function amountToWords(num) {
+  const n = Math.round(Number(num || 0));
+  if (n === 0) return "Rupees Zero Only";
+  const a = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen"];
+  const b = ["", "", "Twenty", "Thirty", "Forty", "Fifty", "Sixty", "Seventy", "Eighty", "Ninety"];
+  function inWords(x) {
+    if (x < 20) return a[x];
+    if (x < 100) return b[Math.floor(x / 10)] + (x % 10 ? " " + a[x % 10] : "");
+    if (x < 1000) return a[Math.floor(x / 100)] + " Hundred" + (x % 100 ? " " + inWords(x % 100) : "");
+    if (x < 100000) return inWords(Math.floor(x / 1000)) + " Thousand" + (x % 1000 ? " " + inWords(x % 1000) : "");
+    if (x < 10000000) return inWords(Math.floor(x / 100000)) + " Lakh" + (x % 100000 ? " " + inWords(x % 100000) : "");
+    return inWords(Math.floor(x / 10000000)) + " Crore" + (x % 10000000 ? " " + inWords(x % 10000000) : "");
+  }
+  return "Rupees " + inWords(n) + " Only";
+}
+
+let selectedCcmImgDataUrl = "";
+function onCcmImageSelected(input) {
+  const file = input.files && input.files[0];
+  if (!file) { selectedCcmImgDataUrl = ""; return; }
+  const reader = new FileReader();
+  reader.onload = ev => {
+    selectedCcmImgDataUrl = ev.target.result;
+    toast("Machine image attached");
+  };
+  reader.readAsDataURL(file);
+}
+
+function previewCustomDoc(e) {
+  e.preventDefault();
+  const type = document.getElementById("qt-type").value;
+  const no = document.getElementById("qt-no").value.trim();
+  const date = document.getElementById("qt-date").value || todayStr();
+  const cust = document.getElementById("qt-cust").value.trim();
+  const phone = document.getElementById("qt-phone").value.trim();
+  const loc = (document.getElementById("qt-loc")?.value || "").trim();
+  const cat = (document.getElementById("qt-cat")?.value || "").trim();
+  const isWeighingScale = cat.toLowerCase().includes("weighing");
+  const isCashCounting = cat.toLowerCase().includes("cash counting");
+  const ccmMode = (document.getElementById("qt-ccm-mode")?.value || "").trim();
+  const colSpanFull = isWeighingScale ? 8 : (isCashCounting ? 4 : 1);
+  const colSpanTax = isWeighingScale ? 9 : (isCashCounting ? 5 : 2);
+  const item = document.getElementById("qt-item").value.trim();
+  const mfg = (document.getElementById("qt-mfg")?.value || "").trim();
+  const sn = (document.getElementById("qt-sn")?.value || "").trim();
+  const cap = (document.getElementById("qt-cap")?.value || "").trim();
+  const qty = Number(document.getElementById("qt-qty").value || 1);
+  const rate = Number(document.getElementById("qt-rate").value || 0);
+  const adv = Number(document.getElementById("qt-adv")?.value || 0);
+  const gstType = document.getElementById("qt-gst-type")?.value || "cgst_sgst";
+  const gstPct = (gstType === "none" || type === "DELIVERY CHALLAN" || type === "CREDIT NOTE") ? 0 : Number(document.getElementById("qt-gst").value || 0);
+  const extraRows = [];
+  document.querySelectorAll(".qt-extra-row").forEach(r => {
+    const nm = (r.querySelector(".ex-item")?.value || "").trim();
+    const q = Number(r.querySelector(".ex-qty")?.value || 1);
+    const rt = Number(r.querySelector(".ex-rate")?.value || 0);
+    if (nm) extraRows.push({ name: nm, qty: q, rate: rt, amt: q * rt });
+  });
+  const totalQty = qty + extraRows.reduce((a, b) => a + b.qty, 0);
+  const sub = qty * rate + extraRows.reduce((a, b) => a + b.amt, 0);
+  const gst = +(sub * gstPct / 100).toFixed(2);
+  const total = +(sub + gst).toFixed(2);
+  const bal = Math.max(0, +(total - adv).toFixed(2));
+  const acc = db.account || {};
+  const shopName = acc.shop || "SRI VELAVAN WEIGHING SYSTEM & SERVICE";
+  const shopAddr = acc.addr || "19, S.K. Street, Near Old Bus Stop, Theni";
+  const shopPhone = acc.phone || "9787772927";
+  const shopGstin = acc.gstin || "33AHHPN4220B1Z0";
+  const nextStamp = addOneYear(date);
+  const qtrCode = new Date(date).getFullYear().toString().slice(-2) + getQuarterLetter(date);
+  const capPart = cap ? cap.split("/")[0].replace("Max","").trim() : "";
+  const ePart = cap && cap.includes("e:") ? cap.split("e:")[1].split("(")[0].trim() : "";
+  const clsPart = cap && cap.includes("Class") ? cap.split("Class")[1].replace(")","").trim() : "";
+
+  document.getElementById("invoice-modal-title").textContent = type + " — " + no;
+  document.getElementById("invoice-print-area").innerHTML = `
+    <div style="font-family:Arial,sans-serif;font-size:11px;color:#000;border:1.5px solid #000;padding:10px;background:#fff;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <span style="width:140px;"></span>
+        <strong style="font-size:14px;letter-spacing:0.5px;">${type}</strong>
+        <em style="font-size:10px;width:140px;text-align:right;">(ORIGINAL FOR RECIPIENT)</em>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:center;gap:12px;border:1px solid #000;border-bottom:none;padding:8px 10px;background:#f8fafc;">
+        <div style="width:46px;height:46px;border-radius:10px;background:#ffffff;border:2px solid #d4af37;padding:3px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <img src="/logo.png" alt="Logo" style="width:100%;height:100%;object-fit:contain;display:block;">
+        </div>
+        <div style="text-align:center;">
+          <div style="font-size:17px;font-weight:800;color:#0f766e;letter-spacing:0.6px;text-transform:uppercase;">${shopName}</div>
+          <div style="font-size:10.5px;font-weight:700;margin-top:2px;">${shopAddr}</div>
+          <div style="font-size:10.5px;font-weight:700;margin-top:4px;padding:3px 10px;background:#fef3c7;border:1px solid #d4af37;border-radius:4px;display:inline-block;color:#1c1917;"><strong>GSTIN/UIN:</strong> ${shopGstin} &nbsp;|&nbsp; <strong>Mobile:</strong> ${shopPhone} &nbsp;|&nbsp; <strong>State:</strong> Tamil Nadu, Code: 33</div>
+        </div>
+      </div>
+
+      <table style="width:100%;border-collapse:collapse;border:1px solid #000;font-size:10.5px;">
+        <tr>
+          <td rowspan="3" style="width:50%;border:1px solid #000;padding:6px;vertical-align:top;">
+            <div style="font-size:9.5px;color:#333;">Buyer</div>
+            <strong style="font-size:11.5px;">${cust}</strong><br>
+            ${loc ? `${loc}<br>` : ""}
+            Mobile No: ${phone || "-"}<br>
+            State Name: Tamil Nadu, Code: 33
+          </td>
+          <td style="width:25%;border:1px solid #000;padding:4px 6px;"><small>Doc / Invoice No.</small><br><strong>${no}</strong></td>
+          <td style="width:25%;border:1px solid #000;padding:4px 6px;"><small>Dated</small><br><strong>${formatDisplayDate(date)}</strong></td>
+        </tr>
+        <tr>
+          <td style="border:1px solid #000;padding:4px 6px;"><small>Buyer's Order No.</small><br>&nbsp;</td>
+          <td style="border:1px solid #000;padding:4px 6px;"><small>${isWeighingScale ? "Stamping Qtr" : "Category"}</small><br><strong>${isWeighingScale ? qtrCode : (cat || "-")}</strong></td>
+        </tr>
+        <tr>
+          <td style="border:1px solid #000;padding:4px 6px;"><small>Despatched through</small><br>&nbsp;</td>
+          <td style="border:1px solid #000;padding:4px 6px;"><small>Destination</small><br>&nbsp;</td>
+        </tr>
+      </table>
+
+      <table style="width:100%;table-layout:fixed;border-collapse:collapse;border:1px solid #000;border-top:none;font-size:${isWeighingScale ? "8.5px" : "10px"};overflow-wrap:break-word;word-wrap:break-word;">
+        <thead>
+          <tr style="background:#f1f5f9;">
+            ${isWeighingScale ? `
+            <th style="width:22%;border:1px solid #000;padding:4px 3px;text-align:left;white-space:normal;">Description of Goods</th>
+            <th style="width:7%;border:1px solid #000;padding:4px 2px;white-space:normal;text-align:center;">Model</th>
+            <th style="width:10%;border:1px solid #000;padding:4px 2px;white-space:normal;text-align:center;">Capacity</th>
+            <th style="width:8%;border:1px solid #000;padding:4px 2px;white-space:normal;text-align:center;">E Value</th>
+            <th style="width:8%;border:1px solid #000;padding:4px 2px;white-space:normal;text-align:center;">Serial</th>
+            <th style="width:8%;border:1px solid #000;padding:4px 2px;white-space:normal;text-align:center;">Stamp</th>
+            <th style="width:6%;border:1px solid #000;padding:4px 2px;white-space:normal;text-align:center;">Class</th>
+            <th style="width:11%;border:1px solid #000;padding:4px 2px;white-space:normal;text-align:center;">Restamp Due</th>
+            <th style="width:8%;border:1px solid #000;padding:4px 2px;white-space:normal;text-align:center;">Qty</th>
+            <th style="width:12%;border:1px solid #000;padding:4px 3px;white-space:normal;text-align:right;">Amount</th>` : (isCashCounting ? `
+            <th style="width:36%;border:1px solid #000;padding:5px 6px;text-align:left;">Description of Goods</th>
+            <th style="width:12%;border:1px solid #000;padding:5px 4px;text-align:center;">Mix Value</th>
+            <th style="width:12%;border:1px solid #000;padding:5px 4px;text-align:center;">Semi Value</th>
+            <th style="width:12%;border:1px solid #000;padding:5px 4px;text-align:center;">Multi Value</th>
+            <th style="width:12%;border:1px solid #000;padding:5px 4px;text-align:center;">Qty</th>
+            <th style="width:16%;border:1px solid #000;padding:5px 6px;text-align:right;">Amount</th>` : `
+            <th style="width:72%;border:1px solid #000;padding:5px 6px;text-align:left;">Description of Goods</th>
+            <th style="width:12%;border:1px solid #000;padding:5px 4px;text-align:center;">Qty</th>
+            <th style="width:16%;border:1px solid #000;padding:5px 6px;text-align:right;">Amount</th>`)}
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="vertical-align:top;">
+            ${isWeighingScale ? `
+            <td style="border:1px solid #000;padding:6px;min-height:80px;"><strong>${item}</strong>${mfg ? `<br>${mfg}` : ""}</td>
+            <td style="border:1px solid #000;padding:6px;text-align:center;">-</td>
+            <td style="border:1px solid #000;padding:6px;text-align:center;">${capPart || "-"}</td>
+            <td style="border:1px solid #000;padding:6px;text-align:center;">${ePart || "-"}</td>
+            <td style="border:1px solid #000;padding:6px;text-align:center;">${sn || "-"}</td>
+            <td style="border:1px solid #000;padding:6px;text-align:center;">${qtrCode}</td>
+            <td style="border:1px solid #000;padding:6px;text-align:center;">${clsPart || "-"}</td>
+            <td style="border:1px solid #000;padding:6px;text-align:center;">${formatDisplayDate(nextStamp)}</td>
+            <td style="border:1px solid #000;padding:6px;text-align:center;">${qty} NOS</td>
+            <td style="border:1px solid #000;padding:6px;text-align:right;"><strong>${fmt(qty * rate)}</strong></td>` : (isCashCounting ? `
+            <td style="border:1px solid #000;padding:8px 6px;min-height:80px;"><strong>${item}</strong>${mfg ? `<br>${mfg}` : ""}${selectedCcmImgDataUrl ? `<div style="margin-top:6px;"><img src="${selectedCcmImgDataUrl}" alt="Machine" style="max-width:110px;max-height:80px;object-fit:contain;border:1px solid #cbd5e1;border-radius:4px;padding:2px;"></div>` : ""}</td>
+            <td style="border:1px solid #000;padding:8px 4px;text-align:center;">${ccmMode === "mix" || ccmMode === "all" ? "✓" : "-"}</td>
+            <td style="border:1px solid #000;padding:8px 4px;text-align:center;">${ccmMode === "semi" || ccmMode === "all" ? "✓" : "-"}</td>
+            <td style="border:1px solid #000;padding:8px 4px;text-align:center;">${ccmMode === "multi" || ccmMode === "all" ? "✓" : "-"}</td>
+            <td style="border:1px solid #000;padding:8px 4px;text-align:center;">${qty} NOS</td>
+            <td style="border:1px solid #000;padding:8px 6px;text-align:right;"><strong>${fmt(qty * rate)}</strong></td>` : `
+            <td style="border:1px solid #000;padding:8px 6px;min-height:80px;"><strong>${item}</strong>${mfg ? `<br>${mfg}` : ""}</td>
+            <td style="border:1px solid #000;padding:8px 4px;text-align:center;">${qty} NOS</td>
+            <td style="border:1px solid #000;padding:8px 6px;text-align:right;"><strong>${fmt(qty * rate)}</strong></td>`)}
+          </tr>
+          ${extraRows.map(ex => `
+          <tr style="vertical-align:top;">
+            <td style="border:1px solid #000;padding:4px 6px;" colspan="${colSpanFull}">${ex.name}</td>
+            <td style="border:1px solid #000;padding:4px 6px;text-align:center;">${ex.qty} NOS</td>
+            <td style="border:1px solid #000;padding:4px 6px;text-align:right;"><strong>${fmt(ex.amt)}</strong></td>
+          </tr>`).join("")}
+          ${gstPct > 0 ? (gstType === "igst" ? `
+          <tr>
+            <td colspan="${colSpanTax}" style="border-left:1px solid #000;border-right:1px solid #000;padding:3px 6px;text-align:right;"><em>Output IGST ${gstPct}%</em></td>
+            <td style="border-right:1px solid #000;padding:3px 6px;text-align:right;">${fmt(gst)}</td>
+          </tr>` : `
+          <tr>
+            <td colspan="${colSpanTax}" style="border-left:1px solid #000;border-right:1px solid #000;padding:3px 6px;text-align:right;"><em>Output CGST ${gstPct/2}%</em></td>
+            <td style="border-right:1px solid #000;padding:3px 6px;text-align:right;">${fmt(gst/2)}</td>
+          </tr>
+          <tr>
+            <td colspan="${colSpanTax}" style="border-left:1px solid #000;border-right:1px solid #000;padding:3px 6px;text-align:right;"><em>Output SGST ${gstPct/2}%</em></td>
+            <td style="border-right:1px solid #000;padding:3px 6px;text-align:right;">${fmt(gst/2)}</td>
+          </tr>`) : ""}
+          ${adv > 0 ? `
+          <tr style="font-weight:700;background:#f8fafc;">
+            <td colspan="${colSpanFull}" style="border:1px solid #000;padding:4px 6px;text-align:right;">Subtotal / Bill Total</td>
+            <td style="border:1px solid #000;padding:4px 6px;text-align:center;">${totalQty} NOS</td>
+            <td style="border:1px solid #000;padding:4px 6px;text-align:right;">${fmt(total)}</td>
+          </tr>
+          <tr>
+            <td colspan="${colSpanTax}" style="border-left:1px solid #000;border-right:1px solid #000;padding:3px 6px;text-align:right;"><em>Less: Advance Paid</em></td>
+            <td style="border-right:1px solid #000;padding:3px 6px;text-align:right;">− ${fmt(adv)}</td>
+          </tr>
+          <tr style="font-weight:700;background:#e6f4f1;">
+            <td colspan="${colSpanTax}" style="border:1px solid #000;padding:5px 6px;text-align:right;">Balance Due</td>
+            <td style="border:1px solid #000;padding:5px 6px;text-align:right;">${fmt(bal)}</td>
+          </tr>` : `
+          <tr style="font-weight:700;background:#f8fafc;">
+            <td colspan="${colSpanFull}" style="border:1px solid #000;padding:5px 6px;text-align:right;">Total</td>
+            <td style="border:1px solid #000;padding:5px 6px;text-align:center;">${totalQty} NOS</td>
+            <td style="border:1px solid #000;padding:5px 6px;text-align:right;">${fmt(total)}</td>
+          </tr>` }
+        </tbody>
+      </table>
+
+      <div style="border:1px solid #000;border-top:none;padding:5px 6px;display:flex;justify-content:space-between;font-size:10px;">
+        <span>Amount Chargeable (in words): <strong>${amountToWords(total)}</strong></span>
+        <em>E. &amp; O.E</em>
+      </div>
+
+      ${gstPct > 0 ? ((gstType === "igst" ? `
+      <table style="width:100%;border-collapse:collapse;border:1px solid #000;border-top:none;font-size:10px;text-align:right;">
+        <tr style="background:#f1f5f9;">
+          <th style="border:1px solid #000;padding:3px 5px;text-align:left;">Taxable Value</th>
+          <th style="border:1px solid #000;padding:3px 5px;">Integrated Tax (IGST ${gstPct}%)</th>
+          <th style="border:1px solid #000;padding:3px 5px;">Total Tax Amount</th>
+        </tr>
+        <tr>
+          <td style="border:1px solid #000;padding:3px 5px;text-align:left;">${fmt(sub)}</td>
+          <td style="border:1px solid #000;padding:3px 5px;">${fmt(gst)}</td>
+          <td style="border:1px solid #000;padding:3px 5px;"><strong>${fmt(gst)}</strong></td>
+        </tr>
+      </table>` : `
+      <table style="width:100%;border-collapse:collapse;border:1px solid #000;border-top:none;font-size:10px;text-align:right;">
+        <tr style="background:#f1f5f9;">
+          <th style="border:1px solid #000;padding:3px 5px;text-align:left;">Taxable Value</th>
+          <th style="border:1px solid #000;padding:3px 5px;">Central Tax (${gstPct/2}%)</th>
+          <th style="border:1px solid #000;padding:3px 5px;">State Tax (${gstPct/2}%)</th>
+          <th style="border:1px solid #000;padding:3px 5px;">Total Tax Amount</th>
+        </tr>
+        <tr>
+          <td style="border:1px solid #000;padding:3px 5px;text-align:left;">${fmt(sub)}</td>
+          <td style="border:1px solid #000;padding:3px 5px;">${fmt(gst/2)}</td>
+          <td style="border:1px solid #000;padding:3px 5px;">${fmt(gst/2)}</td>
+          <td style="border:1px solid #000;padding:3px 5px;"><strong>${fmt(gst)}</strong></td>
+        </tr>
+      </table>`) + `
+      <div style="border:1px solid #000;border-top:none;padding:4px 6px;font-size:10px;">
+        Tax Amount (in words): <strong>${amountToWords(gst)}</strong>
+      </div>`) : ""}
+
+      <table style="width:100%;border-collapse:collapse;border:1px solid #000;border-top:none;font-size:9.5px;">
+        <tr>
+          <td style="width:55%;border:1px solid #000;padding:6px;vertical-align:top;">
+            <strong>Terms &amp; Warranty:</strong><br>
+            ${isWeighingScale ? `• All weighing scale machines: <strong>1 Year Warranty</strong>.<br>• Battery: <strong>6 Months Replacement Warranty</strong>.<br>` : `• All machines: <strong>1 Year Warranty</strong>.<br>`}
+            • <strong>No warranty for physical damage.</strong><br>
+            • <strong>Goods once sold cannot be taken back.</strong><br><br>
+            <u>Declaration</u><br>
+            We declare that this invoice shows the actual price of the goods described and that all particulars are true and correct.
+          </td>
+          <td style="width:45%;border:1px solid #000;padding:6px;vertical-align:top;">
+            <div style="display:flex;justify-content:space-between;gap:8px;">
+              <div>
+                <strong>Company's Bank Details</strong><br>
+                Bank: ${acc.bank || "-"}<br>
+                A/c No.: <strong>${acc.no || "-"}</strong><br>
+                Branch &amp; IFSC: ${acc.branch || ""} ${acc.ifsc || ""}<br>
+                ${acc.upi ? `UPI: <strong>${acc.upi}</strong>` : ""}
+              </div>
+              ${acc.upi ? `<div style="text-align:center;"><img src="https://api.qrserver.com/v1/create-qr-code/?size=76x76&data=${encodeURIComponent('upi://pay?pa='+acc.upi+'&pn='+shopName+'&am='+total+'&cu=INR')}" width="72" height="72" alt="UPI QR" style="border:1px solid #999;"><div style="font-size:8px;">Scan to Pay</div></div>` : ""}
+            </div>
+            <div style="text-align:right;margin-top:18px;">
+              <strong>for ${shopName}</strong>${type === "QUOTATION" ? "" : "<br><br>Authorised Signatory"}
+            </div>
+          </td>
+        </tr>
+      </table>
+      <div style="text-align:center;font-size:9px;margin-top:6px;">
+        <strong>SUBJECT TO THENI JURISDICTION</strong><br>
+        This is a Computer Generated Invoice
+      </div>
+    </div>
+    ${type === "TAX INVOICE" ? `
+    <div style="page-break-before:always;margin-top:16px;border:2.5px solid #0f766e;border-radius:10px;overflow:hidden;background:#fff;font-family:Arial,sans-serif;">
+      <div style="background:linear-gradient(135deg,#0f3d3e,#0f766e);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:12px;">
+        <div style="width:44px;height:44px;border-radius:8px;background:#ffffff;border:2px solid #d4af37;padding:3px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <img src="/logo.png" alt="Logo" style="width:100%;height:100%;object-fit:contain;display:block;">
+        </div>
+        <div>
+          <div style="font-size:15px;font-weight:800;letter-spacing:0.6px;text-transform:uppercase;">${shopName}</div>
+          <div style="font-size:10px;opacity:0.9;">OFFICIAL 1-YEAR WARRANTY CARD • ${shopPhone}</div>
+        </div>
+      </div>
+      <div style="padding:14px 16px;font-size:11px;color:#1e293b;">
+        <table style="width:100%;border-collapse:collapse;margin-bottom:10px;">
+          <tr><td style="padding:5px;border:1px solid #cbd5e1;width:50%;"><strong>Invoice No:</strong> ${no}</td><td style="padding:5px;border:1px solid #cbd5e1;"><strong>Date of Purchase:</strong> ${formatDisplayDate(date)}</td></tr>
+          <tr><td style="padding:5px;border:1px solid #cbd5e1;"><strong>Customer Name:</strong> ${cust}</td><td style="padding:5px;border:1px solid #cbd5e1;"><strong>Phone:</strong> ${phone || "-"}</td></tr>
+          <tr><td style="padding:5px;border:1px solid #cbd5e1;" ${isWeighingScale ? "" : 'colspan="2"'}><strong>Machine / Item:</strong> ${item} ${mfg ? "(" + mfg + ")" : ""}</td>${isWeighingScale ? `<td style="padding:5px;border:1px solid #cbd5e1;"><strong>Serial No:</strong> ${sn || "-"}</td>` : ""}</tr>
+          ${isWeighingScale ? `<tr><td style="padding:5px;border:1px solid #cbd5e1;"><strong>Capacity / Class:</strong> ${cap || "-"}</td><td style="padding:5px;border:1px solid #cbd5e1;"><strong>Stamping Qtr:</strong> ${qtrCode}</td></tr>` : `<tr><td style="padding:5px;border:1px solid #cbd5e1;" colspan="2"><strong>Category:</strong> ${cat || "-"}</td></tr>`}
+          <tr style="background:#e6f4f1;"><td style="padding:6px;border:1px solid #0f766e;" ${isWeighingScale ? "" : 'colspan="2"'}><strong>Machine Warranty Valid Until:</strong> <span style="color:#0f766e;">${formatDisplayDate(nextStamp)}</span></td>${isWeighingScale ? `<td style="padding:6px;border:1px solid #0f766e;"><strong>Next Stamping Due:</strong> <span style="color:#0f766e;">${formatDisplayDate(nextStamp)}</span></td>` : ""}</tr>
+        </table>
+        <div style="font-size:10px;color:#334155;border-top:1px dashed #94a3b8;padding-top:8px;">
+          <strong>Warranty Conditions:</strong><br>
+          ${isWeighingScale ? `• All weighing scale machines carry a <strong>1-Year Service Warranty</strong> from the date of purchase.<br>• Battery carries a <strong>6-Month Replacement Warranty</strong>.<br>` : `• All machines carry a <strong>1-Year Service Warranty</strong> from the date of purchase.<br>`}
+          • <strong>No warranty for physical damage, water damage, or unauthorized repair.</strong><br>
+          • <strong>Goods once sold cannot be taken back.</strong> Please produce this Warranty Card for free service within the warranty period.
+        </div>
+        <div style="margin-top:20px;display:flex;justify-content:space-between;font-size:10px;color:#475569;">
+          <span>Customer Signature</span>
+          <strong style="color:#0f766e;">For ${shopName} (Authorised Signatory)</strong>
+        </div>
+      </div>
+    </div>` : ""}
+  `;
+  const cleanPhone = phone.replace(/\D/g, "");
+  const msg = encodeURIComponent(`${type}\nNo: ${no}\nDate: ${date}\nItem: ${item} x ${qty}\nTotal: Rs.${total}\nSri Velavan Weighing System & Service`);
+  document.getElementById("invoice-wa-link").href = cleanPhone ? `https://wa.me/91${cleanPhone}?text=${msg}` : `https://wa.me/?text=${msg}`;
+  document.getElementById("invoice-modal").classList.add("show");
+}
+
+function printInvoiceWithSize() {
+  const size = document.getElementById("invoice-page-size")?.value || "A4";
+  let st = document.getElementById("dynamic-page-size");
+  if (!st) {
+    st = document.createElement("style");
+    st.id = "dynamic-page-size";
+    document.head.appendChild(st);
+  }
+  st.textContent = `@media print { @page { size: ${size}; margin: ${size === "A5" ? "6mm" : "10mm"}; } }`;
+  window.print();
+}
+
+function closeInvoiceModal() {
+  document.getElementById("invoice-modal").classList.remove("show");
+}
+
+let editingSpareId = null;
+
+function editSpare(id) {
+  const sp = (db.spares || []).find(x => x.id === id);
+  if (!sp) return;
+  editingSpareId = id;
+  const setVal = (elId, v) => { const el = document.getElementById(elId); if (el) el.value = v ?? ""; };
+  setVal("sp-sn", sp.id);
+  setVal("sp-cat", sp.Category);
+  setVal("sp-name", sp.Name);
+  setVal("sp-qty", sp.Qty);
+  setVal("sp-dealer", sp.Dealer_Price);
+  setVal("sp-sell", sp.Selling_Price);
+  document.getElementById("sp-name")?.focus();
+  toast("Editing spare: " + sp.id);
+}
+
+function addSpare(e) {
+  e.preventDefault();
+  if (!db.spares) db.spares = [];
+  const autoId = "SPR-" + String(db.spares.length + 1).padStart(3, "0");
+  const id = (document.getElementById("sp-sn")?.value || "").trim() || autoId;
+  const payload = {
+    id,
+    Category: document.getElementById("sp-cat").value,
+    Name: document.getElementById("sp-name").value.trim(),
+    Qty: Number(document.getElementById("sp-qty").value),
+    Dealer_Price: Number(document.getElementById("sp-dealer").value),
+    Selling_Price: Number(document.getElementById("sp-sell").value)
+  };
+  if (editingSpareId) {
+    const idx = db.spares.findIndex(x => x.id === editingSpareId);
+    if (idx !== -1) db.spares[idx] = payload;
+    else db.spares.push(payload);
+    editingSpareId = null;
+    toast("Spare part updated! SN: " + id);
+  } else {
+    db.spares.push(payload);
+    toast("Spare part added! SN: " + id);
+  }
+  saveData();
+  e.target.reset();
+  renderAll();
+}
+
+function toggleAddSpareCatBox() {
+  const box = document.getElementById("sp-cat-add-box");
+  if (!box) return;
+  box.style.display = box.style.display === "flex" ? "none" : "flex";
+  if (box.style.display === "flex") document.getElementById("sp-cat-new")?.focus();
+}
+
+function saveNewSpareCat() {
+  const input = document.getElementById("sp-cat-new");
+  const clean = (input?.value || "").trim();
+  if (!clean) { toast("Enter a spare category name!"); return; }
+  const sel = document.getElementById("sp-cat");
+  const filter = document.getElementById("spares-cat-filter");
+  if (![...sel.options].some(o => o.value === clean)) {
+    const opt = document.createElement("option");
+    opt.value = clean; opt.textContent = clean;
+    sel.appendChild(opt);
+  }
+  if (filter && ![...filter.options].some(o => o.value === clean)) {
+    const opt = document.createElement("option");
+    opt.value = clean; opt.textContent = clean;
+    filter.appendChild(opt);
+  }
+  sel.value = clean;
+  input.value = "";
+  document.getElementById("sp-cat-add-box").style.display = "none";
+  toast("Spare category added: " + clean);
+}
+
+function previewFormSpareBarcode() {
+  const name = (document.getElementById("sp-name")?.value || "").trim();
+  const cat = (document.getElementById("sp-cat")?.value || "Spare").trim();
+  const sell = Number(document.getElementById("sp-sell")?.value || 0);
+  const autoCode = "SPR-" + String(((db.spares || []).length) + 1).padStart(3, "0");
+  const code = (document.getElementById("sp-sn")?.value || "").trim() || autoCode;
+  document.getElementById("barcode-modal-title").textContent = "Spare Barcode — " + code;
+  renderBarcodeLabels([{ Serial_Number: code, Manufacturer: cat, Model_Name: name || cat, Capacity_Accuracy: "", Selling_Price: sell }]);
+}
+
+function openSpareBarcode(id) {
+  const sp = (db.spares || []).find(x => x.id === id);
+  if (!sp) return;
+  document.getElementById("barcode-modal-title").textContent = "Spare Barcode — " + sp.id;
+  renderBarcodeLabels([{ Serial_Number: sp.id, Manufacturer: sp.Category, Model_Name: sp.Name, Capacity_Accuracy: "", Selling_Price: sp.Selling_Price }]);
+}
+
+function updateSpareQty(id, delta) {
+  const sp = (db.spares || []).find(x => x.id === id);
+  if (!sp) return;
+  sp.Qty = Math.max(0, Number(sp.Qty) + delta);
+  saveData();
+  renderAll();
+}
+
+function deleteSpare(id) {
+  if (!confirm("Delete spare part " + id + "?")) return;
+  db.spares = (db.spares || []).filter(x => x.id !== id);
+  saveData();
+  renderAll();
+  toast("Spare part deleted.");
+}
+
+function renderSpares() {
+  const snInput = document.getElementById("sp-sn");
+  if (snInput && !snInput.value && !editingSpareId) {
+    snInput.value = "SPR-" + String(((db.spares || []).length) + 1).padStart(3, "0");
+  }
+  const q = (document.getElementById("spares-search")?.value || "").toLowerCase();
+  const cat = document.getElementById("spares-cat-filter")?.value || "";
+  const rows = (db.spares || []).filter(s =>
+    (!cat || s.Category === cat) &&
+    (!q || [s.id, s.Name, s.Category].join(" ").toLowerCase().includes(q))
+  );
+  const totalVal = rows.reduce((a, b) => a + Number(b.Dealer_Price || 0) * Number(b.Qty || 0), 0);
+  document.getElementById("spares-table").innerHTML = rows.length ? `
+    <table>
+      <thead><tr>
+        <th>ID</th><th>Category</th><th>Part Name</th><th class="num">Qty</th>
+        <th class="num">Dealer</th><th class="num">Selling</th><th>Stock Value</th><th>Action</th>
+      </tr></thead>
+      <tbody>
+        ${rows.map(s => `
+          <tr>
+            <td><strong>${s.id}</strong></td>
+            <td>${s.Category}</td>
+            <td>${s.Name}</td>
+            <td class="num"><span class="badge ${s.Qty <= 2 ? 'badge-red' : 'badge-green'}">${s.Qty}</span></td>
+            <td class="num">${fmt(s.Dealer_Price)}</td>
+            <td class="num">${fmt(s.Selling_Price)}</td>
+            <td class="num">${fmt(s.Dealer_Price * s.Qty)}</td>
+            <td style="white-space:nowrap;">
+              <button class="btn btn-light btn-sm" onclick="editSpare('${s.id}')" title="Edit">✏️</button>
+              <button class="btn btn-light btn-sm" onclick="openSpareBarcode('${s.id}')" title="Generate Barcode" style="padding:4px 7px;">🏁</button>
+              <button class="btn btn-light btn-sm" onclick="updateSpareQty('${s.id}', 1)">+1</button>
+              <button class="btn btn-light btn-sm" onclick="updateSpareQty('${s.id}', -1)">-1</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteSpare('${s.id}')">Del</button>
+            </td>
+          </tr>
+        `).join("")}
+        <tr style="background:var(--primary-light);font-weight:700;">
+          <td colspan="6">TOTAL SPARES STOCK VALUE</td>
+          <td class="num">${fmt(totalVal)}</td>
+          <td></td>
+        </tr>
+      </tbody>
+    </table>
+  ` : `<div class="empty">No spare parts added yet.</div>`;
+}
+
+function addGstB2B(e) {
+  e.preventDefault();
+  if (!db.gstB2B) db.gstB2B = [];
+  const val = Number(document.getElementById("gst-b2b-val").value);
+  const rate = Number(document.getElementById("gst-b2b-rate").value);
+  const tax = +(val * rate / 100).toFixed(2);
+  db.gstB2B.push({
+    date: document.getElementById("gst-b2b-date").value,
+    inv: document.getElementById("gst-b2b-inv").value.trim(),
+    name: document.getElementById("gst-b2b-name").value.trim(),
+    gstin: document.getElementById("gst-b2b-gstin").value.trim().toUpperCase(),
+    taxable: val, rate, cgst: +(tax / 2).toFixed(2), sgst: +(tax / 2).toFixed(2), total: +(val + tax).toFixed(2)
+  });
+  saveData(); e.target.reset(); document.getElementById("gst-b2b-date").value = todayStr();
+  renderGST(); toast("B2B invoice added!");
+}
+
+function addGst2B(e) {
+  e.preventDefault();
+  if (!db.gst2B) db.gst2B = [];
+  const val = Number(document.getElementById("gst-2b-val").value);
+  const rate = Number(document.getElementById("gst-2b-rate").value);
+  const tax = +(val * rate / 100).toFixed(2);
+  db.gst2B.push({
+    date: document.getElementById("gst-2b-date").value,
+    inv: document.getElementById("gst-2b-inv").value.trim(),
+    name: document.getElementById("gst-2b-name").value.trim(),
+    gstin: document.getElementById("gst-2b-gstin").value.trim().toUpperCase(),
+    taxable: val, rate, cgst: +(tax / 2).toFixed(2), sgst: +(tax / 2).toFixed(2), total: +(val + tax).toFixed(2)
+  });
+  saveData(); e.target.reset(); document.getElementById("gst-2b-date").value = todayStr();
+  renderGST(); toast("GSTR-2B purchase added!");
+}
+
+function renderGST() {
+  const b2b = db.gstB2B || [];
+  const p2b = db.gst2B || [];
+  const outTax = b2b.reduce((a, b) => a + Number(b.cgst) + Number(b.sgst), 0);
+  const itc = p2b.reduce((a, b) => a + Number(b.cgst) + Number(b.sgst), 0);
+  const netPay = Math.max(0, outTax - itc);
+
+  const kpis = document.getElementById("gst-kpis");
+  if (kpis) {
+    kpis.innerHTML = `
+      <div class="kpi"><div class="label">GSTR-1 Output Tax (B2B)</div><div class="value">${fmt(outTax)}</div><div class="sub">CGST: ${fmt(outTax/2)} | SGST: ${fmt(outTax/2)}</div></div>
+      <div class="kpi green"><div class="label">GSTR-2B Input Tax Credit</div><div class="value">${fmt(itc)}</div><div class="sub">${p2b.length} purchase bill(s)</div></div>
+      <div class="kpi amber"><div class="label">GSTR-3B Net GST Payable</div><div class="value">${fmt(netPay)}</div><div class="sub">Output Tax − ITC</div></div>
+    `;
+  }
+  const b2bEl = document.getElementById("gst-b2b-table");
+  if (b2bEl) b2bEl.innerHTML = b2b.length ? `<table><thead><tr><th>Inv</th><th>GSTIN</th><th class="num">Taxable</th><th class="num">GST</th><th class="num">Total</th></tr></thead><tbody>${b2b.map(r => `<tr><td><strong>${r.inv}</strong></td><td>${r.gstin}</td><td class="num">${fmt(r.taxable)}</td><td class="num">${fmt(r.cgst+r.sgst)}</td><td class="num">${fmt(r.total)}</td></tr>`).join("")}</tbody></table>` : `<div class="empty">No B2B invoices added yet.</div>`;
+  const p2bEl = document.getElementById("gst-2b-table");
+  if (p2bEl) p2bEl.innerHTML = p2b.length ? `<table><thead><tr><th>Inv</th><th>GSTIN</th><th class="num">Taxable</th><th class="num">ITC</th><th class="num">Total</th></tr></thead><tbody>${p2b.map(r => `<tr><td><strong>${r.inv}</strong></td><td>${r.gstin}</td><td class="num">${fmt(r.taxable)}</td><td class="num">${fmt(r.cgst+r.sgst)}</td><td class="num">${fmt(r.total)}</td></tr>`).join("")}</tbody></table>` : `<div class="empty">No GSTR-2B purchases added yet.</div>`;
+}
+
+function exportGSTCsv(type) {
+  const rows = type === "b2b" ? (db.gstB2B || []) : (db.gst2B || []);
+  if (!rows.length) { toast("No records to export."); return; }
+  const header = "Date,Invoice No,Name,GSTIN,Taxable Value,Rate %,CGST,SGST,Total\n";
+  const body = rows.map(r => `${r.date},${r.inv},"${r.name}",${r.gstin},${r.taxable},${r.rate},${r.cgst},${r.sgst},${r.total}`).join("\n");
+  const blob = new Blob([header + body], { type: "text/csv" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = (type === "b2b" ? "GSTR1-B2B-" : "GSTR2B-ITC-") + todayStr() + ".csv";
+  a.click();
+}
+
+function saveAccountDetails(e) {
+  e.preventDefault();
+  db.account = {
+    shop: document.getElementById("acc-shop").value.trim(),
+    phone: document.getElementById("acc-phone").value.trim(),
+    gstin: document.getElementById("acc-gstin").value.trim().toUpperCase(),
+    addr: document.getElementById("acc-addr").value.trim(),
+    bank: document.getElementById("acc-bank").value.trim(),
+    holder: document.getElementById("acc-holder").value.trim(),
+    no: document.getElementById("acc-no").value.trim(),
+    ifsc: document.getElementById("acc-ifsc").value.trim().toUpperCase(),
+    branch: document.getElementById("acc-branch").value.trim(),
+    upi: document.getElementById("acc-upi").value.trim()
+  };
+  saveData();
+  toast("Account details saved! Invoices will now show them.");
+}
+
+function loadAccountInputs() {
+  const a = db.account || {};
+  document.getElementById("acc-shop").value = a.shop || "SRI VELAVAN WEIGHING SYSTEM & SERVICE";
+  document.getElementById("acc-phone").value = a.phone || "";
+  document.getElementById("acc-gstin").value = a.gstin || "";
+  document.getElementById("acc-addr").value = a.addr || "";
+  document.getElementById("acc-bank").value = a.bank || "";
+  document.getElementById("acc-holder").value = a.holder || "";
+  document.getElementById("acc-no").value = a.no || "";
+  document.getElementById("acc-ifsc").value = a.ifsc || "";
+  document.getElementById("acc-branch").value = a.branch || "";
+  document.getElementById("acc-upi").value = a.upi || "";
+}
+
+function completeSetup(e) {
+  e.preventDefault();
+  db.account = {
+    shop: document.getElementById("su-shop").value.trim(),
+    owner: document.getElementById("su-owner").value.trim(),
+    phone: document.getElementById("su-phone").value.trim(),
+    gstin: document.getElementById("su-gstin").value.trim().toUpperCase(),
+    addr: document.getElementById("su-addr").value.trim(),
+    bank: document.getElementById("su-bank").value.trim(),
+    holder: document.getElementById("su-holder").value.trim(),
+    no: document.getElementById("su-no").value.trim(),
+    ifsc: document.getElementById("su-ifsc").value.trim().toUpperCase(),
+    branch: document.getElementById("su-branch").value.trim(),
+    upi: document.getElementById("su-upi").value.trim()
+  };
+  db.setupDone = true;
+  saveData();
+  document.getElementById("setup-screen").classList.remove("show");
+  loadAccountInputs();
+  toast("Shop setup saved!");
+}
+
+function skipSetup() {
+  db.setupDone = true;
+  saveData();
+  document.getElementById("setup-screen").classList.remove("show");
+}
+
+loadInputs();
+loadAccountInputs();
+renderAll();
+if (!db.setupDone) {
+  document.getElementById("setup-screen").classList.add("show");
+}
+
+// PWA Install Support
+let deferredPrompt = null;
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  const btn = document.getElementById("install-app-btn");
+  if (btn) btn.style.display = "inline-flex";
+});
+function installPWA() {
+  if (!deferredPrompt) {
+    toast("Use browser menu → Add to Home screen / Install app");
+    return;
+  }
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.then(() => {
+    deferredPrompt = null;
+    document.getElementById("install-app-btn").style.display = "none";
+  });
+}
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/sw.js").catch(() => {});
+}
+</script>
+</body>
+</html>
