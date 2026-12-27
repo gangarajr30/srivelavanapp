@@ -1149,7 +1149,8 @@ function renderAll() {
   if (!db.spares) db.spares = [];
   if (!db.gstB2B) db.gstB2B = [];
   if (!db.gst2B) db.gst2B = [];
-  if (!db.categories) db.categories = ["Weighing Machine", "Weighing Machine (Platform Type)", "Cash Counting Machine", "Billing Machine", "Sealing Machine"];
+  if (!db.categories) db.categories = ["Weighing Machine", "Weighing Machine (Platform Type)", "Jewellery Scale", "Precision Scale", "Cash Counting Machine", "Billing Machine", "Sealing Machine"];
+  ["Jewellery Scale", "Precision Scale"].forEach(c => { if (!db.categories.includes(c)) db.categories.push(c); });
   if (!db.customers) db.customers = [];
   if (!db.purchases) db.purchases = [];
   renderCategoryOptions();
@@ -1284,7 +1285,8 @@ function saveNewCategory() {
   const input = document.getElementById("st-cat-new");
   const clean = (input?.value || "").trim();
   if (!clean) { toast("Enter a category name!"); return; }
-  if (!db.categories) db.categories = ["Weighing Machine", "Weighing Machine (Platform Type)", "Cash Counting Machine", "Billing Machine", "Sealing Machine"];
+  if (!db.categories) db.categories = ["Weighing Machine", "Weighing Machine (Platform Type)", "Jewellery Scale", "Precision Scale", "Cash Counting Machine", "Billing Machine", "Sealing Machine"];
+  ["Jewellery Scale", "Precision Scale"].forEach(c => { if (!db.categories.includes(c)) db.categories.push(c); });
   if (!db.categories.includes(clean)) {
     db.categories.push(clean);
     saveData();
