@@ -542,6 +542,9 @@
               <option>300 Notes Hopper</option>
             </select>
           </div>
+          <div class="field" id="st-machine-sn-wrap" style="display:none;"><label>Machine / Serial Number</label>
+            <input id="st-machine-sn" placeholder="e.g. M/C No or Machine SN">
+          </div>
           <div class="field"><label>Stamping Status</label>
             <select id="st-stamp">
               <option>Stamped</option>
@@ -1354,8 +1357,10 @@ function onStockCategoryChange() {
   const isJewel = cat.toLowerCase().includes("jewel") || cat.toLowerCase().includes("precision");
   const capWrap = document.getElementById("st-cap-wrap");
   const platterWrap = document.getElementById("st-platter-wrap");
+  const mSnWrap = document.getElementById("st-machine-sn-wrap");
   if (capWrap) capWrap.style.display = isJewel ? "none" : "flex";
   if (platterWrap) platterWrap.style.display = isJewel ? "none" : "flex";
+  if (mSnWrap) mSnWrap.style.display = cat.toLowerCase().includes("jewel") ? "flex" : "none";
   if (isJewel) {
     const capEl = document.getElementById("st-cap"); if (capEl) capEl.value = "";
     const plEl = document.getElementById("st-platter"); if (plEl) plEl.value = "";
@@ -1585,6 +1590,7 @@ function editStock(sn) {
   setVal("st-model", st.Model_Name);
   setVal("st-cap", st.Capacity_Accuracy);
   setVal("st-platter", st.Platter_or_Hopper);
+  setVal("st-machine-sn", st.Machine_Serial);
   setVal("st-stamp", st.Stamping_Status);
   setVal("st-qtr", st.Stamping_Quarter);
   setVal("st-dealer", st.Dealer_Price);
@@ -1609,6 +1615,7 @@ function addStock(e) {
     Model_Name: document.getElementById("st-model").value.trim(),
     Capacity_Accuracy: document.getElementById("st-cap").value.trim(),
     Platter_or_Hopper: document.getElementById("st-platter").value.trim(),
+    Machine_Serial: (document.getElementById("st-machine-sn")?.value || "").trim(),
     Stamping_Status: document.getElementById("st-stamp").value,
     Stamping_Quarter: document.getElementById("st-qtr").value.trim(),
     Dealer_Price: Number(document.getElementById("st-dealer").value),
