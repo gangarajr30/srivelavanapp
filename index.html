@@ -100,6 +100,7 @@
   nav button[data-tab="sales"] { border-bottom: 3px solid #16a34a; }
   nav button[data-tab="customers"] { border-bottom: 3px solid #0d9488; }
   nav button[data-tab="dealers"] { border-bottom: 3px solid #ea580c; }
+  nav button[data-tab="purchase"] { border-bottom: 3px solid #f97316; }
   nav button[data-tab="service"] { border-bottom: 3px solid #d97706; }
   nav button[data-tab="expenses"] { border-bottom: 3px solid #dc2626; }
   nav button[data-tab="register"] { border-bottom: 3px solid #0891b2; }
@@ -338,7 +339,8 @@
   <button data-tab="spares">Spares</button>
   <button data-tab="sales">Daily Sales</button>
   <button data-tab="customers">Customer Directory</button>
-  <button data-tab="dealers">Dealers / Purchase</button>
+  <button data-tab="dealers">Dealers</button>
+  <button data-tab="purchase">Purchase</button>
   <button data-tab="service">Service &amp; Stamping</button>
   <button data-tab="expenses">Daily Expenses</button>
   <button data-tab="register">Cash Register</button>
@@ -735,8 +737,16 @@
     </div>
   </section>
 
-  <!-- DEALERS / PURCHASES -->
+  <!-- DEALERS -->
   <section id="tab-dealers" class="tab-panel">
+    <div class="card">
+      <div class="card-header"><h2>Dealers Register</h2></div>
+      <div class="table-wrap" id="dealers-table"></div>
+    </div>
+  </section>
+
+  <!-- PURCHASE -->
+  <section id="tab-purchase" class="tab-panel">
     <div class="card">
       <div class="card-header"><h2>Add Dealer Purchase</h2></div>
       <form onsubmit="addDealerPurchase(event)">
@@ -754,10 +764,6 @@
         </div>
         <button type="submit" class="btn btn-primary">+ Add Purchase</button>
       </form>
-    </div>
-    <div class="card">
-      <div class="card-header"><h2>Dealer Purchases Register</h2></div>
-      <div class="table-wrap" id="dealers-table"></div>
     </div>
   </section>
 
