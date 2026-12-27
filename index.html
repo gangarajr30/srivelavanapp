@@ -740,7 +740,26 @@
   <!-- DEALERS -->
   <section id="tab-dealers" class="tab-panel">
     <div class="card">
-      <div class="card-header"><h2>Dealers Register</h2></div>
+      <div class="card-header"><h2>Add / Register Dealer</h2></div>
+      <form onsubmit="saveDealerReg(event)">
+        <div class="form-grid">
+          <div class="field"><label>Dealer Name *</label><input id="dlr-name" required placeholder="e.g. Essae / Phoenix Supplier"></div>
+          <div class="field"><label>Phone Number</label><input id="dlr-phone" placeholder="e.g. 9842100001"></div>
+          <div class="field"><label>Dealer GSTIN</label><input id="dlr-gstin" placeholder="e.g. 33XXXXX0000X1Z5"></div>
+          <div class="field"><label>Place / Address</label><input id="dlr-addr" placeholder="e.g. Chennai / Coimbatore"></div>
+          <div class="field"><label>Payment Terms</label>
+            <select id="dlr-terms"><option>Cash</option><option>Credit</option></select>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary">+ Save Dealer</button>
+      </form>
+    </div>
+    <div class="card">
+      <div class="card-header"><h2>Registered Dealers</h2></div>
+      <div class="table-wrap" id="dealers-reg-table"></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><h2>Dealers Purchase Ledger</h2></div>
       <div class="table-wrap" id="dealers-table"></div>
     </div>
   </section>
@@ -1173,6 +1192,7 @@ function renderAll() {
   renderCategoryOptions();
   renderCustomers();
   renderDealers();
+  if (typeof renderDealersReg === "function") renderDealersReg();
   renderDashboard();
   renderStock();
   renderSpares();
@@ -1471,6 +1491,33 @@ function onCustomerNameInput() {
   }
 }
 
+function saveDealerReg(e) {
+  e.preventDefault();
+  if (!db.dealersList) db.dealersList = [];
+  db.dealersList.push({
+    id: "DLR-" + String(db.dealersList.length + 1).padStart(3, "0"),
+    name: document.getElementById("dlr-name").value.trim(),
+    phone: document.getElementById("dlr-phone").value.trim(),
+    gstin: document.getElementById("dlr-gstin").value.trim().toUpperCase(),
+    addr: document.getElementById("dlr-addr").value.trim(),
+    terms: document.getElementById("dlr-terms").value
+  });
+  saveData();
+  e.target.reset();
+  renderDealersReg();
+  toast("Dealer registered!");
+}
+
+function renderDealersReg() {
+  const el = document.getElementById("dealers-reg-table");
+  if (!el) return;
+  const rows = db.dealersList || [];
+  el.innerHTML = rows.length ? `
+    <table><thead><tr><th>Dealer Name</th><th>Phone</th><th>GSTIN</th><th>Place / Address</th><th>Terms</th></tr></thead>
+    <tbody>${rows.map(d => `<tr><td><strong>${d.name}</strong></td><td>${d.phone || "-"}</td><td>${d.gstin || "-"}</td><td>${d.addr || "-"}</td><td><span class="badge ${d.terms === 'Credit' ? 'badge-amber' : 'badge-green'}">${d.terms}</span></td></tr>`).join("")}</tbody></table>
+  ` : `<div class="empty">No dealers registered yet.</div>`;
+}
+
 function addDealerPurchase(e) {
   e.preventDefault();
   if (!db.purchases) db.purchases = [];
@@ -1487,6 +1534,7 @@ function addDealerPurchase(e) {
   saveData(); e.target.reset();
   document.getElementById("dl-date").value = todayStr();
   renderDealers();
+  if (typeof renderDealersReg === "function") renderDealersReg();
   toast("Dealer purchase added!");
 }
 
