@@ -476,6 +476,7 @@
               <select id="st-cat" style="flex:1;min-width:0;width:100%;" onchange="onStockCategoryChange()">
                 <option>Weighing Machine</option>
                 <option>Jewellery Scale</option>
+                <option>Precision Scale</option>
                 <option>Cash Counting Machine</option>
               </select>
               <button type="button" class="btn btn-light btn-sm" onclick="toggleAddCategoryBox()" title="Add More Category" style="flex-shrink:0;padding:6px 8px;">+ More</button>
@@ -1348,7 +1349,7 @@ function addCustomSpareCategory() {
 
 function onStockCategoryChange() {
   const cat = document.getElementById("st-cat").value;
-  const isJewel = cat.toLowerCase().includes("jewel");
+  const isJewel = cat.toLowerCase().includes("jewel") || cat.toLowerCase().includes("precision");
   const capWrap = document.getElementById("st-cap-wrap");
   const platterWrap = document.getElementById("st-platter-wrap");
   if (capWrap) capWrap.style.display = isJewel ? "none" : "flex";
