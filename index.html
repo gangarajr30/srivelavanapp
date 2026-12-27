@@ -379,6 +379,13 @@
           <div class="field"><label>Document Type</label>
             <select id="qt-type" onchange="onDocTypeChange()">
               <option>TAX INVOICE</option>
+              <option>RECEIPT / PAYMENT</option>
+              <option>SALES RETURN</option>
+              <option>CREDIT NOTE</option>
+              <option>QUOTATION</option>
+              <option>ESTIMATE</option>
+              <option>DELIVERY CHALLAN</option>
+              <option>PROFORMA INVOICE</option>
             </select>
           </div>
           <div class="field"><label>Doc / Bill No *</label><input id="qt-no" required value="SVS-001"></div>
@@ -558,6 +565,7 @@
               <option value="B">B (Apr–Jun)</option>
               <option value="C">C (Jul–Sep)</option>
               <option value="D">D (Oct–Dec)</option>
+              <option value="N/A">Not Applicable</option>
             </select>
           </div>
           <div class="field"><label>Dealer Price (₹) *</label><input id="st-dealer" type="number" required min="0"></div>
