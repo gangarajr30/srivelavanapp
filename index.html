@@ -799,11 +799,25 @@
           <div class="field"><label>Total Amount (₹) *</label><input id="dl-amt" type="number" required min="0"></div>
           <div class="field"><label>Balance Due (₹)</label><input id="dl-bal" type="number" value="0" min="0"></div>
           <div class="field"><label>Payment Mode</label>
-            <select id="dl-mode"><option>Bank Transfer</option><option>UPI</option><option>Cash</option><option>Credit</option></select>
+            <select id="dl-mode"><option>Cash</option><option>Credit</option><option>Bank Transfer</option><option>UPI</option></select>
           </div>
+          <div class="field"><label>Category</label>
+            <select id="dl-cat"><option>Weighing Machine</option><option>Jewellery Scale</option><option>Precision Scale</option><option>Cash Counting Machine</option></select>
+          </div>
+          <div class="field"><label>Scale Type</label>
+            <select id="dl-scale-type"><option>Table Top Scale</option><option>Platform Scale</option><option>Jewellery Scale</option><option>Hanging Scale</option><option>Other / Cash Counter</option></select>
+          </div>
+          <div class="field"><label>Manufacturer / Brand</label><input id="dl-mfg" placeholder="e.g. Essae / Phoenix"></div>
+          <div class="field"><label>Model Name</label><input id="dl-model" placeholder="e.g. DS-252"></div>
+          <div class="field"><label>Capacity / Accuracy Class</label><input id="dl-cap" placeholder="e.g. 30 kg / Class III"></div>
+          <div class="field"><label>Machine / Serial Number</label><input id="dl-sn" placeholder="e.g. 1001"></div>
         </div>
         <button type="submit" class="btn btn-primary">+ Add Purchase</button>
       </form>
+    </div>
+    <div class="card">
+      <div class="card-header"><h2>Purchases Register</h2></div>
+      <div class="table-wrap" id="purchase-reg-table"></div>
     </div>
   </section>
 
@@ -1535,13 +1549,46 @@ function saveDealerReg(e) {
   toast("Dealer registered!");
 }
 
+function editDealerReg(id) {
+  const d = (db.dealersList || []).find(x => x.id === id);
+  if (!d) return;
+  const setVal = (elId, v) => { const el = document.getElementById(elId); if (el) el.value = v ?? ""; };
+  setVal("dlr-name", d.name); setVal("dlr-phone", d.phone); setVal("dlr-gstin", d.gstin);
+  setVal("dlr-addr", d.addr); setVal("dlr-terms", d.terms); setVal("dlr-cat", d.cat);
+  setVal("dlr-scale-type", d.scaleType); setVal("dlr-mfg", d.mfg); setVal("dlr-model", d.model);
+  setVal("dlr-cap", d.cap); setVal("dlr-sn", d.sn);
+  document.getElementById("dlr-name")?.focus();
+  toast("Editing dealer: " + d.name);
+}
+
+function previewDealerReg(id) {
+  const d = (db.dealersList || []).find(x => x.id === id);
+  if (!d) return;
+  document.getElementById("invoice-modal-title").textContent = "Dealer Details — " + d.name;
+  document.getElementById("invoice-print-area").innerHTML = `
+    <div style="font-family:Arial,sans-serif;padding:14px;border:1.5px solid #0f766e;border-radius:8px;background:#fff;font-size:12px;">
+      <h3 style="margin:0 0 8px;color:#0f766e;">${d.name}</h3>
+      <p style="margin:4px 0;"><strong>Phone:</strong> ${d.phone || "-"} | <strong>GSTIN:</strong> ${d.gstin || "-"}</p>
+      <p style="margin:4px 0;"><strong>Address:</strong> ${d.addr || "-"} | <strong>Terms:</strong> ${d.terms || "-"}</p>
+      <p style="margin:4px 0;"><strong>Category:</strong> ${d.cat || "-"} (${d.scaleType || "-"})</p>
+      <p style="margin:4px 0;"><strong>Brand/Model:</strong> ${d.mfg || "-"} ${d.model || ""} | <strong>Capacity:</strong> ${d.cap || "-"} | <strong>SN:</strong> ${d.sn || "-"}</p>
+    </div>`;
+  document.getElementById("invoice-modal")?.classList.add("show");
+}
+
 function renderDealersReg() {
   const el = document.getElementById("dealers-reg-table");
   if (!el) return;
   const rows = db.dealersList || [];
   el.innerHTML = rows.length ? `
-    <table><thead><tr><th>Dealer Name</th><th>Phone</th><th>GSTIN</th><th>Place / Address</th><th>Category / Scale</th><th>Brand / Model</th><th>Capacity / Class</th><th>Machine SN</th><th>Terms</th></tr></thead>
-    <tbody>${rows.map(d => `<tr><td><strong>${d.name}</strong></td><td>${d.phone || "-"}</td><td>${d.gstin || "-"}</td><td>${d.addr || "-"}</td><td>${d.cat || "-"} ${d.scaleType ? "(" + d.scaleType + ")" : ""}</td><td>${d.mfg || ""} ${d.model || ""}</td><td>${d.cap || "-"}</td><td>${d.sn || "-"}</td><td><span class="badge ${d.terms === 'Credit' ? 'badge-amber' : 'badge-green'}">${d.terms}</span></td></tr>`).join("")}</tbody></table>
+    <table><thead><tr><th>Dealer Name</th><th>Phone</th><th>GSTIN</th><th>Place / Address</th><th>Category / Scale</th><th>Brand / Model</th><th>Capacity / Class</th><th>Machine SN</th><th>Terms</th><th>Action</th></tr></thead>
+    <tbody>${rows.map(d => `<tr><td><strong>${d.name}</strong></td><td>${d.phone || "-"}</td><td>${d.gstin || "-"}</td><td>${d.addr || "-"}</td><td>${d.cat || "-"} ${d.scaleType ? "(" + d.scaleType + ")" : ""}</td><td>${d.mfg || ""} ${d.model || ""}</td><td>${d.cap || "-"}</td><td>${d.sn || "-"}</td><td><span class="badge ${d.terms === 'Credit' ? 'badge-amber' : 'badge-green'}">${d.terms}</span></td>
+    <td style="white-space:nowrap;">
+      <button class="btn btn-light btn-sm" onclick="editDealerReg('${d.id}')" title="Edit">✏️</button>
+      <button class="btn btn-primary btn-sm" onclick="previewDealerReg('${d.id}')" title="Preview">👁</button>
+      <button class="btn btn-light btn-sm" onclick="previewDealerReg('${d.id}')" title="Generate">📄</button>
+      <button class="btn btn-success btn-sm" onclick="previewDealerReg('${d.id}');setTimeout(printInvoiceWithSize,300);" title="Print">🖨</button>
+    </td></tr>`).join("")}</tbody></table>
   ` : `<div class="empty">No dealers registered yet.</div>`;
 }
 
