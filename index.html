@@ -743,6 +743,7 @@
       <div class="card-header"><h2>Add / Register Dealer</h2></div>
       <form onsubmit="saveDealerReg(event)">
         <div class="form-grid">
+          <div class="field"><label>Date *</label><input id="dlr-date" type="date" required></div>
           <div class="field"><label>Dealer Name *</label><input id="dlr-name" required placeholder="e.g. Essae / Phoenix Supplier"></div>
           <div class="field"><label>Phone Number</label><input id="dlr-phone" placeholder="e.g. 9842100001"></div>
           <div class="field"><label>Dealer GSTIN</label><input id="dlr-gstin" placeholder="e.g. 33XXXXX0000X1Z5"></div>
@@ -1531,6 +1532,7 @@ function saveDealerReg(e) {
   if (!db.dealersList) db.dealersList = [];
   db.dealersList.push({
     id: "DLR-" + String(db.dealersList.length + 1).padStart(3, "0"),
+    date: document.getElementById("dlr-date")?.value || todayStr(),
     name: document.getElementById("dlr-name").value.trim(),
     phone: document.getElementById("dlr-phone").value.trim(),
     gstin: document.getElementById("dlr-gstin").value.trim().toUpperCase(),
@@ -1553,7 +1555,7 @@ function editDealerReg(id) {
   const d = (db.dealersList || []).find(x => x.id === id);
   if (!d) return;
   const setVal = (elId, v) => { const el = document.getElementById(elId); if (el) el.value = v ?? ""; };
-  setVal("dlr-name", d.name); setVal("dlr-phone", d.phone); setVal("dlr-gstin", d.gstin);
+  setVal("dlr-date", d.date || todayStr()); setVal("dlr-name", d.name); setVal("dlr-phone", d.phone); setVal("dlr-gstin", d.gstin);
   setVal("dlr-addr", d.addr); setVal("dlr-terms", d.terms); setVal("dlr-cat", d.cat);
   setVal("dlr-scale-type", d.scaleType); setVal("dlr-mfg", d.mfg); setVal("dlr-model", d.model);
   setVal("dlr-cap", d.cap); setVal("dlr-sn", d.sn);
@@ -1581,8 +1583,8 @@ function renderDealersReg() {
   if (!el) return;
   const rows = db.dealersList || [];
   el.innerHTML = rows.length ? `
-    <table><thead><tr><th>Dealer Name</th><th>Phone</th><th>GSTIN</th><th>Place / Address</th><th>Category / Scale</th><th>Brand / Model</th><th>Capacity / Class</th><th>Machine SN</th><th>Terms</th><th>Action</th></tr></thead>
-    <tbody>${rows.map(d => `<tr><td><strong>${d.name}</strong></td><td>${d.phone || "-"}</td><td>${d.gstin || "-"}</td><td>${d.addr || "-"}</td><td>${d.cat || "-"} ${d.scaleType ? "(" + d.scaleType + ")" : ""}</td><td>${d.mfg || ""} ${d.model || ""}</td><td>${d.cap || "-"}</td><td>${d.sn || "-"}</td><td><span class="badge ${d.terms === 'Credit' ? 'badge-amber' : 'badge-green'}">${d.terms}</span></td>
+    <table><thead><tr><th>Date</th><th>Dealer Name</th><th>Phone</th><th>GSTIN</th><th>Place / Address</th><th>Category / Scale</th><th>Brand / Model</th><th>Capacity / Class</th><th>Machine SN</th><th>Terms</th><th>Action</th></tr></thead>
+    <tbody>${rows.map(d => `<tr><td>${formatDisplayDate(d.date || "")}</td><td><strong>${d.name}</strong></td><td>${d.phone || "-"}</td><td>${d.gstin || "-"}</td><td>${d.addr || "-"}</td><td>${d.cat || "-"} ${d.scaleType ? "(" + d.scaleType + ")" : ""}</td><td>${d.mfg || ""} ${d.model || ""}</td><td>${d.cap || "-"}</td><td>${d.sn || "-"}</td><td><span class="badge ${d.terms === 'Credit' ? 'badge-amber' : 'badge-green'}">${d.terms}</span></td>
     <td style="white-space:nowrap;">
       <button class="btn btn-light btn-sm" onclick="editDealerReg('${d.id}')" title="Edit">✏️</button>
       <button class="btn btn-primary btn-sm" onclick="previewDealerReg('${d.id}')" title="Preview">👁</button>
