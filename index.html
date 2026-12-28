@@ -1254,6 +1254,7 @@ function renderDashboard() {
         <button class="btn btn-primary btn-sm" onclick="openInvoice('${s.Sale_ID}')" title="Preview">👁 Preview</button>
         <button class="btn btn-success btn-sm" onclick="openInvoice('${s.Sale_ID}');setTimeout(printInvoiceWithSize,300);" title="Print">🖨 Print</button>
         <button class="btn btn-light btn-sm" onclick="editSale('${s.Sale_ID}')" title="Edit">✏️</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteSale('${s.Sale_ID}')" title="Delete">🗑️</button>
       </td></tr>
     `).join("")}</tbody></table>
   ` : `<div class="empty">No sales yet.</div>`;
@@ -2357,6 +2358,14 @@ function openServicePreview(jobId) {
     if (typeof renderAll === "function") renderAll();
   }
   document.getElementById("invoice-modal").classList.add("show");
+}
+
+function deleteSale(saleId) {
+  if (!confirm("Delete this sale?")) return;
+  db.sales = (db.sales || []).filter(x => x.Sale_ID !== saleId);
+  saveData();
+  renderAll();
+  toast("Sale deleted.");
 }
 
 function editSale(saleId) {
