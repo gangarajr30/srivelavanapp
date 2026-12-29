@@ -2302,7 +2302,8 @@ function openStockPreview(sn) {
       Advance_Paid: adv,
       Balance_Due: bal,
       Payment_Mode: "Cash",
-      Next_Stamping_Due: nextStamp
+      Next_Stamping_Due: nextStamp,
+      Invoice_HTML: document.getElementById("invoice-print-area").innerHTML
     };
     if (existing) Object.assign(existing, saleObj);
     else db.sales.push(saleObj);
@@ -2350,7 +2351,8 @@ function openServicePreview(jobId) {
       Advance_Paid: adv,
       Balance_Due: bal,
       Payment_Mode: "Cash",
-      Next_Stamping_Due: nextStamp
+      Next_Stamping_Due: nextStamp,
+      Invoice_HTML: document.getElementById("invoice-print-area").innerHTML
     };
     if (existing) Object.assign(existing, saleObj);
     else db.sales.push(saleObj);
@@ -2395,6 +2397,15 @@ function openInvoice(saleId) {
   const type = "TAX INVOICE";
   const s = db.sales.find(x => x.Sale_ID === saleId);
   if (!s) return;
+  if (s.Invoice_HTML) {
+    document.getElementById("invoice-modal-title").textContent = "TAX INVOICE — " + (s.Bill_No || "");
+    document.getElementById("invoice-print-area").innerHTML = s.Invoice_HTML;
+    const cleanPhone = (s.Customer_Phone || "").replace(/\D/g, "");
+    const msg = encodeURIComponent(`TAX INVOICE\nNo: ${s.Bill_No}\nDate: ${s.Sale_Date}\nTotal: Rs.${s.Sale_Amount}\nSri Velavan Weighing System & Service`);
+    document.getElementById("invoice-wa-link").href = cleanPhone ? `https://wa.me/91${cleanPhone}?text=${msg}` : `https://wa.me/?text=${msg}`;
+    document.getElementById("invoice-modal").classList.add("show");
+    return;
+  }
   const cust = s.Customer_Name || "";
   const phone = s.Customer_Phone || "";
   const date = s.Sale_Date || todayStr();
@@ -2496,7 +2507,8 @@ function openInvoice(saleId) {
       Advance_Paid: adv,
       Balance_Due: bal,
       Payment_Mode: "Cash",
-      Next_Stamping_Due: nextStamp
+      Next_Stamping_Due: nextStamp,
+      Invoice_HTML: document.getElementById("invoice-print-area").innerHTML
     };
     if (existing) Object.assign(existing, saleObj);
     else db.sales.push(saleObj);
@@ -2885,7 +2897,8 @@ function previewCustomDoc(e) {
       Advance_Paid: adv,
       Balance_Due: bal,
       Payment_Mode: "Cash",
-      Next_Stamping_Due: nextStamp
+      Next_Stamping_Due: nextStamp,
+      Invoice_HTML: document.getElementById("invoice-print-area").innerHTML
     };
     if (existing) Object.assign(existing, saleObj);
     else db.sales.push(saleObj);
