@@ -566,6 +566,8 @@
               <option value="N/A">Not Applicable</option>
             </select>
           </div>
+          <div class="field"><label>Quantity *</label><input id="st-qty" type="number" value="1" min="1" required oninput="onStockQtyOrRate()"></div>
+          <div class="field"><label>Unit Rate (₹)</label><input id="st-rate" type="number" min="0" placeholder="Optional" oninput="onStockQtyOrRate()"></div>
           <div class="field"><label>Dealer Price (₹) *</label><input id="st-dealer" type="number" required min="0"></div>
           <div class="field"><label>Selling Price (₹) *</label><input id="st-sell" type="number" required min="0"></div>
           <div class="field"><label>Inward Date</label><input id="st-date" type="date"></div>
@@ -1798,6 +1800,14 @@ function editStock(sn) {
   toast("Editing stock: " + sn);
 }
 
+function onStockQtyOrRate() {
+  const qty = Number(document.getElementById("st-qty")?.value || 1);
+  const rate = Number(document.getElementById("st-rate")?.value || 0);
+  if (rate > 0) {
+    document.getElementById("st-dealer").value = qty * rate;
+  }
+}
+
 function addStock(e) {
   e.preventDefault();
   const sn = document.getElementById("st-sn").value.trim() || next4DigitSN();
@@ -1815,6 +1825,8 @@ function addStock(e) {
     Machine_Serial: (document.getElementById("st-machine-sn")?.value || "").trim(),
     Stamping_Status: document.getElementById("st-stamp").value,
     Stamping_Quarter: document.getElementById("st-qtr").value.trim(),
+    Quantity: Number(document.getElementById("st-qty")?.value || 1),
+    Unit_Rate: Number(document.getElementById("st-rate")?.value || 0),
     Dealer_Price: Number(document.getElementById("st-dealer").value),
     Selling_Price: Number(document.getElementById("st-sell").value),
     Stock_Status: "In Stock",
