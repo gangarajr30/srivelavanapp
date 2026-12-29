@@ -632,9 +632,11 @@
             </div>
           </div>
           <div class="field"><label>Part Name *</label><input id="sp-name" required placeholder="e.g. 6V 4.5Ah Battery"></div>
-          <div class="field"><label>Quantity *</label><input id="sp-qty" type="number" required min="0" value="1"></div>
+          <div class="field"><label>Quantity *</label><input id="sp-qty" type="number" required min="0" value="1" oninput="onSpareQtyOrRate()"></div>
+          <div class="field"><label>Unit Rate (₹)</label><input id="sp-rate" type="number" min="0" placeholder="Optional" oninput="onSpareQtyOrRate()"></div>
           <div class="field"><label>Dealer Price (₹) *</label><input id="sp-dealer" type="number" required min="0"></div>
           <div class="field"><label>Selling Price (₹) *</label><input id="sp-sell" type="number" required min="0"></div>
+          <div class="field"><label>Notes</label><input id="sp-notes" placeholder="Optional notes / supplier"></div>
         </div>
         <button type="submit" class="btn btn-primary">+ Add Spare Part</button>
       </form>
@@ -3017,6 +3019,14 @@ function editSpare(id) {
   setVal("sp-sell", sp.Selling_Price);
   document.getElementById("sp-name")?.focus();
   toast("Editing spare: " + sp.id);
+}
+
+function onSpareQtyOrRate() {
+  const qty = Number(document.getElementById("sp-qty")?.value || 1);
+  const rate = Number(document.getElementById("sp-rate")?.value || 0);
+  if (rate > 0) {
+    document.getElementById("sp-dealer").value = qty * rate;
+  }
 }
 
 function addSpare(e) {
