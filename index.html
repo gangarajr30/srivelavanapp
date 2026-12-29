@@ -679,6 +679,7 @@
           </div>
           <div class="field"><label>Customer Phone</label><input id="sa-phone" placeholder="e.g. 9842100001"></div>
           <div class="field"><label>Customer Address</label><input id="sa-addr" placeholder="Street, City / Village"></div>
+          <div class="field"><label>Scale / Item Description</label><input id="sa-desc" placeholder="e.g. Table Top Scale 30kg"></div>
           <div class="field" style="display:none;"><label>Select In-Stock Item *</label>
             <select id="sa-sn" onchange="onSaleItemChange()"></select>
           </div>
@@ -1871,9 +1872,9 @@ function onSaleItemChange() {
 
 function addSale(e) {
   e.preventDefault();
-  const sn = document.getElementById("sa-sn").value;
-  const item = db.stock.find(s => s.Serial_Number === sn);
-  if (!item) { toast("Please select an in-stock item."); return; }
+  const sn = document.getElementById("sa-sn")?.value || "";
+  const item = sn ? db.stock.find(s => s.Serial_Number === sn) : null;
+  const desc = (document.getElementById("sa-desc")?.value || "").trim();
   const date = document.getElementById("sa-date").value;
   const bill = document.getElementById("sa-bill").value.trim();
   const id = "SAL-" + String(db.sales.length + 1).padStart(3, "0");
@@ -1886,7 +1887,8 @@ function addSale(e) {
     Customer_Name: document.getElementById("sa-cust").value.trim(),
     Customer_Phone: document.getElementById("sa-phone").value.trim(),
     Customer_Address: (document.getElementById("sa-addr")?.value || "").trim(),
-    Serial_Number: sn,
+    Item_Description: desc,
+    Serial_Number: sn || desc || "-",
     Payment_Mode: document.getElementById("sa-mode").value,
     Sale_Amount: Number(document.getElementById("sa-amt").value),
     Balance_Due: Number(document.getElementById("sa-bal").value || 0),
@@ -1898,9 +1900,11 @@ function addSale(e) {
   });
 
   // Automation: Mark Stock Sold
-  item.Stock_Status = "Sold";
-  item.Sold_Date = date;
-  item.Sold_Bill_No = bill;
+  if (item) {
+    item.Stock_Status = "Sold";
+    item.Sold_Date = date;
+    item.Sold_Bill_No = bill;
+  }
 
   saveData();
   e.target.reset();
