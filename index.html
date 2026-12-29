@@ -679,8 +679,8 @@
           </div>
           <div class="field"><label>Customer Phone</label><input id="sa-phone" placeholder="e.g. 9842100001"></div>
           <div class="field"><label>Customer Address</label><input id="sa-addr" placeholder="Street, City / Village"></div>
-          <div class="field"><label>Select In-Stock Item *</label>
-            <select id="sa-sn" required onchange="onSaleItemChange()"></select>
+          <div class="field" style="display:none;"><label>Select In-Stock Item *</label>
+            <select id="sa-sn" onchange="onSaleItemChange()"></select>
           </div>
           <div class="field"><label>Payment Mode</label>
             <select id="sa-mode">
