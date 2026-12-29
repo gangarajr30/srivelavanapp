@@ -1338,11 +1338,12 @@ function renderStock() {
             <td class="num">${fmt(s.Dealer_Price)}</td>
             <td class="num">${fmt(s.Selling_Price)}</td>
             <td><span class="badge ${s.Stock_Status === 'In Stock' ? 'badge-blue' : 'badge-gray'}">${s.Stock_Status}</span></td>
-            <td style="white-space:nowrap;">
-              <button class="btn btn-light btn-sm" onclick="editStock('${s.Serial_Number}')" title="Edit">✏️</button>
-              <button class="btn btn-light btn-sm" onclick="openStockQrModal((db.stock||[]).find(x=>x.Serial_Number==='${s.Serial_Number}'))" title="Show QR Code">📱 QR</button>
-              ${s.Stamping_Status === "Unstamped" ? `<button class="btn btn-success btn-sm" onclick="markStamped('${s.Serial_Number}')">Stamp</button>` : ""}
-              <button class="btn btn-danger btn-sm" onclick="deleteStock('${s.Serial_Number}')">Del</button>
+            <td style="white-space:nowrap;text-align:right;">
+              <button class="btn btn-light btn-sm" style="padding:1px 5px;font-size:11px;line-height:1.2;" onclick="openStockQrModal((db.stock||[]).find(x=>x.Serial_Number==='${s.Serial_Number}'))" title="Preview">👁</button>
+              <button class="btn btn-light btn-sm" style="padding:1px 5px;font-size:11px;line-height:1.2;" onclick="editStock('${s.Serial_Number}')" title="Edit">✏️</button>
+              <button class="btn btn-light btn-sm" style="padding:1px 5px;font-size:11px;line-height:1.2;" onclick="openStockQrModal((db.stock||[]).find(x=>x.Serial_Number==='${s.Serial_Number}'))" title="QR Code">📱</button>
+              ${s.Stamping_Status === "Unstamped" ? `<button class="btn btn-success btn-sm" style="padding:1px 5px;font-size:11px;line-height:1.2;" onclick="markStamped('${s.Serial_Number}')" title="Stamp">✓</button>` : ""}
+              <button class="btn btn-danger btn-sm" style="padding:1px 5px;font-size:11px;line-height:1.2;" onclick="deleteStock('${s.Serial_Number}')" title="Delete">🗑️</button>
             </td>
           </tr>
         `).join("")}
