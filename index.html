@@ -2645,7 +2645,6 @@ function previewCustomDoc(e) {
   const shopGstin = acc.gstin || "33AHHPN4220B1Z0";
   const nextStamp = addOneYear(date);
   const qtrCode = new Date(date).getFullYear().toString().slice(-2) + getQuarterLetter(date);
-  const nextStamp = s.Next_Stamping_Due || addOneYear(date);
   const capPart = cap ? cap.split("/")[0].replace("Max","").trim() : "";
   const ePart = cap && cap.includes("e:") ? cap.split("e:")[1].split("(")[0].trim() : "";
   const clsPart = cap && cap.includes("Class") ? cap.split("Class")[1].replace(")","").trim() : "";
