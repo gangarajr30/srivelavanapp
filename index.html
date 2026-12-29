@@ -680,6 +680,8 @@
           <div class="field"><label>Customer Phone</label><input id="sa-phone" placeholder="e.g. 9842100001"></div>
           <div class="field"><label>Customer Address</label><input id="sa-addr" placeholder="Street, City / Village"></div>
           <div class="field"><label>Scale / Item Description</label><input id="sa-desc" placeholder="e.g. Table Top Scale 30kg"></div>
+          <div class="field"><label>Quantity *</label><input id="sa-qty" type="number" value="1" min="1" required oninput="onSaleQtyOrRate()"></div>
+          <div class="field"><label>Unit Rate (₹)</label><input id="sa-rate" type="number" min="0" placeholder="Optional" oninput="onSaleQtyOrRate()"></div>
           <div class="field" style="display:none;"><label>Select In-Stock Item *</label>
             <select id="sa-sn" onchange="onSaleItemChange()"></select>
           </div>
@@ -1870,10 +1872,20 @@ function onSaleItemChange() {
   if (item) document.getElementById("sa-amt").value = item.Selling_Price;
 }
 
+function onSaleQtyOrRate() {
+  const qty = Number(document.getElementById("sa-qty")?.value || 1);
+  const rate = Number(document.getElementById("sa-rate")?.value || 0);
+  if (rate > 0) {
+    document.getElementById("sa-amt").value = qty * rate;
+  }
+}
+
 function addSale(e) {
   e.preventDefault();
   const sn = document.getElementById("sa-sn")?.value || "";
   const item = sn ? db.stock.find(s => s.Serial_Number === sn) : null;
+  const qty = Number(document.getElementById("sa-qty")?.value || 1);
+  const rate = Number(document.getElementById("sa-rate")?.value || 0);
   const desc = (document.getElementById("sa-desc")?.value || "").trim();
   const date = document.getElementById("sa-date").value;
   const bill = document.getElementById("sa-bill").value.trim();
@@ -1888,6 +1900,8 @@ function addSale(e) {
     Customer_Phone: document.getElementById("sa-phone").value.trim(),
     Customer_Address: (document.getElementById("sa-addr")?.value || "").trim(),
     Item_Description: desc,
+    Quantity: qty,
+    Unit_Rate: rate,
     Serial_Number: sn || desc || "-",
     Payment_Mode: document.getElementById("sa-mode").value,
     Sale_Amount: Number(document.getElementById("sa-amt").value),
