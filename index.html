@@ -2484,12 +2484,12 @@ function openInvoice(saleId) {
     </div>
   `;
 
-  const phone = (s.Customer_Phone || "").replace(/\D/g, "");
+  const waPhone = (s.Customer_Phone || "").replace(/\D/g, "");
   const msg = encodeURIComponent(
     `Sri Velavan Weighing System & Service\nBill No: ${s.Bill_No}\nDate: ${s.Sale_Date}\nItem: ${item.Manufacturer || ""} ${item.Model_Name || ""} (SN: ${s.Serial_Number})\nTotal Amount: Rs.${total}\nNext Stamping Due: ${s.Next_Stamping_Due}\nThank you for your business!`
   );
   const wa = document.getElementById("invoice-wa-link");
-  wa.href = phone ? `https://wa.me/91${phone}?text=${msg}` : `https://wa.me/?text=${msg}`;
+  wa.href = waPhone ? `https://wa.me/91${waPhone}?text=${msg}` : `https://wa.me/?text=${msg}`;
   if (type === "TAX INVOICE" && cust) {
     if (!db.sales) db.sales = [];
     const existing = db.sales.find(x => x.Bill_No === no);
