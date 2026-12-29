@@ -484,10 +484,7 @@
           <div class="field"><label>Category *</label>
             <div style="display:flex;gap:4px;width:100%;min-width:0;">
               <select id="st-cat" style="flex:1;min-width:0;width:100%;" onchange="onStockCategoryChange()">
-                <option>Weighing Machine</option>
-                <option>Jewellery Scale</option>
-                <option>Precision Scale</option>
-                <option>Cash Counting Machine</option>
+                <option value="">-- Select Category --</option>
               </select>
               <button type="button" class="btn btn-light btn-sm" onclick="toggleAddCategoryBox()" title="Add More Category" style="flex-shrink:0;padding:6px 8px;">+ More</button>
             </div>
@@ -503,8 +500,6 @@
               <option>Chicken Scale</option>
               <option>Electronic Scale</option>
               <option>Jewellery Scale</option>
-              <option>MS Scale</option>
-              <option>Mini Scale</option>
               <option>Not Applicable</option>
             </select>
           </div>
@@ -798,6 +793,7 @@
           <div class="field"><label>Dealer Phone</label><input id="dl-phone" placeholder="Phone number"></div>
           <div class="field"><label>Purchase Bill No *</label><input id="dl-bill" required placeholder="e.g. PUR-001"></div>
           <div class="field"><label>Item / Description *</label><input id="dl-item" required placeholder="e.g. 5x DS-252 Scales"></div>
+          <div class="field"><label>Quantity *</label><input id="dl-qty" type="number" required min="1" value="1"></div>
           <div class="field"><label>Total Amount (₹) *</label><input id="dl-amt" type="number" required min="0"></div>
           <div class="field"><label>Balance Due (₹)</label><input id="dl-bal" type="number" value="0" min="0"></div>
           <div class="field"><label>Payment Mode</label>
@@ -1222,8 +1218,7 @@ function renderAll() {
   if (!db.spares) db.spares = [];
   if (!db.gstB2B) db.gstB2B = [];
   if (!db.gst2B) db.gst2B = [];
-  if (!db.categories) db.categories = ["Weighing Machine", "Weighing Machine (Platform Type)", "Jewellery Scale", "Precision Scale", "Cash Counting Machine", "Billing Machine", "Sealing Machine"];
-  ["Jewellery Scale", "Precision Scale"].forEach(c => { if (!db.categories.includes(c)) db.categories.push(c); });
+  if (!db.categories) db.categories = [];
   if (!db.customers) db.customers = [];
   if (!db.purchases) db.purchases = [];
   renderCategoryOptions();
@@ -1359,8 +1354,7 @@ function saveNewCategory() {
   const input = document.getElementById("st-cat-new");
   const clean = (input?.value || "").trim();
   if (!clean) { toast("Enter a category name!"); return; }
-  if (!db.categories) db.categories = ["Weighing Machine", "Weighing Machine (Platform Type)", "Jewellery Scale", "Precision Scale", "Cash Counting Machine", "Billing Machine", "Sealing Machine"];
-  ["Jewellery Scale", "Precision Scale"].forEach(c => { if (!db.categories.includes(c)) db.categories.push(c); });
+  if (!db.categories) db.categories = [];
   if (!db.categories.includes(clean)) {
     db.categories.push(clean);
     saveData();
