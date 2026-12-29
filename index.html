@@ -1618,15 +1618,50 @@ function addDealerPurchase(e) {
   toast("Dealer purchase added!");
 }
 
+function deleteDealerPurchase(idx) {
+  if (!confirm("Delete this purchase?")) return;
+  db.purchases.splice(idx, 1);
+  saveData();
+  renderAll();
+  toast("Purchase deleted.");
+}
+
+function previewDealerPurchase(idx) {
+  const r = (db.purchases || [])[idx];
+  if (!r) return;
+  document.getElementById("invoice-modal-title").textContent = "Purchase — " + (r.bill || "");
+  document.getElementById("invoice-print-area").innerHTML = `
+    <div style="font-family:Arial,sans-serif;padding:14px;border:1.5px solid #9b111e;border-radius:8px;background:#fff;font-size:12px;">
+      <h3 style="margin:0 0 8px;color:#9b111e;">Dealer Purchase — ${r.bill || ""}</h3>
+      <p style="margin:4px 0;"><strong>Date:</strong> ${r.date || "-"} | <strong>Dealer:</strong> ${r.name || "-"} (${r.phone || "-"})</p>
+      <p style="margin:4px 0;"><strong>Item:</strong> ${r.item || "-"} | <strong>Mode:</strong> ${r.mode || "-"}</p>
+      <p style="margin:4px 0;"><strong>Total Amount:</strong> ${fmt(r.amt)} | <strong>Balance Due:</strong> ${fmt(r.bal)}</p>
+    </div>`;
+  document.getElementById("invoice-modal")?.classList.add("show");
+}
+
+function editDealerPurchase(idx) {
+  const r = (db.purchases || [])[idx];
+  if (!r) return;
+  const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v ?? ""; };
+  setVal("dl-date", r.date); setVal("dl-name", r.name); setVal("dl-phone", r.phone);
+  setVal("dl-bill", r.bill); setVal("dl-item", r.item); setVal("dl-amt", r.amt);
+  setVal("dl-bal", r.bal); setVal("dl-mode", r.mode);
+  document.querySelector('[data-tab="purchase"]')?.click();
+  toast("Loaded purchase " + (r.bill || "") + " for editing");
+}
+
 function renderDealers() {
   const rows = db.purchases || [];
   const totalAmt = rows.reduce((a, b) => a + Number(b.amt || 0), 0);
   const totalBal = rows.reduce((a, b) => a + Number(b.bal || 0), 0);
   const html = rows.length ? `
     <table>
-      <thead><tr><th>Date</th><th>Bill No</th><th>Dealer</th><th>Item</th><th>Mode</th><th class="num">Amount</th><th class="num">Balance Due</th></tr></thead>
+      <thead><tr><th>Date</th><th>Bill No</th><th>Dealer</th><th>Item</th><th>Mode</th><th class="num">Amount</th><th class="num">Balance Due</th><th>Action</th></tr></thead>
       <tbody>
-        ${rows.slice().reverse().map(r => `
+        ${rows.slice().reverse().map((r, revIdx) => {
+          const idx = rows.length - 1 - revIdx;
+          return `
           <tr>
             <td>${r.date}</td>
             <td><strong>${r.bill}</strong></td>
@@ -1635,12 +1670,18 @@ function renderDealers() {
             <td>${r.mode}</td>
             <td class="num">${fmt(r.amt)}</td>
             <td class="num"><span class="badge ${r.bal > 0 ? 'badge-red' : 'badge-green'}">${fmt(r.bal)}</span></td>
-          </tr>
-        `).join("")}
+            <td style="white-space:nowrap;">
+              <button class="btn btn-primary btn-sm" onclick="previewDealerPurchase(${idx})" title="Preview" style="padding:4px 7px;">👁</button>
+              <button class="btn btn-light btn-sm" onclick="editDealerPurchase(${idx})" title="Edit" style="padding:4px 7px;">✏️</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteDealerPurchase(${idx})" title="Delete" style="padding:4px 7px;">🗑️</button>
+            </td>
+          </tr>`;
+        }).join("")}
         <tr style="background:var(--primary-light);font-weight:700;">
           <td colspan="5">TOTAL DEALER PURCHASES</td>
           <td class="num">${fmt(totalAmt)}</td>
           <td class="num">${fmt(totalBal)}</td>
+          <td></td>
         </tr>
       </tbody>
     </table>
