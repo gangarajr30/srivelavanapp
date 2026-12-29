@@ -1958,9 +1958,9 @@ function renderSales() {
             <td>${warText}</td>
             <td>${s.Next_Stamping_Due}</td>
             <td style="white-space:nowrap;">
-              <button class="btn btn-primary btn-sm" onclick="openInvoice('${s.Sale_ID}')">📄 Generate</button>
-              <button class="btn btn-light btn-sm" onclick="openInvoice('${s.Sale_ID}')">👁 Preview</button>
-              <button class="btn btn-success btn-sm" onclick="openInvoice('${s.Sale_ID}');setTimeout(printInvoiceWithSize,300);">🖨 Print</button>
+              <button class="btn btn-primary btn-sm" style="padding:2px 6px;font-size:12px;" title="Generate" onclick="openInvoice('${s.Sale_ID}')">📄</button>
+              <button class="btn btn-light btn-sm" style="padding:2px 6px;font-size:12px;" title="Preview" onclick="openInvoice('${s.Sale_ID}')">👁</button>
+              <button class="btn btn-success btn-sm" style="padding:2px 6px;font-size:12px;" title="Print" onclick="openInvoice('${s.Sale_ID}');setTimeout(printInvoiceWithSize,300);">🖨</button>
             </td>
           </tr>`;
         }).join("")}
