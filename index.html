@@ -1622,9 +1622,7 @@ function renderDealers() {
   const rows = db.purchases || [];
   const totalAmt = rows.reduce((a, b) => a + Number(b.amt || 0), 0);
   const totalBal = rows.reduce((a, b) => a + Number(b.bal || 0), 0);
-  const el = document.getElementById("dealers-table");
-  if (!el) return;
-  el.innerHTML = rows.length ? `
+  const html = rows.length ? `
     <table>
       <thead><tr><th>Date</th><th>Bill No</th><th>Dealer</th><th>Item</th><th>Mode</th><th class="num">Amount</th><th class="num">Balance Due</th></tr></thead>
       <tbody>
@@ -1647,6 +1645,10 @@ function renderDealers() {
       </tbody>
     </table>
   ` : `<div class="empty">No dealer purchases recorded yet.</div>`;
+  ["dealers-table", "purchase-reg-table"].forEach(id => {
+    const target = document.getElementById(id);
+    if (target) target.innerHTML = html;
+  });
 }
 
 function renderCustomers() {
