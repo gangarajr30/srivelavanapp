@@ -2414,8 +2414,6 @@ function openInvoice(saleId) {
   const cap = "";
   const sn = s.Serial_Number || "";
   const qtrCode = new Date(date).getFullYear().toString().slice(-2) + getQuarterLetter(date);
-  const s = db.sales.find(x => x.Sale_ID === saleId);
-  if (!s) return;
   const item = db.stock.find(x => x.Serial_Number === s.Serial_Number) || {};
   const acc = db.account || {};
   const total = Number(s.Sale_Amount || 0);
