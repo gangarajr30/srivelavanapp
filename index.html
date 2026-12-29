@@ -1251,10 +1251,9 @@ function renderDashboard() {
     <tbody>${db.sales.slice().reverse().slice(0,5).map(s => `
       <tr><td><strong>${s.Bill_No}</strong></td><td>${s.Customer_Name}</td><td>${s.Serial_Number}</td><td class="num">${fmt(s.Sale_Amount)}</td>
       <td style="white-space:nowrap;">
-        <button class="btn btn-primary btn-sm" onclick="openInvoice('${s.Sale_ID}')" title="Preview">👁</button>
-        <button class="btn btn-success btn-sm" onclick="openInvoice('${s.Sale_ID}');setTimeout(printInvoiceWithSize,300);" title="Print">🖨</button>
-        <button class="btn btn-light btn-sm" onclick="editSale('${s.Sale_ID}')" title="Edit">✏️</button>
-        <button class="btn btn-danger btn-sm" onclick="deleteSale('${s.Sale_ID}')" title="Delete">🗑️</button>
+        <button class="btn btn-primary btn-sm" onclick="openInvoice('${s.Sale_ID}')" title="Preview" style="padding:4px 7px;">👁</button>
+        <button class="btn btn-light btn-sm" onclick="editSale('${s.Sale_ID}')" title="Edit" style="padding:4px 7px;">✏️</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteSale('${s.Sale_ID}')" title="Delete" style="padding:4px 7px;">🗑️</button>
       </td></tr>
     `).join("")}</tbody></table>
   ` : `<div class="empty">No sales yet.</div>`;
@@ -2417,6 +2416,7 @@ function openInvoice(saleId) {
   const cap = "";
   const sn = s.Serial_Number || "";
   const qtrCode = new Date(date).getFullYear().toString().slice(-2) + getQuarterLetter(date);
+  const nextStamp = s.Next_Stamping_Due || addOneYear(date);
   const item = db.stock.find(x => x.Serial_Number === s.Serial_Number) || {};
   const acc = db.account || {};
   const total = Number(s.Sale_Amount || 0);
@@ -2645,6 +2645,7 @@ function previewCustomDoc(e) {
   const shopGstin = acc.gstin || "33AHHPN4220B1Z0";
   const nextStamp = addOneYear(date);
   const qtrCode = new Date(date).getFullYear().toString().slice(-2) + getQuarterLetter(date);
+  const nextStamp = s.Next_Stamping_Due || addOneYear(date);
   const capPart = cap ? cap.split("/")[0].replace("Max","").trim() : "";
   const ePart = cap && cap.includes("e:") ? cap.split("e:")[1].split("(")[0].trim() : "";
   const clsPart = cap && cap.includes("Class") ? cap.split("Class")[1].replace(")","").trim() : "";
