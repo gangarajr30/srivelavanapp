@@ -695,6 +695,7 @@
           </div>
           <div class="field"><label>Sale Amount (₹) *</label><input id="sa-amt" type="number" required min="0"></div>
           <div class="field"><label>Balance Due (₹)</label><input id="sa-bal" type="number" value="0" min="0"></div>
+          <div class="field"><label>Less Amount (₹)</label><input id="sa-less" type="number" value="0" min="0"></div>
           <div class="field"><label>Balance Due Reminder Date</label><input id="sa-due-date" type="date"></div>
           <div class="field"><label>Warranty (Years)</label><input id="sa-war" type="number" value="1" min="0" step="0.5"></div>
           <div class="field"><label>Remarks</label><input id="sa-rem" placeholder="Optional remarks"></div>
@@ -1906,6 +1907,7 @@ function addSale(e) {
     Payment_Mode: document.getElementById("sa-mode").value,
     Sale_Amount: Number(document.getElementById("sa-amt").value),
     Balance_Due: Number(document.getElementById("sa-bal").value || 0),
+    Less_Amount: Number(document.getElementById("sa-less")?.value || 0),
     Due_Reminder_Date: (document.getElementById("sa-due-date")?.value || "").trim(),
     Warranty_Years: warYears,
     Warranty_Months: Math.round(warYears * 12),
