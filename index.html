@@ -2408,6 +2408,9 @@ function openInvoice(saleId) {
   }
   const cust = s.Customer_Name || "";
   const phone = s.Customer_Phone || "";
+  const loc = s.Customer_Address || "";
+  const adv = Number(s.Advance_Paid || 0);
+  const bal = Number(s.Balance_Due || 0);
   const date = s.Sale_Date || todayStr();
   const no = s.Bill_No || "";
   const mfg = "";
