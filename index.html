@@ -1607,6 +1607,13 @@ function addDealerPurchase(e) {
     phone: document.getElementById("dl-phone").value.trim(),
     bill: document.getElementById("dl-bill").value.trim(),
     item: document.getElementById("dl-item").value.trim(),
+    qty: Number(document.getElementById("dl-qty")?.value || 1),
+    cat: document.getElementById("dl-cat")?.value || "",
+    scaleType: document.getElementById("dl-scale-type")?.value || "",
+    mfg: document.getElementById("dl-mfg")?.value.trim() || "",
+    model: document.getElementById("dl-model")?.value.trim() || "",
+    cap: document.getElementById("dl-cap")?.value.trim() || "",
+    sn: document.getElementById("dl-sn")?.value.trim() || "",
     amt: Number(document.getElementById("dl-amt").value || 0),
     bal: Number(document.getElementById("dl-bal").value || 0),
     mode: document.getElementById("dl-mode").value
@@ -1657,7 +1664,7 @@ function renderDealers() {
   const totalBal = rows.reduce((a, b) => a + Number(b.bal || 0), 0);
   const html = rows.length ? `
     <table>
-      <thead><tr><th>Date</th><th>Bill No</th><th>Dealer</th><th>Item</th><th>Mode</th><th class="num">Amount</th><th class="num">Balance Due</th><th>Action</th></tr></thead>
+      <thead><tr><th>Date</th><th>Bill No</th><th>Dealer</th><th>Item</th><th class="num">Qty</th><th>Mode</th><th class="num">Amount</th><th class="num">Balance Due</th><th>Action</th></tr></thead>
       <tbody>
         ${rows.slice().reverse().map((r, revIdx) => {
           const idx = rows.length - 1 - revIdx;
@@ -1667,6 +1674,7 @@ function renderDealers() {
             <td><strong>${r.bill}</strong></td>
             <td>${r.name}<br><small style="color:var(--muted)">${r.phone || ""}</small></td>
             <td>${r.item}</td>
+            <td class="num">${r.qty || 1}</td>
             <td>${r.mode}</td>
             <td class="num">${fmt(r.amt)}</td>
             <td class="num"><span class="badge ${r.bal > 0 ? 'badge-red' : 'badge-green'}">${fmt(r.bal)}</span></td>
@@ -1678,7 +1686,7 @@ function renderDealers() {
           </tr>`;
         }).join("")}
         <tr style="background:var(--primary-light);font-weight:700;">
-          <td colspan="5">TOTAL DEALER PURCHASES</td>
+          <td colspan="6">TOTAL DEALER PURCHASES</td>
           <td class="num">${fmt(totalAmt)}</td>
           <td class="num">${fmt(totalBal)}</td>
           <td></td>
