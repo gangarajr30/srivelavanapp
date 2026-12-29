@@ -2452,7 +2452,7 @@ function openInvoice(saleId) {
           <tr>
             <td>${item.Manufacturer || "Machine"} ${item.Model_Name || ""}<br><small style="color:var(--muted)">${item.Capacity_Accuracy || ""}</small></td>
             <td><strong>${s.Serial_Number}</strong></td>
-            <td>${s.Warranty_Months} Months</td>
+            <td>${s.Warranty_Months ? s.Warranty_Months + " Months" : "1 Year"}</td>
             <td class="num">${fmt(total)}</td>
           </tr>
         </tbody>
