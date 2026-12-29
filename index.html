@@ -9,13 +9,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --primary: #dc2626;
-    --primary-dark: #b91c1c;
-    --primary-light: #fef2f2;
-    --accent: #7f1d1d;
-    --bg: #fdf8f8;
+    --primary: #9b111e;
+    --primary-dark: #780d17;
+    --primary-light: #fdf2f3;
+    --accent: #5c0a12;
+    --bg: #faf8f6;
     --card: #ffffff;
-    --border: #fecaca;
+    --border: #f3d5d8;
     --text: #111827;
     --muted: #6b7280;
     --success: #059669;
@@ -34,7 +34,7 @@
     line-height: 1.5;
   }
   header {
-    background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 55%, #dc2626 100%);
+    background: linear-gradient(135deg, #5c0a12 0%, #9b111e 55%, #b91c1c 100%);
     color: #fff;
     padding: 16px 24px;
     display: flex;
@@ -2392,6 +2392,7 @@ function editSale(saleId) {
 }
 
 function openInvoice(saleId) {
+  const type = "TAX INVOICE";
   const s = db.sales.find(x => x.Sale_ID === saleId);
   if (!s) return;
   const item = db.stock.find(x => x.Serial_Number === s.Serial_Number) || {};
