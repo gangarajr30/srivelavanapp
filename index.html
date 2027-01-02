@@ -3025,10 +3025,9 @@ function editSpare(id) {
 }
 
 function onSpareQtyOrRate() {
-  const qty = Number(document.getElementById("sp-qty")?.value || 1);
   const rate = Number(document.getElementById("sp-rate")?.value || 0);
   if (rate > 0) {
-    document.getElementById("sp-dealer").value = qty * rate;
+    document.getElementById("sp-dealer").value = rate;
   }
 }
 
