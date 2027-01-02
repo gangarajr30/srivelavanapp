@@ -1343,6 +1343,8 @@ function renderStock() {
               <button class="btn btn-light btn-sm" style="padding:1px 5px;font-size:11px;line-height:1.2;" onclick="openStockQrModal((db.stock||[]).find(x=>x.Serial_Number==='${s.Serial_Number}'))" title="Preview">👁</button>
               <button class="btn btn-light btn-sm" style="padding:1px 5px;font-size:11px;line-height:1.2;" onclick="editStock('${s.Serial_Number}')" title="Edit">✏️</button>
               <button class="btn btn-light btn-sm" style="padding:1px 5px;font-size:11px;line-height:1.2;" onclick="openStockQrModal((db.stock||[]).find(x=>x.Serial_Number==='${s.Serial_Number}'))" title="QR Code">📱</button>
+              <button class="btn btn-light btn-sm" style="padding:1px 5px;font-size:11px;line-height:1.2;" onclick="updateStockQty('${s.Serial_Number}', 1)" title="+1 Qty">+1</button>
+              <button class="btn btn-light btn-sm" style="padding:1px 5px;font-size:11px;line-height:1.2;" onclick="updateStockQty('${s.Serial_Number}', -1)" title="-1 Qty">-1</button>
               ${s.Stamping_Status === "Unstamped" ? `<button class="btn btn-success btn-sm" style="padding:1px 5px;font-size:11px;line-height:1.2;" onclick="markStamped('${s.Serial_Number}')" title="Stamp">✓</button>` : ""}
               <button class="btn btn-danger btn-sm" style="padding:1px 5px;font-size:11px;line-height:1.2;" onclick="deleteStock('${s.Serial_Number}')" title="Delete">🗑️</button>
             </td>
@@ -1790,6 +1792,15 @@ function next4DigitSN() {
 }
 
 let editingStockSn = null;
+
+function updateStockQty(sn, delta) {
+  const st = (db.stock || []).find(x => x.Serial_Number === sn);
+  if (!st) return;
+  st.Quantity = Math.max(0, Number(st.Quantity || 1) + delta);
+  saveData();
+  renderStock();
+  toast(sn + " Qty: " + st.Quantity);
+}
 
 function editStock(sn) {
   const st = (db.stock || []).find(x => x.Serial_Number === sn);
