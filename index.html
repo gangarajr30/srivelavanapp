@@ -1331,7 +1331,7 @@ function renderStock() {
         ${rows.map(s => `
           <tr>
             <td><strong>${s.Serial_Number}</strong></td>
-            <td>${s.Category === "Weighing Machine" ? "Weighing" : "Cash Counter"}</td>
+            <td>${s.Category || "-"}</td>
             <td>${s.Manufacturer} ${s.Model_Name}</td>
             <td>${s.Capacity_Accuracy || "-"}</td>
             <td><span class="badge ${s.Stamping_Status === 'Stamped' ? 'badge-green' : s.Stamping_Status === 'Unstamped' ? 'badge-amber' : 'badge-gray'}">${s.Stamping_Status}${s.Stamping_Quarter ? " ("+s.Stamping_Quarter+")" : ""}</span></td>
@@ -3183,13 +3183,13 @@ function renderSpares() {
       <tbody>
         ${rows.map(s => `
           <tr>
-            <td><strong>${s.id}</strong></td>
-            <td>${s.Category}</td>
-            <td>${s.Name}</td>
-            <td class="num"><span class="badge ${s.Qty <= 2 ? 'badge-red' : 'badge-green'}">${s.Qty}</span></td>
-            <td class="num">${fmt(s.Dealer_Price)}</td>
-            <td class="num">${fmt(s.Selling_Price)}</td>
-            <td class="num">${fmt(s.Dealer_Price * s.Qty)}</td>
+            <td><strong>${s.id || s.Serial_Number || "-"}</strong></td>
+            <td>${s.Category || "Other"}</td>
+            <td>${s.Name || s.Part_Name || "-"}</td>
+            <td class="num"><span class="badge ${(s.Qty ?? s.Quantity ?? 0) <= 2 ? 'badge-red' : 'badge-green'}">${s.Qty ?? s.Quantity ?? 0}</span></td>
+            <td class="num">${fmt(s.Dealer_Price || 0)}</td>
+            <td class="num">${fmt(s.Selling_Price || 0)}</td>
+            <td class="num">${fmt((s.Dealer_Price || 0) * (s.Qty ?? s.Quantity ?? 0))}</td>
             <td style="white-space:nowrap;">
               <button class="btn btn-light btn-sm" onclick="editSpare('${s.id}')" title="Edit">✏️</button>
               <button class="btn btn-light btn-sm" onclick="openSpareBarcode('${s.id}')" title="Show QR Code" style="padding:4px 7px;">📱 QR</button>
