@@ -1429,13 +1429,22 @@ function addCustomSpareCategory() {
 function onStockCategoryChange() {
   const cat = document.getElementById("st-cat").value;
   const isJewel = cat.toLowerCase().includes("jewel") || cat.toLowerCase().includes("precision");
+  const isNonScale = /cash|seal|bill/i.test(cat);
   const capWrap = document.getElementById("st-cap-wrap");
   const platterWrap = document.getElementById("st-platter-wrap");
   const mSnWrap = document.getElementById("st-machine-sn-wrap");
-  if (capWrap) capWrap.style.display = isJewel ? "none" : "flex";
-  if (platterWrap) platterWrap.style.display = isJewel ? "none" : "flex";
-  if (mSnWrap) mSnWrap.style.display = cat.toLowerCase().includes("jewel") ? "flex" : "none";
-  if (isJewel) {
+  const typeWrap = document.getElementById("st-type")?.closest(".field");
+  const classWrap = document.getElementById("st-class")?.closest(".field");
+  const stampWrap = document.getElementById("st-stamp")?.closest(".field");
+  const qtrWrap = document.getElementById("st-qtr")?.closest(".field");
+  if (capWrap) capWrap.style.display = (isJewel || isNonScale) ? "none" : "flex";
+  if (platterWrap) platterWrap.style.display = (isJewel || isNonScale) ? "none" : "flex";
+  if (typeWrap) typeWrap.style.display = isNonScale ? "none" : "flex";
+  if (classWrap) classWrap.style.display = isNonScale ? "none" : "flex";
+  if (stampWrap) stampWrap.style.display = isNonScale ? "none" : "flex";
+  if (qtrWrap) qtrWrap.style.display = isNonScale ? "none" : "flex";
+  if (mSnWrap) mSnWrap.style.display = (cat.toLowerCase().includes("jewel") || isNonScale) ? "flex" : "none";
+  if (isJewel || isNonScale) {
     const capEl = document.getElementById("st-cap"); if (capEl) capEl.value = "";
     const plEl = document.getElementById("st-platter"); if (plEl) plEl.value = "";
   }
