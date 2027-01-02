@@ -1773,10 +1773,10 @@ function renderCustomers() {
 }
 
 function next4DigitSN() {
-  let n = 1001;
-  const existing = new Set((db.stock || []).map(s => s.Serial_Number));
+  let n = 1;
+  const existing = new Set((db.stock || []).map(s => String(s.Serial_Number)));
   while (existing.has(String(n))) n++;
-  return String(n).padStart(4, "0");
+  return String(n);
 }
 
 let editingStockSn = null;
