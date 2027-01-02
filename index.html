@@ -3019,6 +3019,8 @@ function editSpare(id) {
   setVal("sp-dealer", sp.Dealer_Price);
   setVal("sp-sell", sp.Selling_Price);
   document.getElementById("sp-name")?.focus();
+  const btn = document.querySelector("#spares-form button[type='submit']");
+  if (btn) btn.textContent = "💾 Save";
   toast("Editing spare: " + sp.id);
 }
 
@@ -3048,6 +3050,8 @@ function addSpare(e) {
     if (idx !== -1) db.spares[idx] = payload;
     else db.spares.push(payload);
     editingSpareId = null;
+    const btn = document.querySelector("#spares-form button[type='submit']");
+    if (btn) btn.textContent = "+ Add Spare Part";
     toast("Spare part updated! SN: " + id);
   } else {
     db.spares.push(payload);
