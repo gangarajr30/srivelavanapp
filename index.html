@@ -1788,6 +1788,7 @@ function editStock(sn) {
   const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v ?? ""; };
   setVal("st-sn", st.Serial_Number);
   setVal("st-cat", st.Category);
+  if (typeof onStockCategoryChange === "function") onStockCategoryChange();
   setVal("st-mfg", st.Manufacturer);
   setVal("st-model", st.Model_Name);
   setVal("st-cap", st.Capacity_Accuracy);
@@ -1800,6 +1801,8 @@ function editStock(sn) {
   setVal("st-date", st.Inward_Date);
   setVal("st-notes", st.Notes);
   document.getElementById("st-mfg")?.focus();
+  const btn = document.querySelector("#stock-form button[type='submit']");
+  if (btn) btn.textContent = "💾 Save";
   toast("Editing stock: " + sn);
 }
 
@@ -1843,6 +1846,8 @@ function addStock(e) {
     if (idx !== -1) db.stock[idx] = Object.assign({}, db.stock[idx], newStock);
     else db.stock.push(newStock);
     editingStockSn = null;
+    const btn = document.querySelector("#stock-form button[type='submit']");
+    if (btn) btn.textContent = "+ Add to Stock";
   } else {
     db.stock.push(newStock);
   }
