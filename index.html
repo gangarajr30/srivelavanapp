@@ -1451,16 +1451,18 @@ function onStockCategoryChange() {
     const capEl = document.getElementById("st-cap"); if (capEl) capEl.value = "";
     const plEl = document.getElementById("st-platter"); if (plEl) plEl.value = "";
   }
-  // Auto-fill from the latest item in this category
-  const last = [...(db.stock || [])].reverse().find(s => s.Category === cat);
-  if (last) {
-    document.getElementById("st-mfg").value = last.Manufacturer || "";
-    document.getElementById("st-model").value = last.Model_Name || "";
-    document.getElementById("st-cap").value = last.Capacity_Accuracy || "";
-    document.getElementById("st-platter").value = last.Platter_or_Hopper || "";
-    document.getElementById("st-stamp").value = last.Stamping_Status || "Stamped";
-    document.getElementById("st-dealer").value = last.Dealer_Price || "";
-    document.getElementById("st-sell").value = last.Selling_Price || "";
+  // Auto-fill from the latest item in this category only when adding new stock (not editing)
+  if (!editingStockSn) {
+    const last = [...(db.stock || [])].reverse().find(s => s.Category === cat);
+    if (last) {
+      document.getElementById("st-mfg").value = last.Manufacturer || "";
+      document.getElementById("st-model").value = last.Model_Name || "";
+      document.getElementById("st-cap").value = last.Capacity_Accuracy || "";
+      document.getElementById("st-platter").value = last.Platter_or_Hopper || "";
+      document.getElementById("st-stamp").value = last.Stamping_Status || "Stamped";
+      document.getElementById("st-dealer").value = last.Dealer_Price || "";
+      document.getElementById("st-sell").value = last.Selling_Price || "";
+    }
   }
 }
 
